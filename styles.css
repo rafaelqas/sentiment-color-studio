@@ -1219,3 +1219,73 @@ body.dark .highlight,
 .dark-mode .filter-btn:hover {
   background: rgba(31, 41, 55, 0.5);
 }
+
+/* Load more button */
+.load-more-btn {
+  display: block;
+  margin: 20px auto;
+  padding: 10px 20px;
+  background: #4F46E5;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+
+.load-more-btn:hover {
+  background: #3730A3;
+}
+
+.load-more-btn.hidden {
+  display: none;
+}
+
+/* Dark mode */
+.dark .load-more-btn,
+.dark-mode .load-more-btn {
+  background: #6366F1;
+}
+
+.dark .load-more-btn:hover,
+.dark-mode .load-more-btn:hover {
+  background: #5855E8;
+}
+
+/* Scroll to top button */
+.scroll-to-top-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #4F46E5;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 1000;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.scroll-to-top-btn.visible {
+  opacity: 1;
+}
+
+.scroll-to-top-btn:hover {
+  background: #3730A3;
+}
+
+.dark .scroll-to-top-btn,
+.dark-mode .scroll-to-top-btn {
+  background: #6366F1;
+}
+
+.dark .scroll-to-top-btn:hover,
+.dark-mode .scroll-to-top-btn:hover {
+  background: #5855E8;
+}

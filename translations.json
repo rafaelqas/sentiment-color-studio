@@ -54,7 +54,10 @@
     "resultSingular": "{count} resultado para '{term}'",
     "resultPlural": "{count} resultados para '{term}'",
     "exploreBtn": "Explorar",
-    "colorLabel": "Cor {index}"
+    "colorLabel": "Cor {index}",
+    "loadMoreBtn": "Mostrar mais",
+    "showLessBtn": "Mostrar menos",
+    "scrollToTopBtn": "↑ Topo"
   },
   "en": {
     "title": "Sentiment Color Studio",
@@ -111,7 +114,10 @@
     "resultSingular": "{count} result for '{term}'",
     "resultPlural": "{count} results for '{term}'",
     "exploreBtn": "Explore",
-    "colorLabel": "Color {index}"
+    "colorLabel": "Color {index}",
+    "loadMoreBtn": "Show more",
+    "showLessBtn": "Show less",
+    "scrollToTopBtn": "↑ Top"
   },
   "jp": {
     "title": "センチメントカラーストゥジオ",
@@ -168,6 +174,9 @@
     "resultSingular": "{count}件の結果 '{term}'",
     "resultPlural": "{count}件の結果 '{term}'",
     "exploreBtn": "探索",
-    "colorLabel": "色 {index}"
+    "colorLabel": "色 {index}",
+    "loadMoreBtn": "もっと見る",
+    "showLessBtn": "少なく表示",
+    "scrollToTopBtn": "↑ トップ"
   }
 }

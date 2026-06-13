@@ -168,6 +168,8 @@ let editingPaletteName = "";
 let activePaletteView = "all";
 let translations = {};
 let currentLanguage = "pt";
+let visiblePopularPalettes = 16;
+const palettesPerLoad = 16;
 
 const searchInput = document.querySelector("#search-input");
 const searchForm = document.querySelector("#search-form");
@@ -188,6 +190,9 @@ const customCount = document.querySelector("#custom-count");
 const themeToggle = document.querySelector("#theme-toggle");
 const languageToggle = document.querySelector("#language-toggle");
 const toast = document.querySelector("#toast");
+const palettesContainer = document.querySelector("#palettes-container");
+const loadMoreBtn = document.querySelector("#load-more-btn");
+const scrollToTopBtn = document.querySelector("#scroll-to-top");
 const editModal = document.querySelector("#edit-modal");
 const editModalTitle = document.querySelector("#edit-modal-title");
 const editPaletteName = document.querySelector("#edit-palette-name");
@@ -264,6 +269,26 @@ async function init() {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && editModal.classList.contains("is-visible")) closeEditModal();
   });
+  
+  // Paginação progressiva
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener("click", loadMorePalettes);
+  }
+  
+  // Scroll to top
+  if (scrollToTopBtn) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        scrollToTopBtn.classList.add('visible');
+      } else {
+        scrollToTopBtn.classList.remove('visible');
+      }
+    });
+    scrollToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  
   exposeSearchDebug();
 }
 
@@ -999,19 +1024,41 @@ function updateResultsSummary(total, term) {
 }
 
 function renderPopularPalettes() {
-  // Galeria fixa com seis paletas vindas da mesma base principal.
+  // Galeria fixa com paletas popular, agora com paginação progressiva
   const popularEntries = popularNames
     .filter((name) => palettes[name])
     .map((name) => [name, palettes[name]]);
 
   popularCount.textContent = `(${popularEntries.length})`;
   if (!popularEntries.length) {
-    popularGrid.innerHTML = createEmptyState("noResults", "exploreBtn", "explore");
+    palettesContainer.innerHTML = createEmptyState("noResults", "exploreBtn", "explore");
+    if (loadMoreBtn) loadMoreBtn.classList.add('hidden');
     return;
   }
 
-  popularGrid.innerHTML = popularEntries.map(([name, colors]) => createPaletteCard(name, colors)).join("");
-  bindPaletteCardButtons(popularGrid);
+  // Mostrar apenas as paletas visíveis
+  const visibleEntries = popularEntries.slice(0, visiblePopularPalettes);
+  palettesContainer.innerHTML = visibleEntries.map(([name, colors]) => createPaletteCard(name, colors)).join("");
+  bindPaletteCardButtons(palettesContainer);
+  
+  // Mostrar/Ocultar botão "Mostrar mais"
+  if (loadMoreBtn) {
+    if (visiblePopularPalettes >= popularEntries.length) {
+      loadMoreBtn.classList.add('hidden');
+    } else {
+      loadMoreBtn.classList.remove('hidden');
+    }
+  }
+}
+
+function loadMorePalettes() {
+  visiblePopularPalettes += palettesPerLoad;
+  renderPopularPalettes();
+}
+
+function showLessPalettes() {
+  visiblePopularPalettes = palettesPerLoad;
+  renderPopularPalettes();
 }
 
 function renderFavoritePalettes() {
