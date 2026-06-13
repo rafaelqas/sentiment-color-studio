@@ -1,0 +1,3725 @@
+[
+  {
+    "id": "palette-001",
+    "name": "Alegria Solar",
+    "category": "Alegria & Energia",
+    "tags": [
+      "alegria",
+      "sol",
+      "verão",
+      "infância",
+      "energia"
+    ],
+    "colors": [
+      "#FFF3B0",
+      "#FFD166",
+      "#F9844A",
+      "#F94144",
+      "#277DA1"
+    ],
+    "temperature": "quente",
+    "contrast": "alto",
+    "suggestedUse": "pôsteres, capas, cenas felizes"
+  },
+  {
+    "id": "palette-002",
+    "name": "Riso de Confete",
+    "category": "Alegria & Energia",
+    "tags": [
+      "festa",
+      "riso",
+      "carnaval",
+      "pop",
+      "divertido"
+    ],
+    "colors": [
+      "#FF595E",
+      "#FFCA3A",
+      "#8AC926",
+      "#1982C4",
+      "#6A4C93"
+    ],
+    "temperature": "mista",
+    "contrast": "alto",
+    "suggestedUse": "ilustração editorial e social"
+  },
+  {
+    "id": "palette-003",
+    "name": "Manhã Otimista",
+    "category": "Alegria & Energia",
+    "tags": [
+      "otimismo",
+      "manhã",
+      "leveza",
+      "recomeço"
+    ],
+    "colors": [
+      "#FDE68A",
+      "#FECACA",
+      "#A7F3D0",
+      "#BAE6FD",
+      "#FFFFFF"
+    ],
+    "temperature": "clara",
+    "contrast": "baixo",
+    "suggestedUse": "UI leve, cards, landing pages"
+  },
+  {
+    "id": "palette-004",
+    "name": "Vitória Laranja",
+    "category": "Alegria & Energia",
+    "tags": [
+      "vitória",
+      "esporte",
+      "conquista",
+      "energia"
+    ],
+    "colors": [
+      "#FF7A00",
+      "#FFB703",
+      "#FB8500",
+      "#023047",
+      "#8ECAE6"
+    ],
+    "temperature": "quente",
+    "contrast": "alto",
+    "suggestedUse": "branding dinâmico"
+  },
+  {
+    "id": "palette-005",
+    "name": "Euforia Pop",
+    "category": "Alegria & Energia",
+    "tags": [
+      "euforia",
+      "pop",
+      "neon",
+      "juventude"
+    ],
+    "colors": [
+      "#FF00A8",
+      "#FFB000",
+      "#00E5FF",
+      "#7CFF6B",
+      "#1B1B3A"
+    ],
+    "temperature": "neon",
+    "contrast": "alto",
+    "suggestedUse": "capas de música, thumbnails"
+  },
+  {
+    "id": "palette-006",
+    "name": "Piquenique Feliz",
+    "category": "Alegria & Energia",
+    "tags": [
+      "campo",
+      "piquenique",
+      "doçura",
+      "sol"
+    ],
+    "colors": [
+      "#F9DCC4",
+      "#FEC89A",
+      "#D8E2DC",
+      "#A8DADC",
+      "#457B9D"
+    ],
+    "temperature": "morna",
+    "contrast": "médio",
+    "suggestedUse": "prints, papelaria, ilustração infantil"
+  },
+  {
+    "id": "palette-007",
+    "name": "Doce Domingo",
+    "category": "Alegria & Energia",
+    "tags": [
+      "domingo",
+      "bolo",
+      "aconchego",
+      "café"
+    ],
+    "colors": [
+      "#FFE8D6",
+      "#DDBEA9",
+      "#CB997E",
+      "#A5A58D",
+      "#6B705C"
+    ],
+    "temperature": "morna",
+    "contrast": "médio",
+    "suggestedUse": "cenas cozy e food art"
+  },
+  {
+    "id": "palette-008",
+    "name": "Festival de Rua",
+    "category": "Alegria & Energia",
+    "tags": [
+      "rua",
+      "música",
+      "dança",
+      "urbano",
+      "festa"
+    ],
+    "colors": [
+      "#F72585",
+      "#B5179E",
+      "#7209B7",
+      "#3A0CA3",
+      "#4CC9F0"
+    ],
+    "temperature": "fria/neon",
+    "contrast": "alto",
+    "suggestedUse": "cartazes e artes urbanas"
+  },
+  {
+    "id": "palette-009",
+    "name": "Sorvete de Verão",
+    "category": "Alegria & Energia",
+    "tags": [
+      "verão",
+      "praia",
+      "sorvete",
+      "refrescante"
+    ],
+    "colors": [
+      "#FFCAD4",
+      "#F4ACB7",
+      "#BDE0FE",
+      "#A2D2FF",
+      "#CDB4DB"
+    ],
+    "temperature": "pastel",
+    "contrast": "baixo",
+    "suggestedUse": "kawaii, lifestyle, produtos"
+  },
+  {
+    "id": "palette-010",
+    "name": "Explosão Cítrica",
+    "category": "Alegria & Energia",
+    "tags": [
+      "cítrico",
+      "limão",
+      "energia",
+      "ácido"
+    ],
+    "colors": [
+      "#D9ED92",
+      "#B5E48C",
+      "#76C893",
+      "#34A0A4",
+      "#184E77"
+    ],
+    "temperature": "fresca",
+    "contrast": "médio",
+    "suggestedUse": "embalagens, posts vibrantes"
+  },
+  {
+    "id": "palette-011",
+    "name": "Brilho de Palco",
+    "category": "Alegria & Energia",
+    "tags": [
+      "show",
+      "spotlight",
+      "celebração",
+      "aplauso"
+    ],
+    "colors": [
+      "#FFD60A",
+      "#FFC300",
+      "#FF6D00",
+      "#003566",
+      "#001D3D"
+    ],
+    "temperature": "quente/escura",
+    "contrast": "alto",
+    "suggestedUse": "cenas dramáticas de sucesso"
+  },
+  {
+    "id": "palette-012",
+    "name": "Felicidade Pastel",
+    "category": "Alegria & Energia",
+    "tags": [
+      "felicidade",
+      "delicadeza",
+      "romance leve"
+    ],
+    "colors": [
+      "#FADDE1",
+      "#FFC4D6",
+      "#CDB4DB",
+      "#BDE0FE",
+      "#FDFFB6"
+    ],
+    "temperature": "pastel",
+    "contrast": "baixo",
+    "suggestedUse": "stickers, convites, personagens leves"
+  },
+  {
+    "id": "palette-013",
+    "name": "Serenidade Azul",
+    "category": "Calma & Cura",
+    "tags": [
+      "calma",
+      "paz",
+      "céu",
+      "respiração"
+    ],
+    "colors": [
+      "#E0FBFC",
+      "#C2DFE3",
+      "#9DB4C0",
+      "#5C6B73",
+      "#253237"
+    ],
+    "temperature": "fria",
+    "contrast": "médio",
+    "suggestedUse": "apps wellness, fundos"
+  },
+  {
+    "id": "palette-014",
+    "name": "Meditação de Jade",
+    "category": "Calma & Cura",
+    "tags": [
+      "meditação",
+      "equilíbrio",
+      "jade",
+      "espiritual"
+    ],
+    "colors": [
+      "#E8F5E9",
+      "#B7E4C7",
+      "#74C69D",
+      "#40916C",
+      "#1B4332"
+    ],
+    "temperature": "fresca",
+    "contrast": "médio",
+    "suggestedUse": "yoga, natureza, saúde"
+  },
+  {
+    "id": "palette-015",
+    "name": "Silêncio de Lavanda",
+    "category": "Calma & Cura",
+    "tags": [
+      "silêncio",
+      "sono",
+      "lavanda",
+      "suave"
+    ],
+    "colors": [
+      "#F8EDFF",
+      "#E0AAFF",
+      "#C77DFF",
+      "#9D4EDD",
+      "#5A189A"
+    ],
+    "temperature": "fria",
+    "contrast": "médio",
+    "suggestedUse": "sleep apps, ilustrações etéreas"
+  },
+  {
+    "id": "palette-016",
+    "name": "Maré Baixa",
+    "category": "Calma & Cura",
+    "tags": [
+      "calma",
+      "mar",
+      "descanso",
+      "areia"
+    ],
+    "colors": [
+      "#F8F9FA",
+      "#DDE7E6",
+      "#B7D3DF",
+      "#6BAED6",
+      "#1D3557"
+    ],
+    "temperature": "fria",
+    "contrast": "médio",
+    "suggestedUse": "paisagens e UI limpa"
+  },
+  {
+    "id": "palette-017",
+    "name": "Chá Verde",
+    "category": "Calma & Cura",
+    "tags": [
+      "cura",
+      "chá",
+      "natureza",
+      "rotina lenta"
+    ],
+    "colors": [
+      "#F1FAEE",
+      "#D8F3DC",
+      "#B7E4C7",
+      "#95D5B2",
+      "#52B788"
+    ],
+    "temperature": "fresca",
+    "contrast": "baixo",
+    "suggestedUse": "produtos naturais"
+  },
+  {
+    "id": "palette-018",
+    "name": "Névoa da Manhã",
+    "category": "Calma & Cura",
+    "tags": [
+      "névoa",
+      "contemplação",
+      "silêncio"
+    ],
+    "colors": [
+      "#EDF2F4",
+      "#D9E2EC",
+      "#BCCCDC",
+      "#829AB1",
+      "#486581"
+    ],
+    "temperature": "fria",
+    "contrast": "baixo",
+    "suggestedUse": "fundos, capas minimalistas"
+  },
+  {
+    "id": "palette-019",
+    "name": "Spa de Argila",
+    "category": "Calma & Cura",
+    "tags": [
+      "spa",
+      "pele",
+      "cuidado",
+      "terra",
+      "calma"
+    ],
+    "colors": [
+      "#F2E8CF",
+      "#DAD7CD",
+      "#A3B18A",
+      "#588157",
+      "#3A5A40"
+    ],
+    "temperature": "neutra",
+    "contrast": "médio",
+    "suggestedUse": "beleza, bem-estar"
+  },
+  {
+    "id": "palette-020",
+    "name": "Lago Congelado",
+    "category": "Calma & Cura",
+    "tags": [
+      "lago",
+      "inverno",
+      "quietude",
+      "solidão calma"
+    ],
+    "colors": [
+      "#EAF4F4",
+      "#CCE3DE",
+      "#A4C3B2",
+      "#6B9080",
+      "#2F3E46"
+    ],
+    "temperature": "fria",
+    "contrast": "médio",
+    "suggestedUse": "fantasia suave"
+  },
+  {
+    "id": "palette-021",
+    "name": "Lençol Branco",
+    "category": "Calma & Cura",
+    "tags": [
+      "descanso",
+      "paz",
+      "casa",
+      "minimalismo"
+    ],
+    "colors": [
+      "#FFFFFF",
+      "#F6F4F1",
+      "#E7E5DF",
+      "#BFC0C0",
+      "#8A817C"
+    ],
+    "temperature": "neutra",
+    "contrast": "baixo",
+    "suggestedUse": "UI clean e editorial"
+  },
+  {
+    "id": "palette-022",
+    "name": "Respirar Fundo",
+    "category": "Calma & Cura",
+    "tags": [
+      "ansiedade aliviada",
+      "pausa",
+      "clareza"
+    ],
+    "colors": [
+      "#D8F3DC",
+      "#CAF0F8",
+      "#ADE8F4",
+      "#90E0EF",
+      "#0077B6"
+    ],
+    "temperature": "fria",
+    "contrast": "médio",
+    "suggestedUse": "onboarding, mensagens positivas"
+  },
+  {
+    "id": "palette-023",
+    "name": "Sálvia e Linho",
+    "category": "Calma & Cura",
+    "tags": [
+      "sálvia",
+      "natural",
+      "lento",
+      "artesanal"
+    ],
+    "colors": [
+      "#E9EDC9",
+      "#CCD5AE",
+      "#FEFAE0",
+      "#FAEDCD",
+      "#D4A373"
+    ],
+    "temperature": "morna",
+    "contrast": "baixo",
+    "suggestedUse": "branding artesanal"
+  },
+  {
+    "id": "palette-024",
+    "name": "Orvalho Suave",
+    "category": "Calma & Cura",
+    "tags": [
+      "orvalho",
+      "manhã",
+      "delicado",
+      "fresco"
+    ],
+    "colors": [
+      "#F0FDF4",
+      "#DCFCE7",
+      "#BBF7D0",
+      "#86EFAC",
+      "#22C55E"
+    ],
+    "temperature": "fresca",
+    "contrast": "médio",
+    "suggestedUse": "ícones, estados de sucesso"
+  },
+  {
+    "id": "palette-025",
+    "name": "Saudade de Domingo",
+    "category": "Tristeza & Saudade",
+    "tags": [
+      "saudade",
+      "domingo",
+      "fim de tarde",
+      "memória"
+    ],
+    "colors": [
+      "#F4F1DE",
+      "#E07A5F",
+      "#3D405B",
+      "#81B29A",
+      "#F2CC8F"
+    ],
+    "temperature": "morna",
+    "contrast": "médio",
+    "suggestedUse": "narrativas nostálgicas"
+  },
+  {
+    "id": "palette-026",
+    "name": "Chuva na Janela",
+    "category": "Tristeza & Saudade",
+    "tags": [
+      "tristeza",
+      "chuva",
+      "solidão",
+      "janela"
+    ],
+    "colors": [
+      "#0D1B2A",
+      "#1B263B",
+      "#415A77",
+      "#778DA9",
+      "#E0E1DD"
+    ],
+    "temperature": "fria",
+    "contrast": "alto",
+    "suggestedUse": "cinema dramático"
+  },
+  {
+    "id": "palette-027",
+    "name": "Carta Antiga",
+    "category": "Tristeza & Saudade",
+    "tags": [
+      "memória",
+      "carta",
+      "passado",
+      "papel"
+    ],
+    "colors": [
+      "#F2E8CF",
+      "#D4A373",
+      "#B07D62",
+      "#6B4F4F",
+      "#2F2323"
+    ],
+    "temperature": "morna",
+    "contrast": "médio",
+    "suggestedUse": "scrapbook, flashback"
+  },
+  {
+    "id": "palette-028",
+    "name": "Azul Desbotado",
+    "category": "Tristeza & Saudade",
+    "tags": [
+      "melancolia",
+      "jeans",
+      "cidade vazia"
+    ],
+    "colors": [
+      "#E5E5E5",
+      "#B8C0C8",
+      "#8D99AE",
+      "#2B2D42",
+      "#1D1E2C"
+    ],
+    "temperature": "fria",
+    "contrast": "médio",
+    "suggestedUse": "capas indie"
+  },
+  {
+    "id": "palette-029",
+    "name": "Quarto às 3 da Manhã",
+    "category": "Tristeza & Saudade",
+    "tags": [
+      "insônia",
+      "vazio",
+      "madrugada",
+      "introspecção"
+    ],
+    "colors": [
+      "#070B1D",
+      "#151A33",
+      "#2B2D42",
+      "#5E548E",
+      "#BE95C4"
+    ],
+    "temperature": "fria/escura",
+    "contrast": "alto",
+    "suggestedUse": "arte introspectiva"
+  },
+  {
+    "id": "palette-030",
+    "name": "Fotografia Queimada",
+    "category": "Tristeza & Saudade",
+    "tags": [
+      "nostalgia",
+      "filme",
+      "memória",
+      "sépia"
+    ],
+    "colors": [
+      "#FFF1E6",
+      "#EDDCD2",
+      "#CB997E",
+      "#A44A3F",
+      "#3A2D32"
+    ],
+    "temperature": "quente",
+    "contrast": "médio",
+    "suggestedUse": "álbuns, posts de memória"
+  },
+  {
+    "id": "palette-031",
+    "name": "Fado Urbano",
+    "category": "Tristeza & Saudade",
+    "tags": [
+      "fado",
+      "cidade antiga",
+      "tristeza elegante"
+    ],
+    "colors": [
+      "#1F2937",
+      "#374151",
+      "#6B7280",
+      "#9CA3AF",
+      "#F3F4F6"
+    ],
+    "temperature": "neutra",
+    "contrast": "alto",
+    "suggestedUse": "editorial sério"
+  },
+  {
+    "id": "palette-032",
+    "name": "Praia Fora de Época",
+    "category": "Tristeza & Saudade",
+    "tags": [
+      "praia vazia",
+      "inverno",
+      "saudade"
+    ],
+    "colors": [
+      "#ECE4DB",
+      "#D8E2DC",
+      "#A3B18A",
+      "#588157",
+      "#344E41"
+    ],
+    "temperature": "fria/neutra",
+    "contrast": "médio",
+    "suggestedUse": "paisagens quietas"
+  },
+  {
+    "id": "palette-033",
+    "name": "Cinza de Despedida",
+    "category": "Tristeza & Saudade",
+    "tags": [
+      "despedida",
+      "luto leve",
+      "distância"
+    ],
+    "colors": [
+      "#F8F9FA",
+      "#DEE2E6",
+      "#ADB5BD",
+      "#495057",
+      "#212529"
+    ],
+    "temperature": "neutra",
+    "contrast": "alto",
+    "suggestedUse": "cenas de transição"
+  },
+  {
+    "id": "palette-034",
+    "name": "Valsa Lenta",
+    "category": "Tristeza & Saudade",
+    "tags": [
+      "melancolia romântica",
+      "antigo",
+      "dança"
+    ],
+    "colors": [
+      "#2B2D42",
+      "#8D99AE",
+      "#EDF2F4",
+      "#EF233C",
+      "#D90429"
+    ],
+    "temperature": "fria/quente",
+    "contrast": "alto",
+    "suggestedUse": "romance dramático"
+  },
+  {
+    "id": "palette-035",
+    "name": "Nostalgia Infantil",
+    "category": "Tristeza & Saudade",
+    "tags": [
+      "infância",
+      "lembrança",
+      "brinquedo antigo"
+    ],
+    "colors": [
+      "#FEEAFA",
+      "#FDE2E4",
+      "#FAD2E1",
+      "#E2ECE9",
+      "#BEE1E6"
+    ],
+    "temperature": "pastel",
+    "contrast": "baixo",
+    "suggestedUse": "histórias sensíveis"
+  },
+  {
+    "id": "palette-036",
+    "name": "Outono que Acaba",
+    "category": "Tristeza & Saudade",
+    "tags": [
+      "fim de ciclo",
+      "folhas secas",
+      "perda"
+    ],
+    "colors": [
+      "#582F0E",
+      "#7F4F24",
+      "#936639",
+      "#A68A64",
+      "#B6AD90"
+    ],
+    "temperature": "quente/terrosa",
+    "contrast": "médio",
+    "suggestedUse": "cenários outonais"
+  },
+  {
+    "id": "palette-037",
+    "name": "Romance Pêssego",
+    "category": "Amor & Intimidade",
+    "tags": [
+      "amor",
+      "romance leve",
+      "pêssego"
+    ],
+    "colors": [
+      "#FFF0F3",
+      "#FFCCD5",
+      "#FF8FAB",
+      "#FB6F92",
+      "#A4133C"
+    ],
+    "temperature": "quente",
+    "contrast": "médio",
+    "suggestedUse": "romance, convites, capas"
+  },
+  {
+    "id": "palette-038",
+    "name": "Paixão Rubra",
+    "category": "Amor & Intimidade",
+    "tags": [
+      "paixão",
+      "desejo",
+      "intensidade",
+      "drama"
+    ],
+    "colors": [
+      "#2B061E",
+      "#875053",
+      "#D43F3A",
+      "#F25C54",
+      "#F7B2AD"
+    ],
+    "temperature": "quente",
+    "contrast": "alto",
+    "suggestedUse": "cartazes, personagens intensos"
+  },
+  {
+    "id": "palette-039",
+    "name": "Carta de Amor",
+    "category": "Amor & Intimidade",
+    "tags": [
+      "carta",
+      "delicadeza",
+      "vintage romântico"
+    ],
+    "colors": [
+      "#FFF1E6",
+      "#FAD2E1",
+      "#CDB4DB",
+      "#9D8189",
+      "#5D3A3A"
+    ],
+    "temperature": "morna",
+    "contrast": "médio",
+    "suggestedUse": "ilustrações narrativas"
+  },
+  {
+    "id": "palette-040",
+    "name": "Beijo Neon",
+    "category": "Amor & Intimidade",
+    "tags": [
+      "flerte",
+      "noite",
+      "festa",
+      "moderno"
+    ],
+    "colors": [
+      "#FF006E",
+      "#FB5607",
+      "#FFBE0B",
+      "#8338EC",
+      "#3A86FF"
+    ],
+    "temperature": "neon",
+    "contrast": "alto",
+    "suggestedUse": "música, moda, posters"
+  },
+  {
+    "id": "palette-041",
+    "name": "Casamento no Jardim",
+    "category": "Amor & Intimidade",
+    "tags": [
+      "casamento",
+      "jardim",
+      "ternura"
+    ],
+    "colors": [
+      "#F8EDEB",
+      "#FEC5BB",
+      "#D8E2DC",
+      "#A5A58D",
+      "#6B705C"
+    ],
+    "temperature": "morna",
+    "contrast": "baixo",
+    "suggestedUse": "convites e cenas florais"
+  },
+  {
+    "id": "palette-042",
+    "name": "Amor Cósmico",
+    "category": "Amor & Intimidade",
+    "tags": [
+      "amor",
+      "espaço",
+      "estrelas",
+      "destino"
+    ],
+    "colors": [
+      "#10002B",
+      "#240046",
+      "#5A189A",
+      "#FFAFCC",
+      "#BDE0FE"
+    ],
+    "temperature": "fria/neon",
+    "contrast": "alto",
+    "suggestedUse": "fantasia romântica"
+  },
+  {
+    "id": "palette-043",
+    "name": "Coração Quieto",
+    "category": "Amor & Intimidade",
+    "tags": [
+      "amor maduro",
+      "carinho",
+      "silêncio"
+    ],
+    "colors": [
+      "#FAF3DD",
+      "#C8D5B9",
+      "#8FC0A9",
+      "#68B0AB",
+      "#4A7C59"
+    ],
+    "temperature": "neutra",
+    "contrast": "médio",
+    "suggestedUse": "histórias calmas"
+  },
+  {
+    "id": "palette-044",
+    "name": "Veludo Rosa",
+    "category": "Amor & Intimidade",
+    "tags": [
+      "intimidade",
+      "luxo",
+      "boudoir",
+      "suave"
+    ],
+    "colors": [
+      "#3D0C11",
+      "#721121",
+      "#A5402D",
+      "#D49A89",
+      "#F5E0DC"
+    ],
+    "temperature": "quente",
+    "contrast": "alto",
+    "suggestedUse": "moda, fotografia"
+  },
+  {
+    "id": "palette-045",
+    "name": "Primeiro Encontro",
+    "category": "Amor & Intimidade",
+    "tags": [
+      "expectativa",
+      "frio na barriga",
+      "café"
+    ],
+    "colors": [
+      "#FFE5D9",
+      "#FEC89A",
+      "#D8E2DC",
+      "#6D6875",
+      "#B5838D"
+    ],
+    "temperature": "morna",
+    "contrast": "médio",
+    "suggestedUse": "webcomics, dating"
+  },
+  {
+    "id": "palette-046",
+    "name": "Abraço de Casa",
+    "category": "Amor & Intimidade",
+    "tags": [
+      "carinho",
+      "família",
+      "aconchego"
+    ],
+    "colors": [
+      "#FFE8D6",
+      "#DDBEA9",
+      "#CB997E",
+      "#A5A58D",
+      "#6B705C"
+    ],
+    "temperature": "quente/neutra",
+    "contrast": "médio",
+    "suggestedUse": "interiores e narrativas"
+  },
+  {
+    "id": "palette-047",
+    "name": "Amor Queimando",
+    "category": "Amor & Intimidade",
+    "tags": [
+      "obsessão",
+      "romance sombrio",
+      "drama"
+    ],
+    "colors": [
+      "#250902",
+      "#38040E",
+      "#640D14",
+      "#AD2831",
+      "#E85D75"
+    ],
+    "temperature": "quente/escura",
+    "contrast": "alto",
+    "suggestedUse": "capas dark romance"
+  },
+  {
+    "id": "palette-048",
+    "name": "Ternura Azul-Rosa",
+    "category": "Amor & Intimidade",
+    "tags": [
+      "cuidado",
+      "afeto",
+      "delicadeza"
+    ],
+    "colors": [
+      "#FADDE1",
+      "#FFC4D6",
+      "#CDB4DB",
+      "#BDE0FE",
+      "#A2D2FF"
+    ],
+    "temperature": "pastel",
+    "contrast": "baixo",
+    "suggestedUse": "arte suave, personagens"
+  },
+  {
+    "id": "palette-049",
+    "name": "Fúria Industrial",
+    "category": "Tensão & Raiva",
+    "tags": [
+      "raiva",
+      "metal",
+      "concreto",
+      "combate"
+    ],
+    "colors": [
+      "#0B090A",
+      "#161A1D",
+      "#660708",
+      "#A4161A",
+      "#BA181B"
+    ],
+    "temperature": "quente/escura",
+    "contrast": "alto",
+    "suggestedUse": "cenas de conflito"
+  },
+  {
+    "id": "palette-050",
+    "name": "Alarme Vermelho",
+    "category": "Tensão & Raiva",
+    "tags": [
+      "perigo",
+      "urgência",
+      "alerta",
+      "ação"
+    ],
+    "colors": [
+      "#D00000",
+      "#DC2F02",
+      "#E85D04",
+      "#FFBA08",
+      "#03071E"
+    ],
+    "temperature": "quente",
+    "contrast": "alto",
+    "suggestedUse": "UI alerta, poster ação"
+  },
+  {
+    "id": "palette-051",
+    "name": "Ciúme Ácido",
+    "category": "Tensão & Raiva",
+    "tags": [
+      "ciúme",
+      "veneno",
+      "tensão psicológica"
+    ],
+    "colors": [
+      "#004B23",
+      "#006400",
+      "#70E000",
+      "#CCFF33",
+      "#1A1A1A"
+    ],
+    "temperature": "ácida",
+    "contrast": "alto",
+    "suggestedUse": "thriller, personagens tóxicos"
+  },
+  {
+    "id": "palette-052",
+    "name": "Ansiedade Elétrica",
+    "category": "Tensão & Raiva",
+    "tags": [
+      "ansiedade",
+      "choque",
+      "agitação",
+      "ruído"
+    ],
+    "colors": [
+      "#03045E",
+      "#0077B6",
+      "#00B4D8",
+      "#90E0EF",
+      "#FFEA00"
+    ],
+    "temperature": "fria/neon",
+    "contrast": "alto",
+    "suggestedUse": "arte glitch"
+  },
+  {
+    "id": "palette-053",
+    "name": "Briga de Bar",
+    "category": "Tensão & Raiva",
+    "tags": [
+      "conflito",
+      "neon",
+      "noite",
+      "agressivo"
+    ],
+    "colors": [
+      "#2B2D42",
+      "#8D99AE",
+      "#EF233C",
+      "#D90429",
+      "#EDF2F4"
+    ],
+    "temperature": "mista",
+    "contrast": "alto",
+    "suggestedUse": "cenas urbanas"
+  },
+  {
+    "id": "palette-054",
+    "name": "Explosão de Motor",
+    "category": "Tensão & Raiva",
+    "tags": [
+      "velocidade",
+      "adrenalina",
+      "motor"
+    ],
+    "colors": [
+      "#1B1B1E",
+      "#373F51",
+      "#D62828",
+      "#F77F00",
+      "#FCBF49"
+    ],
+    "temperature": "quente",
+    "contrast": "alto",
+    "suggestedUse": "racing, ação"
+  },
+  {
+    "id": "palette-055",
+    "name": "Pressão no Peito",
+    "category": "Tensão & Raiva",
+    "tags": [
+      "stress",
+      "claustrofobia",
+      "opressão"
+    ],
+    "colors": [
+      "#111827",
+      "#1F2937",
+      "#374151",
+      "#991B1B",
+      "#FCA5A5"
+    ],
+    "temperature": "escura",
+    "contrast": "alto",
+    "suggestedUse": "narrativa psicológica"
+  },
+  {
+    "id": "palette-056",
+    "name": "Frustração Fosca",
+    "category": "Tensão & Raiva",
+    "tags": [
+      "frustração",
+      "cansaço",
+      "atrito",
+      "escritório"
+    ],
+    "colors": [
+      "#2F3E46",
+      "#354F52",
+      "#52796F",
+      "#84A98C",
+      "#CAD2C5"
+    ],
+    "temperature": "fria/neutra",
+    "contrast": "médio",
+    "suggestedUse": "cenas de burnout"
+  },
+  {
+    "id": "palette-057",
+    "name": "Rancor Roxo",
+    "category": "Tensão & Raiva",
+    "tags": [
+      "rancor",
+      "vingança",
+      "veneno",
+      "realeza escura"
+    ],
+    "colors": [
+      "#1B1023",
+      "#3C1642",
+      "#6D597A",
+      "#B56576",
+      "#E56B6F"
+    ],
+    "temperature": "fria/quente",
+    "contrast": "alto",
+    "suggestedUse": "vilões e drama"
+  },
+  {
+    "id": "palette-058",
+    "name": "Gatilho Amarelo",
+    "category": "Tensão & Raiva",
+    "tags": [
+      "alerta",
+      "irritação",
+      "estímulo forte"
+    ],
+    "colors": [
+      "#000000",
+      "#14213D",
+      "#FCA311",
+      "#E5E5E5",
+      "#FFFFFF"
+    ],
+    "temperature": "quente/neutra",
+    "contrast": "alto",
+    "suggestedUse": "design gráfico direto"
+  },
+  {
+    "id": "palette-059",
+    "name": "Choque Termal",
+    "category": "Tensão & Raiva",
+    "tags": [
+      "choque",
+      "confronto",
+      "fogo contra gelo"
+    ],
+    "colors": [
+      "#FF5400",
+      "#FFBD00",
+      "#390099",
+      "#9E0059",
+      "#00BBF9"
+    ],
+    "temperature": "mista/neon",
+    "contrast": "alto",
+    "suggestedUse": "arte experimental"
+  },
+  {
+    "id": "palette-060",
+    "name": "Panela de Pressão",
+    "category": "Tensão & Raiva",
+    "tags": [
+      "tensão doméstica",
+      "suspense cotidiano"
+    ],
+    "colors": [
+      "#3C1518",
+      "#69140E",
+      "#A44200",
+      "#D58936",
+      "#F2F3AE"
+    ],
+    "temperature": "quente",
+    "contrast": "alto",
+    "suggestedUse": "quadrinhos dramáticos"
+  },
+  {
+    "id": "palette-061",
+    "name": "Noir Chuvoso",
+    "category": "Mistério & Sombra",
+    "tags": [
+      "noir",
+      "detetive",
+      "noite",
+      "chuva"
+    ],
+    "colors": [
+      "#03071E",
+      "#1B263B",
+      "#415A77",
+      "#778DA9",
+      "#E0E1DD"
+    ],
+    "temperature": "fria",
+    "contrast": "alto",
+    "suggestedUse": "histórias policiais"
+  },
+  {
+    "id": "palette-062",
+    "name": "Mansão no Nevoeiro",
+    "category": "Mistério & Sombra",
+    "tags": [
+      "mistério",
+      "mansão",
+      "neblina",
+      "gótico"
+    ],
+    "colors": [
+      "#0B132B",
+      "#1C2541",
+      "#3A506B",
+      "#5BC0BE",
+      "#F0F3BD"
+    ],
+    "temperature": "fria",
+    "contrast": "alto",
+    "suggestedUse": "jogos de investigação"
+  },
+  {
+    "id": "palette-063",
+    "name": "Biblioteca Proibida",
+    "category": "Mistério & Sombra",
+    "tags": [
+      "segredo",
+      "livros",
+      "madeira",
+      "magia baixa"
+    ],
+    "colors": [
+      "#2E1F27",
+      "#854D27",
+      "#DD7230",
+      "#F4C95D",
+      "#E7E393"
+    ],
+    "temperature": "quente/escura",
+    "contrast": "alto",
+    "suggestedUse": "fantasia investigativa"
+  },
+  {
+    "id": "palette-064",
+    "name": "Lua de Enigma",
+    "category": "Mistério & Sombra",
+    "tags": [
+      "lua",
+      "segredo",
+      "prata",
+      "noite"
+    ],
+    "colors": [
+      "#0B1026",
+      "#1C2541",
+      "#3A506B",
+      "#C9D6DF",
+      "#F5F7FA"
+    ],
+    "temperature": "fria",
+    "contrast": "alto",
+    "suggestedUse": "cartazes misteriosos"
+  },
+  {
+    "id": "palette-065",
+    "name": "Sombra Esmeralda",
+    "category": "Mistério & Sombra",
+    "tags": [
+      "mistério elegante",
+      "joia",
+      "floresta escura"
+    ],
+    "colors": [
+      "#001219",
+      "#005F73",
+      "#0A9396",
+      "#94D2BD",
+      "#E9D8A6"
+    ],
+    "temperature": "fria",
+    "contrast": "médio",
+    "suggestedUse": "branding premium"
+  },
+  {
+    "id": "palette-066",
+    "name": "Cripta Azul",
+    "category": "Mistério & Sombra",
+    "tags": [
+      "cripta",
+      "silêncio",
+      "pedra",
+      "antigo"
+    ],
+    "colors": [
+      "#0D1B2A",
+      "#1B263B",
+      "#415A77",
+      "#778DA9",
+      "#E0E1DD"
+    ],
+    "temperature": "fria",
+    "contrast": "alto",
+    "suggestedUse": "fantasia sombria"
+  },
+  {
+    "id": "palette-067",
+    "name": "Ritual Violeta",
+    "category": "Mistério & Sombra",
+    "tags": [
+      "ritual",
+      "oculto",
+      "magia",
+      "noite"
+    ],
+    "colors": [
+      "#10002B",
+      "#240046",
+      "#3C096C",
+      "#7B2CBF",
+      "#C77DFF"
+    ],
+    "temperature": "fria",
+    "contrast": "alto",
+    "suggestedUse": "ocultismo, capas"
+  },
+  {
+    "id": "palette-068",
+    "name": "Mapa Rasgado",
+    "category": "Mistério & Sombra",
+    "tags": [
+      "tesouro",
+      "aventura",
+      "segredo",
+      "pergaminho"
+    ],
+    "colors": [
+      "#463F3A",
+      "#8A817C",
+      "#BCB8B1",
+      "#F4F3EE",
+      "#E0A458"
+    ],
+    "temperature": "neutra",
+    "contrast": "médio",
+    "suggestedUse": "aventura clássica"
+  },
+  {
+    "id": "palette-069",
+    "name": "Olhos no Escuro",
+    "category": "Mistério & Sombra",
+    "tags": [
+      "paranoia",
+      "vigilância",
+      "suspense"
+    ],
+    "colors": [
+      "#000814",
+      "#001D3D",
+      "#003566",
+      "#FFC300",
+      "#FFD60A"
+    ],
+    "temperature": "fria/quente",
+    "contrast": "alto",
+    "suggestedUse": "thriller"
+  },
+  {
+    "id": "palette-070",
+    "name": "Véu de Fumaça",
+    "category": "Mistério & Sombra",
+    "tags": [
+      "fumaça",
+      "ambiguidade",
+      "cinza",
+      "suspense"
+    ],
+    "colors": [
+      "#F8F9FA",
+      "#CED4DA",
+      "#6C757D",
+      "#343A40",
+      "#212529"
+    ],
+    "temperature": "neutra",
+    "contrast": "alto",
+    "suggestedUse": "interfaces e cenas sérias"
+  },
+  {
+    "id": "palette-071",
+    "name": "Relíquia Perdida",
+    "category": "Mistério & Sombra",
+    "tags": [
+      "arqueologia",
+      "mistério antigo",
+      "poeira"
+    ],
+    "colors": [
+      "#2B2118",
+      "#6F4E37",
+      "#A68A64",
+      "#DDB892",
+      "#F3D5B5"
+    ],
+    "temperature": "quente/terrosa",
+    "contrast": "médio",
+    "suggestedUse": "aventura histórica"
+  },
+  {
+    "id": "palette-072",
+    "name": "Catedral Vazia",
+    "category": "Mistério & Sombra",
+    "tags": [
+      "gótico",
+      "silêncio",
+      "vitral",
+      "pedra"
+    ],
+    "colors": [
+      "#111111",
+      "#2D3142",
+      "#4F5D75",
+      "#BFC0C0",
+      "#EF8354"
+    ],
+    "temperature": "fria/quente",
+    "contrast": "alto",
+    "suggestedUse": "ambientes góticos"
+  },
+  {
+    "id": "palette-073",
+    "name": "Floresta Encantada",
+    "category": "Fantasia & Magia",
+    "tags": [
+      "floresta",
+      "magia",
+      "fada",
+      "encantamento"
+    ],
+    "colors": [
+      "#081C15",
+      "#1B4332",
+      "#2D6A4F",
+      "#74C69D",
+      "#D8F3DC"
+    ],
+    "temperature": "fresca",
+    "contrast": "médio",
+    "suggestedUse": "fantasia natural"
+  },
+  {
+    "id": "palette-074",
+    "name": "Poção de Estrelas",
+    "category": "Fantasia & Magia",
+    "tags": [
+      "poção",
+      "estrelas",
+      "alquimia",
+      "roxo"
+    ],
+    "colors": [
+      "#240046",
+      "#5A189A",
+      "#9D4EDD",
+      "#F15BB5",
+      "#FEE440"
+    ],
+    "temperature": "neon/mística",
+    "contrast": "alto",
+    "suggestedUse": "capas YA/fantasy"
+  },
+  {
+    "id": "palette-075",
+    "name": "Dragão Dourado",
+    "category": "Fantasia & Magia",
+    "tags": [
+      "dragão",
+      "ouro",
+      "fogo",
+      "épico"
+    ],
+    "colors": [
+      "#2B2D42",
+      "#8D0801",
+      "#BF0603",
+      "#F4D35E",
+      "#F7B801"
+    ],
+    "temperature": "quente",
+    "contrast": "alto",
+    "suggestedUse": "fantasia épica"
+  },
+  {
+    "id": "palette-076",
+    "name": "Reino de Cristal",
+    "category": "Fantasia & Magia",
+    "tags": [
+      "cristal",
+      "gelo",
+      "palácio",
+      "pureza"
+    ],
+    "colors": [
+      "#E0FBFC",
+      "#C2DFE3",
+      "#9DB4C0",
+      "#5C6B73",
+      "#FFFFFF"
+    ],
+    "temperature": "fria",
+    "contrast": "médio",
+    "suggestedUse": "fantasia gelada"
+  },
+  {
+    "id": "palette-077",
+    "name": "Bruxa Botânica",
+    "category": "Fantasia & Magia",
+    "tags": [
+      "bruxa",
+      "ervas",
+      "natureza",
+      "cottage"
+    ],
+    "colors": [
+      "#2F3E46",
+      "#52796F",
+      "#84A98C",
+      "#CAD2C5",
+      "#F2E8CF"
+    ],
+    "temperature": "terrosa",
+    "contrast": "médio",
+    "suggestedUse": "cottage witch"
+  },
+  {
+    "id": "palette-078",
+    "name": "Portal Arcano",
+    "category": "Fantasia & Magia",
+    "tags": [
+      "portal",
+      "magia",
+      "energia",
+      "dimensão"
+    ],
+    "colors": [
+      "#03045E",
+      "#3A0CA3",
+      "#7209B7",
+      "#F72585",
+      "#4CC9F0"
+    ],
+    "temperature": "neon/fria",
+    "contrast": "alto",
+    "suggestedUse": "VFX, games"
+  },
+  {
+    "id": "palette-079",
+    "name": "Unicórnio Lunar",
+    "category": "Fantasia & Magia",
+    "tags": [
+      "unicórnio",
+      "lua",
+      "sonho",
+      "delicado"
+    ],
+    "colors": [
+      "#FEEAFA",
+      "#E0AAFF",
+      "#C77DFF",
+      "#BDE0FE",
+      "#A2D2FF"
+    ],
+    "temperature": "pastel/fria",
+    "contrast": "baixo",
+    "suggestedUse": "ilustração infantil fantástica"
+  },
+  {
+    "id": "palette-080",
+    "name": "Feitiço de Outono",
+    "category": "Fantasia & Magia",
+    "tags": [
+      "magia",
+      "outono",
+      "folhas",
+      "aconchego"
+    ],
+    "colors": [
+      "#370617",
+      "#6A040F",
+      "#9D0208",
+      "#D00000",
+      "#DC2F02"
+    ],
+    "temperature": "quente/escura",
+    "contrast": "alto",
+    "suggestedUse": "bruxaria sombria"
+  },
+  {
+    "id": "palette-081",
+    "name": "Sereia Profunda",
+    "category": "Fantasia & Magia",
+    "tags": [
+      "sereia",
+      "oceano",
+      "canto",
+      "segredo"
+    ],
+    "colors": [
+      "#001219",
+      "#005F73",
+      "#0A9396",
+      "#94D2BD",
+      "#E9D8A6"
+    ],
+    "temperature": "fria",
+    "contrast": "médio",
+    "suggestedUse": "fantasia aquática"
+  },
+  {
+    "id": "palette-082",
+    "name": "Céu de Fadas",
+    "category": "Fantasia & Magia",
+    "tags": [
+      "fadas",
+      "pó mágico",
+      "manhã clara"
+    ],
+    "colors": [
+      "#FDFFB6",
+      "#CAFFBF",
+      "#9BF6FF",
+      "#A0C4FF",
+      "#BDB2FF"
+    ],
+    "temperature": "pastel",
+    "contrast": "baixo",
+    "suggestedUse": "infantil e encantado"
+  },
+  {
+    "id": "palette-083",
+    "name": "Necromante Real",
+    "category": "Fantasia & Magia",
+    "tags": [
+      "necromancia",
+      "rei",
+      "sombra",
+      "verde morto"
+    ],
+    "colors": [
+      "#0B0F0A",
+      "#1B4332",
+      "#2D6A4F",
+      "#A7C957",
+      "#F2E8CF"
+    ],
+    "temperature": "fria/escura",
+    "contrast": "alto",
+    "suggestedUse": "vilões e RPG"
+  },
+  {
+    "id": "palette-084",
+    "name": "Mapa de Masmorra",
+    "category": "Fantasia & Magia",
+    "tags": [
+      "RPG",
+      "aventura",
+      "dungeon",
+      "pergaminho"
+    ],
+    "colors": [
+      "#1C1917",
+      "#44403C",
+      "#78716C",
+      "#D6D3D1",
+      "#FBBF24"
+    ],
+    "temperature": "terrosa",
+    "contrast": "alto",
+    "suggestedUse": "UI de jogos"
+  },
+  {
+    "id": "palette-085",
+    "name": "Aurora Boreal",
+    "category": "Natureza & Clima",
+    "tags": [
+      "aurora",
+      "noite",
+      "gelo",
+      "maravilhamento"
+    ],
+    "colors": [
+      "#020617",
+      "#0F172A",
+      "#2563EB",
+      "#14B8A6",
+      "#A3E635"
+    ],
+    "temperature": "fria/neon",
+    "contrast": "alto",
+    "suggestedUse": "paisagens fantásticas"
+  },
+  {
+    "id": "palette-086",
+    "name": "Deserto ao Entardecer",
+    "category": "Natureza & Clima",
+    "tags": [
+      "deserto",
+      "pôr do sol",
+      "calor"
+    ],
+    "colors": [
+      "#5F0F40",
+      "#9A031E",
+      "#FB8B24",
+      "#E36414",
+      "#0F4C5C"
+    ],
+    "temperature": "quente",
+    "contrast": "alto",
+    "suggestedUse": "cenários de viagem"
+  },
+  {
+    "id": "palette-087",
+    "name": "Floresta Chuvosa",
+    "category": "Natureza & Clima",
+    "tags": [
+      "floresta",
+      "chuva",
+      "tropical",
+      "denso"
+    ],
+    "colors": [
+      "#081C15",
+      "#1B4332",
+      "#40916C",
+      "#95D5B2",
+      "#D8F3DC"
+    ],
+    "temperature": "fresca",
+    "contrast": "médio",
+    "suggestedUse": "paisagem natural"
+  },
+  {
+    "id": "palette-088",
+    "name": "Neve Silenciosa",
+    "category": "Natureza & Clima",
+    "tags": [
+      "neve",
+      "silêncio",
+      "inverno",
+      "pureza"
+    ],
+    "colors": [
+      "#FFFFFF",
+      "#E0FBFC",
+      "#BDE0FE",
+      "#A2D2FF",
+      "#1D3557"
+    ],
+    "temperature": "fria",
+    "contrast": "médio",
+    "suggestedUse": "cenas de inverno"
+  },
+  {
+    "id": "palette-089",
+    "name": "Tempestade Elétrica",
+    "category": "Natureza & Clima",
+    "tags": [
+      "tempestade",
+      "raio",
+      "tensão",
+      "céu"
+    ],
+    "colors": [
+      "#0B132B",
+      "#1C2541",
+      "#5BC0BE",
+      "#FDE74C",
+      "#FFFFFF"
+    ],
+    "temperature": "fria/neon",
+    "contrast": "alto",
+    "suggestedUse": "ação e fantasia"
+  },
+  {
+    "id": "palette-090",
+    "name": "Folhas de Outono",
+    "category": "Natureza & Clima",
+    "tags": [
+      "outono",
+      "terra",
+      "folhas",
+      "transição"
+    ],
+    "colors": [
+      "#432818",
+      "#6F1D1B",
+      "#BB9457",
+      "#DDA15E",
+      "#FEFAE0"
+    ],
+    "temperature": "quente/terrosa",
+    "contrast": "médio",
+    "suggestedUse": "natureza sazonal"
+  },
+  {
+    "id": "palette-091",
+    "name": "Primavera Úmida",
+    "category": "Natureza & Clima",
+    "tags": [
+      "primavera",
+      "flores",
+      "chuva leve"
+    ],
+    "colors": [
+      "#F1FAEE",
+      "#A8DADC",
+      "#B7E4C7",
+      "#FFCAD4",
+      "#F4ACB7"
+    ],
+    "temperature": "pastel",
+    "contrast": "baixo",
+    "suggestedUse": "prints e editorial"
+  },
+  {
+    "id": "palette-092",
+    "name": "Mangue Verde",
+    "category": "Natureza & Clima",
+    "tags": [
+      "mangue",
+      "lama",
+      "água",
+      "calor úmido"
+    ],
+    "colors": [
+      "#283618",
+      "#606C38",
+      "#DDA15E",
+      "#BC6C25",
+      "#FEFAE0"
+    ],
+    "temperature": "terrosa",
+    "contrast": "médio",
+    "suggestedUse": "ambientação brasileira"
+  },
+  {
+    "id": "palette-093",
+    "name": "Mar Profundo",
+    "category": "Natureza & Clima",
+    "tags": [
+      "oceano",
+      "profundidade",
+      "respeito",
+      "mistério"
+    ],
+    "colors": [
+      "#001233",
+      "#023E7D",
+      "#0466C8",
+      "#7D8597",
+      "#979DAC"
+    ],
+    "temperature": "fria",
+    "contrast": "alto",
+    "suggestedUse": "mar, tecnologia, drama"
+  },
+  {
+    "id": "palette-094",
+    "name": "Campo Dourado",
+    "category": "Natureza & Clima",
+    "tags": [
+      "campo",
+      "trigo",
+      "sol baixo",
+      "paz"
+    ],
+    "colors": [
+      "#FEFAE0",
+      "#FAEDCD",
+      "#D4A373",
+      "#CCD5AE",
+      "#6B705C"
+    ],
+    "temperature": "morna",
+    "contrast": "baixo",
+    "suggestedUse": "paisagens tranquilas"
+  },
+  {
+    "id": "palette-095",
+    "name": "Caverna de Musgo",
+    "category": "Natureza & Clima",
+    "tags": [
+      "caverna",
+      "musgo",
+      "úmido",
+      "exploração"
+    ],
+    "colors": [
+      "#1B1A17",
+      "#3A5A40",
+      "#588157",
+      "#A3B18A",
+      "#DAD7CD"
+    ],
+    "temperature": "neutra/fria",
+    "contrast": "médio",
+    "suggestedUse": "aventura natural"
+  },
+  {
+    "id": "palette-096",
+    "name": "Céu de Monção",
+    "category": "Natureza & Clima",
+    "tags": [
+      "monção",
+      "chuva tropical",
+      "azul pesado"
+    ],
+    "colors": [
+      "#0F172A",
+      "#334155",
+      "#64748B",
+      "#38BDF8",
+      "#D9F99D"
+    ],
+    "temperature": "fria",
+    "contrast": "alto",
+    "suggestedUse": "clima dramático"
+  },
+  {
+    "id": "palette-097",
+    "name": "Café em Paris",
+    "category": "Lugares & Viagens",
+    "tags": [
+      "Paris",
+      "café",
+      "romance",
+      "europeu"
+    ],
+    "colors": [
+      "#F5EBE0",
+      "#D5BDAF",
+      "#C08552",
+      "#6F4E37",
+      "#2F2F2F"
+    ],
+    "temperature": "morna",
+    "contrast": "médio",
+    "suggestedUse": "editorial lifestyle"
+  },
+  {
+    "id": "palette-098",
+    "name": "Tóquio à Noite",
+    "category": "Lugares & Viagens",
+    "tags": [
+      "Tóquio",
+      "neon",
+      "chuva",
+      "cyber"
+    ],
+    "colors": [
+      "#0B132B",
+      "#3A0CA3",
+      "#F72585",
+      "#4CC9F0",
+      "#FDE74C"
+    ],
+    "temperature": "neon",
+    "contrast": "alto",
+    "suggestedUse": "arte urbana futurista"
+  },
+  {
+    "id": "palette-099",
+    "name": "Lisboa Antiga",
+    "category": "Lugares & Viagens",
+    "tags": [
+      "Lisboa",
+      "azulejo",
+      "sol",
+      "saudade"
+    ],
+    "colors": [
+      "#F2E8CF",
+      "#A3C4BC",
+      "#3D5A80",
+      "#E07A5F",
+      "#293241"
+    ],
+    "temperature": "morna/fria",
+    "contrast": "médio",
+    "suggestedUse": "travel posters"
+  },
+  {
+    "id": "palette-100",
+    "name": "Sertão Ardente",
+    "category": "Lugares & Viagens",
+    "tags": [
+      "sertão",
+      "sol",
+      "poeira",
+      "resistência"
+    ],
+    "colors": [
+      "#582F0E",
+      "#7F4F24",
+      "#A68A64",
+      "#DDA15E",
+      "#FEFAE0"
+    ],
+    "temperature": "quente/terrosa",
+    "contrast": "médio",
+    "suggestedUse": "cenários nordestinos"
+  },
+  {
+    "id": "palette-101",
+    "name": "Amazônia Viva",
+    "category": "Lugares & Viagens",
+    "tags": [
+      "Amazônia",
+      "floresta",
+      "rio",
+      "vida"
+    ],
+    "colors": [
+      "#003049",
+      "#386641",
+      "#6A994E",
+      "#A7C957",
+      "#F2E8CF"
+    ],
+    "temperature": "fresca",
+    "contrast": "médio",
+    "suggestedUse": "natureza e aventura"
+  },
+  {
+    "id": "palette-102",
+    "name": "Metrô de Madrugada",
+    "category": "Lugares & Viagens",
+    "tags": [
+      "metrô",
+      "cidade",
+      "solidão",
+      "madrugada"
+    ],
+    "colors": [
+      "#111827",
+      "#374151",
+      "#6B7280",
+      "#F59E0B",
+      "#F9FAFB"
+    ],
+    "temperature": "neutra/escura",
+    "contrast": "alto",
+    "suggestedUse": "cenas urbanas"
+  },
+  {
+    "id": "palette-103",
+    "name": "Mercado Marroquino",
+    "category": "Lugares & Viagens",
+    "tags": [
+      "Marrocos",
+      "especiarias",
+      "tecido",
+      "viagem"
+    ],
+    "colors": [
+      "#6F1D1B",
+      "#BB9457",
+      "#99582A",
+      "#FFE6A7",
+      "#432818"
+    ],
+    "temperature": "quente",
+    "contrast": "médio",
+    "suggestedUse": "padrões e ambientes"
+  },
+  {
+    "id": "palette-104",
+    "name": "Santorini Limpa",
+    "category": "Lugares & Viagens",
+    "tags": [
+      "Santorini",
+      "ilha",
+      "azul",
+      "branco"
+    ],
+    "colors": [
+      "#FFFFFF",
+      "#E0FBFC",
+      "#90E0EF",
+      "#0077B6",
+      "#023E8A"
+    ],
+    "temperature": "fria/clara",
+    "contrast": "médio",
+    "suggestedUse": "turismo e verão"
+  },
+  {
+    "id": "palette-105",
+    "name": "Nova York Chuvosa",
+    "category": "Lugares & Viagens",
+    "tags": [
+      "Nova York",
+      "noir",
+      "asfalto",
+      "táxi"
+    ],
+    "colors": [
+      "#0A0908",
+      "#22333B",
+      "#EAE0D5",
+      "#FCA311",
+      "#5E503F"
+    ],
+    "temperature": "neutra/quente",
+    "contrast": "alto",
+    "suggestedUse": "urbano cinematográfico"
+  },
+  {
+    "id": "palette-106",
+    "name": "Kyoto no Outono",
+    "category": "Lugares & Viagens",
+    "tags": [
+      "Kyoto",
+      "templo",
+      "folhas",
+      "cerimônia"
+    ],
+    "colors": [
+      "#2B2118",
+      "#6A040F",
+      "#BC3908",
+      "#F6AA1C",
+      "#F7F3E3"
+    ],
+    "temperature": "quente",
+    "contrast": "alto",
+    "suggestedUse": "arte contemplativa"
+  },
+  {
+    "id": "palette-107",
+    "name": "Rio ao Entardecer",
+    "category": "Lugares & Viagens",
+    "tags": [
+      "Rio",
+      "praia",
+      "pôr do sol",
+      "música"
+    ],
+    "colors": [
+      "#023047",
+      "#219EBC",
+      "#8ECAE6",
+      "#FFB703",
+      "#FB8500"
+    ],
+    "temperature": "mista",
+    "contrast": "alto",
+    "suggestedUse": "cartazes e turismo"
+  },
+  {
+    "id": "palette-108",
+    "name": "Cidade Submersa",
+    "category": "Lugares & Viagens",
+    "tags": [
+      "cidade",
+      "ruína",
+      "água",
+      "mistério"
+    ],
+    "colors": [
+      "#001219",
+      "#005F73",
+      "#0A9396",
+      "#94D2BD",
+      "#E9D8A6"
+    ],
+    "temperature": "fria",
+    "contrast": "médio",
+    "suggestedUse": "fantasia urbana"
+  },
+  {
+    "id": "palette-109",
+    "name": "Vaporwave Clássico",
+    "category": "Retro & Épocas",
+    "tags": [
+      "vaporwave",
+      "anos 80",
+      "surreal",
+      "internet"
+    ],
+    "colors": [
+      "#FF71CE",
+      "#01CDFE",
+      "#05FFA1",
+      "#B967FF",
+      "#FFFB96"
+    ],
+    "temperature": "neon",
+    "contrast": "alto",
+    "suggestedUse": "capas, glitch art"
+  },
+  {
+    "id": "palette-110",
+    "name": "Synthwave Estrada",
+    "category": "Retro & Épocas",
+    "tags": [
+      "synthwave",
+      "anos 80",
+      "neon",
+      "estrada"
+    ],
+    "colors": [
+      "#2B0B3F",
+      "#6A00F4",
+      "#F72585",
+      "#FF9E00",
+      "#00F5D4"
+    ],
+    "temperature": "neon",
+    "contrast": "alto",
+    "suggestedUse": "retro futurismo"
+  },
+  {
+    "id": "palette-111",
+    "name": "Y2K Prateado",
+    "category": "Retro & Épocas",
+    "tags": [
+      "Y2K",
+      "metalizado",
+      "pop",
+      "internet antiga"
+    ],
+    "colors": [
+      "#E5E7EB",
+      "#C7D2FE",
+      "#A5B4FC",
+      "#F0ABFC",
+      "#111827"
+    ],
+    "temperature": "fria",
+    "contrast": "alto",
+    "suggestedUse": "moda, interface retro"
+  },
+  {
+    "id": "palette-112",
+    "name": "Anos 70 Terra",
+    "category": "Retro & Épocas",
+    "tags": [
+      "anos 70",
+      "vintage",
+      "psicodélico",
+      "terra"
+    ],
+    "colors": [
+      "#4A2C2A",
+      "#774936",
+      "#C38E70",
+      "#E0A458",
+      "#F2E8CF"
+    ],
+    "temperature": "quente/terrosa",
+    "contrast": "médio",
+    "suggestedUse": "prints e editorial"
+  },
+  {
+    "id": "palette-113",
+    "name": "Art Déco Noturno",
+    "category": "Retro & Épocas",
+    "tags": [
+      "art déco",
+      "luxo",
+      "jazz",
+      "dourado"
+    ],
+    "colors": [
+      "#0B132B",
+      "#1C2541",
+      "#C9A227",
+      "#F7E7CE",
+      "#B08968"
+    ],
+    "temperature": "escura/quente",
+    "contrast": "alto",
+    "suggestedUse": "cartazes elegantes"
+  },
+  {
+    "id": "palette-114",
+    "name": "Bauhaus Primário",
+    "category": "Retro & Épocas",
+    "tags": [
+      "bauhaus",
+      "modernismo",
+      "geométrico"
+    ],
+    "colors": [
+      "#E63946",
+      "#F1FAEE",
+      "#A8DADC",
+      "#457B9D",
+      "#1D3557"
+    ],
+    "temperature": "mista",
+    "contrast": "alto",
+    "suggestedUse": "pôster geométrico"
+  },
+  {
+    "id": "palette-115",
+    "name": "Cyberpunk 2077",
+    "category": "Retro & Épocas",
+    "tags": [
+      "cyberpunk",
+      "neon",
+      "futuro",
+      "distopia"
+    ],
+    "colors": [
+      "#0D0221",
+      "#0F084B",
+      "#A100F2",
+      "#F20089",
+      "#FFEA00"
+    ],
+    "temperature": "neon/escura",
+    "contrast": "alto",
+    "suggestedUse": "games e sci-fi"
+  },
+  {
+    "id": "palette-116",
+    "name": "Cottagecore Antigo",
+    "category": "Retro & Épocas",
+    "tags": [
+      "cottagecore",
+      "campo",
+      "flores",
+      "artesanal"
+    ],
+    "colors": [
+      "#FAF3DD",
+      "#D4A373",
+      "#CCD5AE",
+      "#A3B18A",
+      "#6B705C"
+    ],
+    "temperature": "morna",
+    "contrast": "baixo",
+    "suggestedUse": "estampas e lifestyle"
+  },
+  {
+    "id": "palette-117",
+    "name": "Dark Academia",
+    "category": "Retro & Épocas",
+    "tags": [
+      "academia",
+      "livros",
+      "inverno",
+      "estudo"
+    ],
+    "colors": [
+      "#1C1917",
+      "#44403C",
+      "#78716C",
+      "#D6D3D1",
+      "#A16207"
+    ],
+    "temperature": "terrosa/escura",
+    "contrast": "alto",
+    "suggestedUse": "editorial, personagens"
+  },
+  {
+    "id": "palette-118",
+    "name": "Memphis Colorido",
+    "category": "Retro & Épocas",
+    "tags": [
+      "memphis",
+      "anos 80",
+      "formas",
+      "divertido"
+    ],
+    "colors": [
+      "#FF595E",
+      "#FFCA3A",
+      "#8AC926",
+      "#1982C4",
+      "#6A4C93"
+    ],
+    "temperature": "mista",
+    "contrast": "alto",
+    "suggestedUse": "padrões gráficos"
+  },
+  {
+    "id": "palette-119",
+    "name": "Grunge Noventista",
+    "category": "Retro & Épocas",
+    "tags": [
+      "grunge",
+      "anos 90",
+      "garagem",
+      "ruído"
+    ],
+    "colors": [
+      "#1F1F1F",
+      "#4A4E69",
+      "#9A8C98",
+      "#C9ADA7",
+      "#F2E9E4"
+    ],
+    "temperature": "neutra",
+    "contrast": "médio",
+    "suggestedUse": "capas alternativas"
+  },
+  {
+    "id": "palette-120",
+    "name": "Belle Époque",
+    "category": "Retro & Épocas",
+    "tags": [
+      "belle époque",
+      "pastel",
+      "luxo antigo"
+    ],
+    "colors": [
+      "#F7EDE2",
+      "#F5CAC3",
+      "#84A59D",
+      "#F6BD60",
+      "#6D6875"
+    ],
+    "temperature": "morna",
+    "contrast": "médio",
+    "suggestedUse": "ilustração histórica"
+  },
+  {
+    "id": "palette-121",
+    "name": "Terminal Hacker",
+    "category": "Tech & Futuro",
+    "tags": [
+      "hacker",
+      "terminal",
+      "código",
+      "matriz"
+    ],
+    "colors": [
+      "#020403",
+      "#0B3D20",
+      "#0F8B4C",
+      "#39FF14",
+      "#E5FFE5"
+    ],
+    "temperature": "verde/neon",
+    "contrast": "alto",
+    "suggestedUse": "interfaces tech"
+  },
+  {
+    "id": "palette-122",
+    "name": "IA Clínica",
+    "category": "Tech & Futuro",
+    "tags": [
+      "inteligência artificial",
+      "clínica",
+      "limpo"
+    ],
+    "colors": [
+      "#F8FAFC",
+      "#E0F2FE",
+      "#7DD3FC",
+      "#0284C7",
+      "#0F172A"
+    ],
+    "temperature": "fria",
+    "contrast": "médio",
+    "suggestedUse": "SaaS, dashboards"
+  },
+  {
+    "id": "palette-123",
+    "name": "Robô Amigável",
+    "category": "Tech & Futuro",
+    "tags": [
+      "robô",
+      "assistente",
+      "amigável",
+      "futuro leve"
+    ],
+    "colors": [
+      "#F0FDFA",
+      "#CCFBF1",
+      "#5EEAD4",
+      "#0F766E",
+      "#134E4A"
+    ],
+    "temperature": "fresca",
+    "contrast": "médio",
+    "suggestedUse": "produto e mascot"
+  },
+  {
+    "id": "palette-124",
+    "name": "Data Center Gelado",
+    "category": "Tech & Futuro",
+    "tags": [
+      "servidor",
+      "data center",
+      "azul",
+      "eficiência"
+    ],
+    "colors": [
+      "#020617",
+      "#0F172A",
+      "#1E3A8A",
+      "#38BDF8",
+      "#E0F2FE"
+    ],
+    "temperature": "fria",
+    "contrast": "alto",
+    "suggestedUse": "infra/tech"
+  },
+  {
+    "id": "palette-125",
+    "name": "Circuito Coral",
+    "category": "Tech & Futuro",
+    "tags": [
+      "startup",
+      "produto",
+      "humano + tech"
+    ],
+    "colors": [
+      "#0B132B",
+      "#5BC0BE",
+      "#F4F1BB",
+      "#ED6A5A",
+      "#F7B267"
+    ],
+    "temperature": "mista",
+    "contrast": "alto",
+    "suggestedUse": "brand tech acessível"
+  },
+  {
+    "id": "palette-126",
+    "name": "Futuro Branco",
+    "category": "Tech & Futuro",
+    "tags": [
+      "futuro limpo",
+      "minimalismo",
+      "laboratório"
+    ],
+    "colors": [
+      "#FFFFFF",
+      "#F8FAFC",
+      "#CBD5E1",
+      "#64748B",
+      "#0F172A"
+    ],
+    "temperature": "fria/neutra",
+    "contrast": "alto",
+    "suggestedUse": "UI premium"
+  },
+  {
+    "id": "palette-127",
+    "name": "Holograma Ciano",
+    "category": "Tech & Futuro",
+    "tags": [
+      "holograma",
+      "AR",
+      "ciano",
+      "vidro"
+    ],
+    "colors": [
+      "#001F2D",
+      "#003B49",
+      "#007C89",
+      "#00D4FF",
+      "#E0FBFC"
+    ],
+    "temperature": "fria/neon",
+    "contrast": "alto",
+    "suggestedUse": "sci-fi limpo"
+  },
+  {
+    "id": "palette-128",
+    "name": "Glitch Magenta",
+    "category": "Tech & Futuro",
+    "tags": [
+      "glitch",
+      "erro",
+      "digital",
+      "tensão"
+    ],
+    "colors": [
+      "#0A0014",
+      "#3B0764",
+      "#A21CAF",
+      "#F0ABFC",
+      "#22D3EE"
+    ],
+    "temperature": "neon",
+    "contrast": "alto",
+    "suggestedUse": "capas experimentais"
+  },
+  {
+    "id": "palette-129",
+    "name": "Biohacking Verde",
+    "category": "Tech & Futuro",
+    "tags": [
+      "biohacking",
+      "laboratório",
+      "corpo",
+      "futurismo"
+    ],
+    "colors": [
+      "#061A0B",
+      "#0B3D20",
+      "#166534",
+      "#84CC16",
+      "#ECFCCB"
+    ],
+    "temperature": "verde",
+    "contrast": "alto",
+    "suggestedUse": "ciência, saúde tech"
+  },
+  {
+    "id": "palette-130",
+    "name": "Navegação Espacial",
+    "category": "Tech & Futuro",
+    "tags": [
+      "espaço",
+      "nave",
+      "cockpit",
+      "exploração"
+    ],
+    "colors": [
+      "#000814",
+      "#001D3D",
+      "#003566",
+      "#FFC300",
+      "#FFD60A"
+    ],
+    "temperature": "escura/quente",
+    "contrast": "alto",
+    "suggestedUse": "sci-fi aventura"
+  },
+  {
+    "id": "palette-131",
+    "name": "Fintech Azul",
+    "category": "Tech & Futuro",
+    "tags": [
+      "fintech",
+      "confiança",
+      "moderno",
+      "seguro"
+    ],
+    "colors": [
+      "#F8FAFC",
+      "#DBEAFE",
+      "#60A5FA",
+      "#2563EB",
+      "#1E3A8A"
+    ],
+    "temperature": "fria",
+    "contrast": "médio",
+    "suggestedUse": "apps financeiros"
+  },
+  {
+    "id": "palette-132",
+    "name": "Sistema Offline",
+    "category": "Tech & Futuro",
+    "tags": [
+      "offline",
+      "erro",
+      "manutenção",
+      "brutalismo"
+    ],
+    "colors": [
+      "#111111",
+      "#333333",
+      "#F5F5F5",
+      "#FFDD00",
+      "#FF0054"
+    ],
+    "temperature": "mista",
+    "contrast": "alto",
+    "suggestedUse": "avisos e UI experimental"
+  },
+  {
+    "id": "palette-133",
+    "name": "Veludo Real",
+    "category": "Luxo & Elegância",
+    "tags": [
+      "luxo",
+      "realeza",
+      "veludo",
+      "vinho"
+    ],
+    "colors": [
+      "#1B0B0F",
+      "#3D0C11",
+      "#721121",
+      "#C9A227",
+      "#F7E7CE"
+    ],
+    "temperature": "quente/escura",
+    "contrast": "alto",
+    "suggestedUse": "branding premium"
+  },
+  {
+    "id": "palette-134",
+    "name": "Champagne Minimal",
+    "category": "Luxo & Elegância",
+    "tags": [
+      "champagne",
+      "casamento",
+      "elegante",
+      "claro"
+    ],
+    "colors": [
+      "#FFF8E7",
+      "#F7E7CE",
+      "#D6C6A8",
+      "#8A7E72",
+      "#2F2F2F"
+    ],
+    "temperature": "morna",
+    "contrast": "médio",
+    "suggestedUse": "eventos e moda"
+  },
+  {
+    "id": "palette-135",
+    "name": "Ouro Antigo",
+    "category": "Luxo & Elegância",
+    "tags": [
+      "ouro",
+      "história",
+      "museu",
+      "sofisticação"
+    ],
+    "colors": [
+      "#2F1B0C",
+      "#6F4E37",
+      "#B08968",
+      "#D4AF37",
+      "#F5E6C8"
+    ],
+    "temperature": "quente",
+    "contrast": "alto",
+    "suggestedUse": "editorial luxo"
+  },
+  {
+    "id": "palette-136",
+    "name": "Esmeralda Premium",
+    "category": "Luxo & Elegância",
+    "tags": [
+      "esmeralda",
+      "joia",
+      "poder",
+      "sofisticado"
+    ],
+    "colors": [
+      "#001219",
+      "#005F56",
+      "#0A6B4F",
+      "#C9A227",
+      "#F6F1D1"
+    ],
+    "temperature": "fria/quente",
+    "contrast": "alto",
+    "suggestedUse": "marca sofisticada"
+  },
+  {
+    "id": "palette-137",
+    "name": "Perfume Noturno",
+    "category": "Luxo & Elegância",
+    "tags": [
+      "perfume",
+      "noite",
+      "mistério elegante"
+    ],
+    "colors": [
+      "#0B090A",
+      "#2B2D42",
+      "#6D597A",
+      "#B56576",
+      "#E56B6F"
+    ],
+    "temperature": "escura",
+    "contrast": "alto",
+    "suggestedUse": "beleza e moda"
+  },
+  {
+    "id": "palette-138",
+    "name": "Mármore Frio",
+    "category": "Luxo & Elegância",
+    "tags": [
+      "mármore",
+      "arquitetura",
+      "galeria"
+    ],
+    "colors": [
+      "#F8F9FA",
+      "#E9ECEF",
+      "#ADB5BD",
+      "#495057",
+      "#212529"
+    ],
+    "temperature": "neutra",
+    "contrast": "alto",
+    "suggestedUse": "portfólio, galeria"
+  },
+  {
+    "id": "palette-139",
+    "name": "Jade e Marfim",
+    "category": "Luxo & Elegância",
+    "tags": [
+      "jade",
+      "marfim",
+      "calma premium"
+    ],
+    "colors": [
+      "#F8F5E4",
+      "#DAD7CD",
+      "#A3B18A",
+      "#588157",
+      "#344E41"
+    ],
+    "temperature": "neutra/fresca",
+    "contrast": "médio",
+    "suggestedUse": "wellness premium"
+  },
+  {
+    "id": "palette-140",
+    "name": "Safira Profunda",
+    "category": "Luxo & Elegância",
+    "tags": [
+      "safira",
+      "noite",
+      "confiança",
+      "luxo"
+    ],
+    "colors": [
+      "#03045E",
+      "#023E8A",
+      "#0077B6",
+      "#90E0EF",
+      "#CAF0F8"
+    ],
+    "temperature": "fria",
+    "contrast": "alto",
+    "suggestedUse": "marca financeira/premium"
+  },
+  {
+    "id": "palette-141",
+    "name": "Rosa Antigo Luxo",
+    "category": "Luxo & Elegância",
+    "tags": [
+      "rosa antigo",
+      "editorial",
+      "moda"
+    ],
+    "colors": [
+      "#F2D7D9",
+      "#D3A5A9",
+      "#9D8189",
+      "#6D6875",
+      "#3D314A"
+    ],
+    "temperature": "morna/fria",
+    "contrast": "médio",
+    "suggestedUse": "moda e editorial"
+  },
+  {
+    "id": "palette-142",
+    "name": "Preto com Cobre",
+    "category": "Luxo & Elegância",
+    "tags": [
+      "cobre",
+      "metal",
+      "arquitetura",
+      "luxo"
+    ],
+    "colors": [
+      "#0A0908",
+      "#22333B",
+      "#5E503F",
+      "#C08552",
+      "#EAE0D5"
+    ],
+    "temperature": "quente/escura",
+    "contrast": "alto",
+    "suggestedUse": "produtos premium"
+  },
+  {
+    "id": "palette-143",
+    "name": "Pérola Náutica",
+    "category": "Luxo & Elegância",
+    "tags": [
+      "pérola",
+      "oceano",
+      "leve luxo"
+    ],
+    "colors": [
+      "#F8F9FA",
+      "#E0FBFC",
+      "#98C1D9",
+      "#3D5A80",
+      "#293241"
+    ],
+    "temperature": "fria",
+    "contrast": "médio",
+    "suggestedUse": "resorts e lifestyle"
+  },
+  {
+    "id": "palette-144",
+    "name": "Ópera Vermelha",
+    "category": "Luxo & Elegância",
+    "tags": [
+      "ópera",
+      "teatro",
+      "drama",
+      "clássico"
+    ],
+    "colors": [
+      "#2B0000",
+      "#6A040F",
+      "#9D0208",
+      "#D4AF37",
+      "#F7E7CE"
+    ],
+    "temperature": "quente/escura",
+    "contrast": "alto",
+    "suggestedUse": "cultura e teatro"
+  },
+  {
+    "id": "palette-145",
+    "name": "Morango com Leite",
+    "category": "Kawaii & Doçura",
+    "tags": [
+      "kawaii",
+      "morango",
+      "doce",
+      "inocente"
+    ],
+    "colors": [
+      "#FFF0F3",
+      "#FFCAD4",
+      "#F4ACB7",
+      "#9D8189",
+      "#FFFFFF"
+    ],
+    "temperature": "pastel",
+    "contrast": "baixo",
+    "suggestedUse": "stickers e mascotes"
+  },
+  {
+    "id": "palette-146",
+    "name": "Algodão Doce",
+    "category": "Kawaii & Doçura",
+    "tags": [
+      "fofo",
+      "algodão doce",
+      "sonho"
+    ],
+    "colors": [
+      "#FFC8DD",
+      "#FFAFCC",
+      "#BDE0FE",
+      "#A2D2FF",
+      "#CDB4DB"
+    ],
+    "temperature": "pastel",
+    "contrast": "baixo",
+    "suggestedUse": "infantil, social"
+  },
+  {
+    "id": "palette-147",
+    "name": "Bichinho Feliz",
+    "category": "Kawaii & Doçura",
+    "tags": [
+      "mascote",
+      "brinquedo",
+      "cute"
+    ],
+    "colors": [
+      "#FDFFB6",
+      "#CAFFBF",
+      "#9BF6FF",
+      "#A0C4FF",
+      "#FFC6FF"
+    ],
+    "temperature": "pastel",
+    "contrast": "baixo",
+    "suggestedUse": "personagens e UI gamificada"
+  },
+  {
+    "id": "palette-148",
+    "name": "Doceria Francesa",
+    "category": "Kawaii & Doçura",
+    "tags": [
+      "macaron",
+      "confeitaria",
+      "delicado"
+    ],
+    "colors": [
+      "#F7EDE2",
+      "#F5CAC3",
+      "#F6BD60",
+      "#84A59D",
+      "#F28482"
+    ],
+    "temperature": "morna",
+    "contrast": "baixo",
+    "suggestedUse": "food art e convites"
+  },
+  {
+    "id": "palette-149",
+    "name": "Nuvem de Baunilha",
+    "category": "Kawaii & Doçura",
+    "tags": [
+      "sonho",
+      "nuvem",
+      "baunilha",
+      "claro"
+    ],
+    "colors": [
+      "#FFFFFC",
+      "#FFF1E6",
+      "#FDE2E4",
+      "#E2ECE9",
+      "#BEE1E6"
+    ],
+    "temperature": "pastel",
+    "contrast": "baixo",
+    "suggestedUse": "fundos suaves"
+  },
+  {
+    "id": "palette-150",
+    "name": "Ursinho de Pijama",
+    "category": "Kawaii & Doçura",
+    "tags": [
+      "conforto",
+      "sono",
+      "ursinho",
+      "quarto"
+    ],
+    "colors": [
+      "#FAEDCD",
+      "#D4A373",
+      "#CCD5AE",
+      "#B6AD90",
+      "#6B705C"
+    ],
+    "temperature": "morna",
+    "contrast": "baixo",
+    "suggestedUse": "infantil aconchegante"
+  },
+  {
+    "id": "palette-151",
+    "name": "Gelatina Neon Cute",
+    "category": "Kawaii & Doçura",
+    "tags": [
+      "cute",
+      "neon",
+      "diversão",
+      "toy"
+    ],
+    "colors": [
+      "#FF00A8",
+      "#00E5FF",
+      "#7CFF6B",
+      "#FFE600",
+      "#FFFFFF"
+    ],
+    "temperature": "neon",
+    "contrast": "alto",
+    "suggestedUse": "toy art e stickers"
+  },
+  {
+    "id": "palette-152",
+    "name": "Chuva de Estrelas",
+    "category": "Kawaii & Doçura",
+    "tags": [
+      "sonho infantil",
+      "estrelas",
+      "noite fofa"
+    ],
+    "colors": [
+      "#BDE0FE",
+      "#A2D2FF",
+      "#CDB4DB",
+      "#FFC8DD",
+      "#FFF1A8"
+    ],
+    "temperature": "pastel",
+    "contrast": "baixo",
+    "suggestedUse": "pijamas, posters"
+  },
+  {
+    "id": "palette-153",
+    "name": "Coelhinho Lunar",
+    "category": "Kawaii & Doçura",
+    "tags": [
+      "coelho",
+      "lua",
+      "delicadeza",
+      "fantasia"
+    ],
+    "colors": [
+      "#F8EDFF",
+      "#E0AAFF",
+      "#BDE0FE",
+      "#D8F3DC",
+      "#FFFFFF"
+    ],
+    "temperature": "pastel/fria",
+    "contrast": "baixo",
+    "suggestedUse": "personagens cute"
+  },
+  {
+    "id": "palette-154",
+    "name": "Chiclete Pop",
+    "category": "Kawaii & Doçura",
+    "tags": [
+      "chiclete",
+      "pop",
+      "jovem",
+      "energia doce"
+    ],
+    "colors": [
+      "#FF4D8D",
+      "#FF85A1",
+      "#FFB3C6",
+      "#FBF8CC",
+      "#A2D2FF"
+    ],
+    "temperature": "quente/pastel",
+    "contrast": "médio",
+    "suggestedUse": "moda teen"
+  },
+  {
+    "id": "palette-155",
+    "name": "Papel de Carta",
+    "category": "Kawaii & Doçura",
+    "tags": [
+      "papelaria",
+      "fofo",
+      "escola",
+      "diário"
+    ],
+    "colors": [
+      "#FFF1E6",
+      "#FAD2E1",
+      "#E2ECE9",
+      "#BEE1E6",
+      "#CDB4DB"
+    ],
+    "temperature": "pastel",
+    "contrast": "baixo",
+    "suggestedUse": "stationery, journaling"
+  },
+  {
+    "id": "palette-156",
+    "name": "Milkshake Azul",
+    "category": "Kawaii & Doçura",
+    "tags": [
+      "milkshake",
+      "retrô doce",
+      "lanchonete"
+    ],
+    "colors": [
+      "#E0FBFC",
+      "#BDE0FE",
+      "#A2D2FF",
+      "#FFCAD4",
+      "#F4ACB7"
+    ],
+    "temperature": "pastel",
+    "contrast": "baixo",
+    "suggestedUse": "food branding"
+  },
+  {
+    "id": "palette-157",
+    "name": "Hospital Abandonado",
+    "category": "Horror & Estranho",
+    "tags": [
+      "horror",
+      "hospital",
+      "abandono",
+      "frio"
+    ],
+    "colors": [
+      "#0B0F0A",
+      "#1F2937",
+      "#4B5563",
+      "#D1D5DB",
+      "#84CC16"
+    ],
+    "temperature": "fria/ácida",
+    "contrast": "alto",
+    "suggestedUse": "terror psicológico"
+  },
+  {
+    "id": "palette-158",
+    "name": "Sangue Seco",
+    "category": "Horror & Estranho",
+    "tags": [
+      "sangue",
+      "horror",
+      "crime",
+      "grotesco"
+    ],
+    "colors": [
+      "#1A0000",
+      "#3F000F",
+      "#800020",
+      "#B11226",
+      "#D9CAB3"
+    ],
+    "temperature": "quente/escura",
+    "contrast": "alto",
+    "suggestedUse": "thriller e horror"
+  },
+  {
+    "id": "palette-159",
+    "name": "Boneca Antiga",
+    "category": "Horror & Estranho",
+    "tags": [
+      "boneca",
+      "estranho",
+      "infância assombrada"
+    ],
+    "colors": [
+      "#F2E8CF",
+      "#DDBEA9",
+      "#A98467",
+      "#6C584C",
+      "#3C2F2F"
+    ],
+    "temperature": "terrosa",
+    "contrast": "médio",
+    "suggestedUse": "horror vintage"
+  },
+  {
+    "id": "palette-160",
+    "name": "TV Fora do Ar",
+    "category": "Horror & Estranho",
+    "tags": [
+      "glitch",
+      "fita VHS",
+      "estranho"
+    ],
+    "colors": [
+      "#000000",
+      "#22223B",
+      "#4A4E69",
+      "#9A8C98",
+      "#F2E9E4"
+    ],
+    "temperature": "neutra",
+    "contrast": "alto",
+    "suggestedUse": "analog horror"
+  },
+  {
+    "id": "palette-161",
+    "name": "Carne Irreal",
+    "category": "Horror & Estranho",
+    "tags": [
+      "body horror",
+      "orgânico",
+      "desconforto"
+    ],
+    "colors": [
+      "#2D0A0A",
+      "#7F1D1D",
+      "#B91C1C",
+      "#FCA5A5",
+      "#FDE2E2"
+    ],
+    "temperature": "quente",
+    "contrast": "alto",
+    "suggestedUse": "terror corporal"
+  },
+  {
+    "id": "palette-162",
+    "name": "Mofo Verde",
+    "category": "Horror & Estranho",
+    "tags": [
+      "mofo",
+      "doença",
+      "decadência",
+      "nojo"
+    ],
+    "colors": [
+      "#1B1A17",
+      "#3A5A40",
+      "#A7C957",
+      "#F2E8CF",
+      "#582F0E"
+    ],
+    "temperature": "ácida/terrosa",
+    "contrast": "alto",
+    "suggestedUse": "cenários decadentes"
+  },
+  {
+    "id": "palette-163",
+    "name": "Porão Úmido",
+    "category": "Horror & Estranho",
+    "tags": [
+      "porão",
+      "medo",
+      "sombra",
+      "umidade"
+    ],
+    "colors": [
+      "#0D0D0D",
+      "#1F2937",
+      "#374151",
+      "#6B7280",
+      "#9CA3AF"
+    ],
+    "temperature": "neutra/escura",
+    "contrast": "alto",
+    "suggestedUse": "ambientes sombrios"
+  },
+  {
+    "id": "palette-164",
+    "name": "Culto Carmesim",
+    "category": "Horror & Estranho",
+    "tags": [
+      "culto",
+      "ritual",
+      "fogo",
+      "sangue"
+    ],
+    "colors": [
+      "#0B090A",
+      "#370617",
+      "#9D0208",
+      "#DC2F02",
+      "#FFBA08"
+    ],
+    "temperature": "quente/escura",
+    "contrast": "alto",
+    "suggestedUse": "rituais e horror oculto"
+  },
+  {
+    "id": "palette-165",
+    "name": "Inseto Metálico",
+    "category": "Horror & Estranho",
+    "tags": [
+      "inseto",
+      "alien",
+      "cromado",
+      "repulsa"
+    ],
+    "colors": [
+      "#0F172A",
+      "#334155",
+      "#64748B",
+      "#A3E635",
+      "#ECFCCB"
+    ],
+    "temperature": "fria/ácida",
+    "contrast": "alto",
+    "suggestedUse": "sci-fi horror"
+  },
+  {
+    "id": "palette-166",
+    "name": "Sorriso no Escuro",
+    "category": "Horror & Estranho",
+    "tags": [
+      "psicológico",
+      "ameaça",
+      "mínimo"
+    ],
+    "colors": [
+      "#000000",
+      "#111827",
+      "#374151",
+      "#F9FAFB",
+      "#EF4444"
+    ],
+    "temperature": "neutra",
+    "contrast": "alto",
+    "suggestedUse": "posters minimalistas"
+  },
+  {
+    "id": "palette-167",
+    "name": "Floresta Errada",
+    "category": "Horror & Estranho",
+    "tags": [
+      "folk horror",
+      "floresta",
+      "desconforto"
+    ],
+    "colors": [
+      "#0B0F0A",
+      "#1B4332",
+      "#3A5A40",
+      "#A98467",
+      "#F2E8CF"
+    ],
+    "temperature": "terrosa/escura",
+    "contrast": "alto",
+    "suggestedUse": "folk horror"
+  },
+  {
+    "id": "palette-168",
+    "name": "Sonho Febril",
+    "category": "Horror & Estranho",
+    "tags": [
+      "pesadelo",
+      "surreal",
+      "febre"
+    ],
+    "colors": [
+      "#3A0CA3",
+      "#7209B7",
+      "#F72585",
+      "#FFB703",
+      "#FB5607"
+    ],
+    "temperature": "neon/quente",
+    "contrast": "alto",
+    "suggestedUse": "horror surreal"
+  },
+  {
+    "id": "palette-169",
+    "name": "Foco Profundo",
+    "category": "Produtividade & UI",
+    "tags": [
+      "foco",
+      "estudo",
+      "produtividade",
+      "concentração"
+    ],
+    "colors": [
+      "#F8FAFC",
+      "#E2E8F0",
+      "#94A3B8",
+      "#334155",
+      "#0F172A"
+    ],
+    "temperature": "neutra/fria",
+    "contrast": "alto",
+    "suggestedUse": "apps de produtividade"
+  },
+  {
+    "id": "palette-170",
+    "name": "Kanban Suave",
+    "category": "Produtividade & UI",
+    "tags": [
+      "organização",
+      "projeto",
+      "leve"
+    ],
+    "colors": [
+      "#F0F9FF",
+      "#E0F2FE",
+      "#BAE6FD",
+      "#7DD3FC",
+      "#0369A1"
+    ],
+    "temperature": "fria",
+    "contrast": "baixo",
+    "suggestedUse": "dashboards"
+  },
+  {
+    "id": "palette-171",
+    "name": "Sucesso Verde",
+    "category": "Produtividade & UI",
+    "tags": [
+      "sucesso",
+      "confirmado",
+      "progresso"
+    ],
+    "colors": [
+      "#F0FDF4",
+      "#DCFCE7",
+      "#86EFAC",
+      "#22C55E",
+      "#14532D"
+    ],
+    "temperature": "fresca",
+    "contrast": "médio",
+    "suggestedUse": "status positivos"
+  },
+  {
+    "id": "palette-172",
+    "name": "Atenção Âmbar",
+    "category": "Produtividade & UI",
+    "tags": [
+      "atenção",
+      "aviso",
+      "cuidado"
+    ],
+    "colors": [
+      "#FFFBEB",
+      "#FEF3C7",
+      "#FCD34D",
+      "#F59E0B",
+      "#92400E"
+    ],
+    "temperature": "quente",
+    "contrast": "médio",
+    "suggestedUse": "alerts e warnings"
+  },
+  {
+    "id": "palette-173",
+    "name": "Erro Elegante",
+    "category": "Produtividade & UI",
+    "tags": [
+      "erro",
+      "perigo",
+      "crítico",
+      "sem gritar"
+    ],
+    "colors": [
+      "#FEF2F2",
+      "#FECACA",
+      "#F87171",
+      "#DC2626",
+      "#7F1D1D"
+    ],
+    "temperature": "quente",
+    "contrast": "alto",
+    "suggestedUse": "UI de erro"
+  },
+  {
+    "id": "palette-174",
+    "name": "Dashboard Noturno",
+    "category": "Produtividade & UI",
+    "tags": [
+      "dark mode",
+      "painel",
+      "dados"
+    ],
+    "colors": [
+      "#020617",
+      "#0F172A",
+      "#1E293B",
+      "#38BDF8",
+      "#E2E8F0"
+    ],
+    "temperature": "fria/escura",
+    "contrast": "alto",
+    "suggestedUse": "dashboards dark"
+  },
+  {
+    "id": "palette-175",
+    "name": "Criador Minimal",
+    "category": "Produtividade & UI",
+    "tags": [
+      "portfólio",
+      "artista",
+      "neutro",
+      "limpo"
+    ],
+    "colors": [
+      "#FFFFFF",
+      "#F5F5F4",
+      "#D6D3D1",
+      "#78716C",
+      "#1C1917"
+    ],
+    "temperature": "neutra",
+    "contrast": "alto",
+    "suggestedUse": "portfólios"
+  },
+  {
+    "id": "palette-176",
+    "name": "Notas de Café",
+    "category": "Produtividade & UI",
+    "tags": [
+      "escrita",
+      "café",
+      "planejamento",
+      "cotidiano"
+    ],
+    "colors": [
+      "#FAF3DD",
+      "#D4A373",
+      "#BC6C25",
+      "#6F4E37",
+      "#283618"
+    ],
+    "temperature": "morna",
+    "contrast": "médio",
+    "suggestedUse": "blogs e apps pessoais"
+  },
+  {
+    "id": "palette-177",
+    "name": "Aprendizado Azul",
+    "category": "Produtividade & UI",
+    "tags": [
+      "estudo",
+      "educação",
+      "confiança"
+    ],
+    "colors": [
+      "#EFF6FF",
+      "#DBEAFE",
+      "#93C5FD",
+      "#3B82F6",
+      "#1E3A8A"
+    ],
+    "temperature": "fria",
+    "contrast": "médio",
+    "suggestedUse": "edtech"
+  },
+  {
+    "id": "palette-178",
+    "name": "Criatividade Coral",
+    "category": "Produtividade & UI",
+    "tags": [
+      "criatividade",
+      "brainstorming",
+      "colaboração"
+    ],
+    "colors": [
+      "#FFF7ED",
+      "#FED7AA",
+      "#FB923C",
+      "#F97316",
+      "#0F172A"
+    ],
+    "temperature": "quente",
+    "contrast": "alto",
+    "suggestedUse": "workshops e boards"
+  },
+  {
+    "id": "palette-179",
+    "name": "Finanças Calmas",
+    "category": "Produtividade & UI",
+    "tags": [
+      "finanças",
+      "segurança",
+      "controle"
+    ],
+    "colors": [
+      "#F8FAFC",
+      "#DCFCE7",
+      "#86EFAC",
+      "#2563EB",
+      "#1E3A8A"
+    ],
+    "temperature": "mista",
+    "contrast": "médio",
+    "suggestedUse": "fintech/controle"
+  },
+  {
+    "id": "palette-180",
+    "name": "Modo Leitura",
+    "category": "Produtividade & UI",
+    "tags": [
+      "leitura",
+      "conforto",
+      "acessibilidade"
+    ],
+    "colors": [
+      "#FFFDF7",
+      "#F5EBD8",
+      "#D6C6A8",
+      "#6B5E54",
+      "#2E2A27"
+    ],
+    "temperature": "morna/neutra",
+    "contrast": "médio",
+    "suggestedUse": "blogs e leitores"
+  }
+]

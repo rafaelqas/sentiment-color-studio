@@ -122,19 +122,137 @@ async function init() {
 
 async function loadPalettes() {
   try {
-    const response = await fetch("paletas.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("paletas.json não encontrado");
-    return await response.json();
+    const [legacyData, expandedData] = await Promise.all([
+      fetchJson("paletas.json"),
+      fetchJson("data/paletas_sentimentos_vibepalette_180.json")
+    ]);
+
+    return mergePaletteCatalogs(
+      normalizePaletteCollection(legacyData),
+      normalizePaletteCollection(expandedData)
+    );
   } catch (error) {
     // Mantém o site funcional quando aberto direto pelo arquivo index.html.
-    return FALLBACK_PALETTES;
+    return normalizePaletteCollection(FALLBACK_PALETTES);
   }
+}
+
+async function fetchJson(path) {
+  const response = await fetch(path, { cache: "no-store" });
+  if (!response.ok) throw new Error(`${path} não encontrado`);
+  return response.json();
+}
+
+function normalizePaletteCollection(data) {
+  const entries = Array.isArray(data)
+    ? data.map((palette) => [palette.name, palette])
+    : Object.entries(data);
+
+  return entries.reduce((catalog, [name, palette]) => {
+    const normalizedPalette = normalizePaletteRecord(name, palette);
+    if (normalizedPalette) {
+      catalog[normalizedPalette.name] = normalizedPalette;
+    }
+    return catalog;
+  }, {});
+}
+
+function normalizePaletteRecord(name, palette) {
+  if (Array.isArray(palette)) {
+    return {
+      id: createPaletteId(name),
+      name,
+      category: "",
+      tags: [],
+      colors: sanitizeColors(palette),
+      suggestedUse: "",
+      temperature: "",
+      contrast: "",
+      mood: "",
+      metadata: { source: "legacy" }
+    };
+  }
+
+  if (!palette || typeof palette !== "object") return null;
+
+  const paletteName = palette.name || name;
+  const colors = sanitizeColors(palette.colors || palette.cores || []);
+  if (!paletteName || !colors.length) return null;
+
+  return {
+    id: palette.id || createPaletteId(paletteName),
+    name: paletteName,
+    category: palette.category || palette.categoria || "",
+    tags: Array.isArray(palette.tags) ? palette.tags : [],
+    colors,
+    suggestedUse: palette.suggestedUse || palette.usoSugerido || palette.use || "",
+    temperature: palette.temperature || palette.temperatura || "",
+    contrast: palette.contrast || palette.contraste || "",
+    mood: palette.mood || palette.clima || palette.sentimento || palette.ambiente || "",
+    metadata: { ...palette }
+  };
+}
+
+function mergePaletteCatalogs(...catalogs) {
+  const merged = {};
+  const namesBySignature = {};
+
+  catalogs.forEach((catalog) => {
+    Object.values(catalog).forEach((palette) => {
+      const signature = normalize(palette.name);
+      const existingName = namesBySignature[signature];
+
+      if (!existingName) {
+        namesBySignature[signature] = palette.name;
+        merged[palette.name] = palette;
+        return;
+      }
+
+      if (getPaletteCompletenessScore(palette) > getPaletteCompletenessScore(merged[existingName])) {
+        delete merged[existingName];
+        namesBySignature[signature] = palette.name;
+        merged[palette.name] = palette;
+      }
+    });
+  });
+
+  return merged;
+}
+
+function getPaletteCompletenessScore(palette) {
+  const metadataFields = ["category", "tags", "suggestedUse", "temperature", "contrast", "mood"];
+  const metadataScore = metadataFields.reduce((score, field) => {
+    const value = palette[field];
+    if (Array.isArray(value)) return score + value.length;
+    return score + (value ? 1 : 0);
+  }, 0);
+
+  return palette.colors.length + metadataScore;
+}
+
+function sanitizeColors(colors) {
+  if (!Array.isArray(colors)) return [];
+  return colors.filter((color) => /^#[0-9A-F]{6}$/i.test(color));
+}
+
+function createPaletteId(name) {
+  return normalize(name).replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
 
 function filterPalettes(term) {
   const normalizedTerm = normalize(term);
-  const filtered = Object.entries(palettes).filter(([name, colors]) => {
-    const searchable = `${name} ${colors.join(" ")}`;
+  const filtered = Object.entries(palettes).filter(([name, palette]) => {
+    const searchable = [
+      name,
+      palette.colors.join(" "),
+      palette.category,
+      palette.tags.join(" "),
+      palette.suggestedUse,
+      palette.temperature,
+      palette.contrast,
+      palette.mood
+    ].join(" ");
+
     return normalize(searchable).includes(normalizedTerm);
   });
 
@@ -259,8 +377,15 @@ function renderFavoritePalettes() {
 }
 
 function createPaletteCard(name, colors) {
-  const swatches = colors.map((color) => `<span style="background:${color}" aria-label="Cor ${color}"></span>`).join("");
-  const colorRows = colors
+  const palette = Array.isArray(colors) ? normalizePaletteRecord(name, colors) : colors;
+  const paletteColors = palette.colors;
+  const metadata = createPaletteMetadata(palette);
+  const tagList = palette.tags
+    .slice(0, 4)
+    .map((tag) => `<span>${escapeHtml(tag)}</span>`)
+    .join("");
+  const swatches = paletteColors.map((color) => `<span style="background:${color}" aria-label="Cor ${color}"></span>`).join("");
+  const colorRows = paletteColors
     .map(
       (color) => `
         <div class="color-row">
@@ -274,28 +399,43 @@ function createPaletteCard(name, colors) {
 
   return `
     <article class="palette-card">
-      <h3>${name}</h3>
-      <p>${colors.length} cores prontas para copiar</p>
+      <h3>${escapeHtml(palette.name)}</h3>
+      <p>${paletteColors.length} cores prontas para copiar</p>
+      ${metadata}
+      ${tagList ? `<div class="tag-list">${tagList}</div>` : ""}
       <div class="swatch-strip">${swatches}</div>
       <div class="color-list">${colorRows}</div>
       <button
-        class="favorite-btn${isFavorite(name) ? " is-favorite" : ""}"
+        class="favorite-btn${isFavorite(palette.name) ? " is-favorite" : ""}"
         type="button"
-        data-palette-name="${escapeAttribute(name)}"
-        aria-pressed="${isFavorite(name)}"
+        data-palette-name="${escapeAttribute(palette.name)}"
+        aria-pressed="${isFavorite(palette.name)}"
       >
-        ${isFavorite(name) ? "❤️ Favoritado" : "❤️ Favoritar"}
+        ${isFavorite(palette.name) ? "❤️ Favoritado" : "❤️ Favoritar"}
       </button>
       <button
         class="share-btn"
         type="button"
-        data-palette-name="${escapeAttribute(name)}"
-        data-palette-colors="${escapeAttribute(colors.join(" "))}"
+        data-palette-name="${escapeAttribute(palette.name)}"
+        data-palette-colors="${escapeAttribute(paletteColors.join(" "))}"
       >
         Compartilhar
       </button>
     </article>
   `;
+}
+
+function createPaletteMetadata(palette) {
+  const items = [
+    palette.category ? `<strong>${escapeHtml(palette.category)}</strong>` : "",
+    palette.mood ? escapeHtml(palette.mood) : "",
+    palette.temperature ? `Temperatura: ${escapeHtml(palette.temperature)}` : "",
+    palette.contrast ? `Contraste: ${escapeHtml(palette.contrast)}` : "",
+    palette.suggestedUse ? `Uso: ${escapeHtml(palette.suggestedUse)}` : ""
+  ].filter(Boolean);
+
+  if (!items.length) return "";
+  return `<div class="palette-details">${items.map((item) => `<span>${item}</span>`).join("")}</div>`;
 }
 
 function bindCopyButtons(container) {
@@ -400,6 +540,7 @@ function normalize(value) {
 
 function escapeHtml(value) {
   return value
+    .toString()
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
