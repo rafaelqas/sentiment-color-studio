@@ -328,7 +328,12 @@ function updateLanguage() {
 
   document.querySelectorAll("[data-translate]").forEach((element) => {
     const key = element.getAttribute("data-translate");
-    if (langData[key]) element.textContent = langData[key];
+    if (!langData[key]) return;
+    if (key === "subtitle") {
+      element.innerHTML = langData[key];
+      return;
+    }
+    element.textContent = langData[key];
   });
 
   document.querySelectorAll("[data-placeholder]").forEach((element) => {

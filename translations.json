@@ -1,7 +1,7 @@
 {
   "pt": {
     "title": "Sentiment Color Studio",
-    "subtitle": "Transforme uma vibe em cores.",
+    "subtitle": "Transforme uma <span class='highlight'>vibe</span> em cores.",
     "searchPlaceholder": "Digite um sentimento, ex: Café no Outono",
     "generateBtn": "Gerar Paleta",
     "copyBtn": "Copiar",
@@ -23,7 +23,7 @@
   },
   "en": {
     "title": "Sentiment Color Studio",
-    "subtitle": "Turn a vibe into colors.",
+    "subtitle": "Turn a <span class='highlight'>vibe</span> into colors.",
     "searchPlaceholder": "Type a feeling, e.g., Autumn Coffee",
     "generateBtn": "Generate Palette",
     "copyBtn": "Copy",
@@ -45,7 +45,7 @@
   },
   "jp": {
     "title": "センチメントカラーストゥジオ",
-    "subtitle": "気分を色に変えましょう。",
+    "subtitle": "<span class='highlight'>気分</span>を色に変えましょう。",
     "searchPlaceholder": "例: 秋のコーヒー",
     "generateBtn": "パレットを生成",
     "copyBtn": "コピー",

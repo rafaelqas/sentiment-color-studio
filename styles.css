@@ -1174,3 +1174,13 @@ body.dark .language-btn:hover,
   color: white;
   border-color: #4f46e5;
 }
+
+.highlight {
+  color: #4f46e5;
+  font-weight: bold;
+}
+
+body.dark .highlight,
+.dark-mode .highlight {
+  color: #93c5fd;
+}
