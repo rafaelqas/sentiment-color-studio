@@ -70,12 +70,16 @@ const popularNames = [
   "Jardim Botânico"
 ];
 
+const FAVORITES_KEY = "sentiment-favorite-palettes";
+
 let palettes = {};
+let favoriteNames = [];
 
 const searchInput = document.querySelector("#search-input");
 const searchForm = document.querySelector("#search-form");
 const autocompleteList = document.querySelector("#autocomplete-list");
 const resultsGrid = document.querySelector("#results-grid");
+const favoritesGrid = document.querySelector("#favorites-grid");
 const popularGrid = document.querySelector("#popular-grid");
 const themeToggle = document.querySelector("#theme-toggle");
 const toast = document.querySelector("#toast");
@@ -86,7 +90,9 @@ init();
 async function init() {
   applySavedTheme();
   palettes = await loadPalettes();
+  favoriteNames = loadFavoriteNames();
   renderResults(Object.entries(palettes));
+  renderFavoritePalettes();
   renderPopularPalettes();
 
   searchForm.addEventListener("submit", (event) => {
@@ -238,6 +244,20 @@ function renderPopularPalettes() {
   bindCopyButtons(popularGrid);
 }
 
+function renderFavoritePalettes() {
+  const favoriteEntries = favoriteNames
+    .filter((name) => palettes[name])
+    .map((name) => [name, palettes[name]]);
+
+  if (!favoriteEntries.length) {
+    favoritesGrid.innerHTML = '<p class="empty-state">Você ainda não favoritou nenhuma paleta.</p>';
+    return;
+  }
+
+  favoritesGrid.innerHTML = favoriteEntries.map(([name, colors]) => createPaletteCard(name, colors)).join("");
+  bindCopyButtons(favoritesGrid);
+}
+
 function createPaletteCard(name, colors) {
   const swatches = colors.map((color) => `<span style="background:${color}" aria-label="Cor ${color}"></span>`).join("");
   const colorRows = colors
@@ -259,6 +279,14 @@ function createPaletteCard(name, colors) {
       <div class="swatch-strip">${swatches}</div>
       <div class="color-list">${colorRows}</div>
       <button
+        class="favorite-btn${isFavorite(name) ? " is-favorite" : ""}"
+        type="button"
+        data-palette-name="${escapeAttribute(name)}"
+        aria-pressed="${isFavorite(name)}"
+      >
+        ${isFavorite(name) ? "❤️ Favoritado" : "❤️ Favoritar"}
+      </button>
+      <button
         class="share-btn"
         type="button"
         data-palette-name="${escapeAttribute(name)}"
@@ -277,6 +305,10 @@ function bindCopyButtons(container) {
 
   container.querySelectorAll(".share-btn").forEach((button) => {
     button.addEventListener("click", () => sharePalette(button.dataset.paletteName, button.dataset.paletteColors));
+  });
+
+  container.querySelectorAll(".favorite-btn").forEach((button) => {
+    button.addEventListener("click", () => toggleFavorite(button.dataset.paletteName));
   });
 }
 
@@ -303,6 +335,35 @@ function sharePalette(name, colors) {
   const text = `Acabei de gerar essa paleta no Sentiment Color Studio: ${name} + ${colors} #Design #Cores`;
   const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
   window.open(url, "_blank", "noopener,noreferrer");
+}
+
+function toggleFavorite(name) {
+  favoriteNames = isFavorite(name)
+    ? favoriteNames.filter((favoriteName) => favoriteName !== name)
+    : [...favoriteNames, name];
+
+  saveFavoriteNames();
+  filterPalettes(searchInput.value);
+  renderFavoritePalettes();
+  renderPopularPalettes();
+  showToast(isFavorite(name) ? `${name} adicionada às favoritas!` : `${name} removida das favoritas.`);
+}
+
+function isFavorite(name) {
+  return favoriteNames.includes(name);
+}
+
+function loadFavoriteNames() {
+  try {
+    const savedFavorites = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+    return Array.isArray(savedFavorites) ? savedFavorites.filter((name) => typeof name === "string") : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveFavoriteNames() {
+  localStorage.setItem(FAVORITES_KEY, JSON.stringify(favoriteNames));
 }
 
 function showToast(message) {

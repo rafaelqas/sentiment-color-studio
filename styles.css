@@ -308,12 +308,18 @@ h1 span {
 }
 
 .results-section,
+.favorites-section,
 .popular-section {
   padding: clamp(36px, 6vw, 72px) clamp(14px, 4vw, 48px);
 }
 
 .results-section {
   background: color-mix(in srgb, var(--soft) 75%, transparent);
+  border-bottom: 3px solid var(--line);
+}
+
+.favorites-section {
+  background: var(--bg);
   border-bottom: 3px solid var(--line);
 }
 
@@ -413,6 +419,18 @@ h1 span {
   background: var(--indigo);
   color: #ffffff;
   font-weight: 700;
+}
+
+.favorite-btn {
+  width: 100%;
+  margin-top: 14px;
+  background: var(--pink);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.favorite-btn.is-favorite {
+  background: var(--green);
 }
 
 .empty-state {
