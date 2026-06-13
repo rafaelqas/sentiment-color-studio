@@ -1,0 +1,4 @@
+name = "sentiment-color-studio"
+type = "pages"
+build.command = ""
+build.output = "./"
