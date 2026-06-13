@@ -168,8 +168,8 @@ let editingPaletteName = "";
 let activePaletteView = "all";
 let translations = {};
 let currentLanguage = "pt";
-let visiblePopularPalettes = 16;
-const palettesPerLoad = 16;
+let visiblePalettes = 12;
+const palettesPerLoad = 12;
 
 const searchInput = document.querySelector("#search-input");
 const searchForm = document.querySelector("#search-form");
@@ -192,7 +192,8 @@ const languageToggle = document.querySelector("#language-toggle");
 const toast = document.querySelector("#toast");
 const palettesContainer = document.querySelector("#palettes-container");
 const loadMoreBtn = document.querySelector("#load-more-btn");
-const scrollToTopBtn = document.querySelector("#scroll-to-top");
+const showLessBtn = document.querySelector("#show-less-btn");
+const scrollToTopBtn = document.querySelector("#scroll-to-top-btn");
 const editModal = document.querySelector("#edit-modal");
 const editModalTitle = document.querySelector("#edit-modal-title");
 const editPaletteName = document.querySelector("#edit-palette-name");
@@ -307,6 +308,9 @@ async function init() {
   // Paginação progressiva
   if (loadMoreBtn) {
     loadMoreBtn.addEventListener("click", loadMorePalettes);
+  }
+  if (showLessBtn) {
+    showLessBtn.addEventListener("click", showLessPalettes);
   }
   
   // Scroll to top
@@ -1058,41 +1062,49 @@ function updateResultsSummary(total, term) {
 }
 
 function renderPopularPalettes() {
-  // Galeria fixa com paletas popular, agora com paginação progressiva
-  const popularEntries = popularNames
-    .filter((name) => palettes[name])
-    .map((name) => [name, palettes[name]]);
+  // Galeria popular paginada com o catálogo atual.
+  const popularEntries = Object.entries(palettes);
 
   popularCount.textContent = `(${popularEntries.length})`;
   if (!popularEntries.length) {
     palettesContainer.innerHTML = createEmptyState("noResults", "exploreBtn", "explore");
     if (loadMoreBtn) loadMoreBtn.classList.add('hidden');
+    if (showLessBtn) showLessBtn.classList.add('hidden');
     return;
   }
 
   // Mostrar apenas as paletas visíveis
-  const visibleEntries = popularEntries.slice(0, visiblePopularPalettes);
+  const visibleEntries = popularEntries.slice(0, visiblePalettes);
   palettesContainer.innerHTML = visibleEntries.map(([name, colors]) => createPaletteCard(name, colors)).join("");
   bindPaletteCardButtons(palettesContainer);
   
   // Mostrar/Ocultar botão "Mostrar mais"
   if (loadMoreBtn) {
-    if (visiblePopularPalettes >= popularEntries.length) {
+    if (visiblePalettes >= popularEntries.length) {
       loadMoreBtn.classList.add('hidden');
     } else {
       loadMoreBtn.classList.remove('hidden');
     }
   }
+
+  if (showLessBtn) {
+    if (visiblePalettes > palettesPerLoad) {
+      showLessBtn.classList.remove('hidden');
+    } else {
+      showLessBtn.classList.add('hidden');
+    }
+  }
 }
 
 function loadMorePalettes() {
-  visiblePopularPalettes += palettesPerLoad;
+  visiblePalettes += palettesPerLoad;
   renderPopularPalettes();
 }
 
 function showLessPalettes() {
-  visiblePopularPalettes = palettesPerLoad;
+  visiblePalettes = palettesPerLoad;
   renderPopularPalettes();
+  document.querySelector("#popular-palettes")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function renderFavoritePalettes() {

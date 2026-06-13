@@ -104,7 +104,10 @@
           <h2 id="popular-title"><span data-translate="popularSection">&#128293; Paletas Populares</span> <span id="popular-count">(0)</span></h2>
         </div>
         <div id="palettes-container" class="palette-grid popular-grid"></div>
-        <button id="load-more-btn" class="load-more-btn" data-translate="loadMoreBtn">Mostrar mais</button>
+        <div class="pagination-actions">
+          <button id="load-more-btn" class="load-more-btn" type="button" data-translate="loadMoreBtn">Mostrar mais</button>
+          <button id="show-less-btn" class="load-more-btn hidden" type="button" data-translate="showLessBtn">Mostrar menos</button>
+        </div>
       </section>
 
       <section id="my-palettes" class="custom-section saved-section palette-collection-section" aria-labelledby="custom-title">
@@ -140,7 +143,7 @@
         </div>
       </div>
     </div>
-    <button id="scroll-to-top" class="scroll-to-top-btn" data-translate="scrollToTopBtn">↑ Topo</button>
+    <button id="scroll-to-top-btn" class="scroll-to-top-btn" type="button" data-translate="scrollToTopBtn">↑ Topo</button>
     <script src="data/semantic-map.js"></script>
     <script src="script.js"></script>
   </body>
