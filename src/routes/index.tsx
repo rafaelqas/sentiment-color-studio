@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, Copy, Github, Heart, Palette, Search, Sparkles, WandSparkles } from "lucide-react";
+import { Check, Copy, Github, Heart, Moon, Palette, Search, Sparkles, Sun } from "lucide-react";
 import { useState } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
@@ -39,11 +40,19 @@ function Index() {
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [showResults, setShowResults] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
+  const [isDark, setIsDark] = useState(false);
 
   const copyHex = async (hex: string) => {
     await navigator.clipboard.writeText(hex);
     setCopied(hex);
+    toast.success(`Hex ${hex} copiado!`);
     window.setTimeout(() => setCopied((current) => (current === hex ? null : current)), 2000);
+  };
+
+  const toggleTheme = () => {
+    const nextTheme = !isDark;
+    setIsDark(nextTheme);
+    document.documentElement.classList.toggle("dark", nextTheme);
   };
 
   const generatePalettes = () => {
@@ -60,7 +69,12 @@ function Index() {
             <span className="flex size-9 rotate-[-4deg] items-center justify-center rounded-lg border-2 border-foreground bg-primary text-primary-foreground shadow-brutal"><Palette size={19} /></span>
             VibePalette
           </a>
-          <Button variant="donate" size="default"><Heart fill="currentColor" /> Doar</Button>
+          <div className="flex items-center gap-2">
+            <Button variant="outline" size="icon" onClick={toggleTheme} aria-label={isDark ? "Ativar tema claro" : "Ativar tema escuro"} aria-pressed={isDark}>
+              {isDark ? <Sun /> : <Moon />}
+            </Button>
+            <Button variant="donate" size="default"><Heart fill="currentColor" /> <span className="hidden sm:inline">Apoie o Projeto</span><span className="sm:hidden">Apoie</span> ❤️</Button>
+          </div>
         </div>
       </header>
 
@@ -86,7 +100,7 @@ function Index() {
                     className="w-full bg-transparent text-base outline-none placeholder:text-muted-foreground"
                   />
                 </label>
-                <Button variant="hero" size="lg" onClick={generatePalettes}><WandSparkles /> Gerar Paleta</Button>
+                <Button variant="hero" size="lg" onClick={generatePalettes}><Palette /> Gerar Paleta</Button>
               </div>
               {showSuggestions && (
                 <div className="absolute top-full z-20 mt-2 w-full rounded-xl border-2 border-foreground bg-card p-2 shadow-brutal">
@@ -113,15 +127,15 @@ function Index() {
 
         <section className="px-5 py-16 md:px-8 md:py-20">
           <div className="mx-auto max-w-7xl">
-            <div className="mb-8"><p className="mb-2 text-sm font-bold uppercase tracking-widest text-primary">Inspiração da comunidade</p><h2 className="text-3xl font-bold tracking-tight md:text-4xl">🔥 Paletas em Destaque</h2></div>
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{popular.map((palette) => <PopularCard key={palette.title} palette={palette} />)}</div>
+            <div className="mb-8"><p className="mb-2 text-sm font-bold uppercase tracking-widest text-primary">Inspiração da comunidade</p><h2 className="text-3xl font-bold tracking-tight md:text-4xl">🔥 Paletas Populares</h2></div>
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">{popular.map((palette) => <PopularCard key={palette.title} palette={palette} />)}</div>
           </div>
         </section>
       </main>
 
       <footer className="border-t-2 border-foreground bg-card px-5 py-7">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 text-sm sm:flex-row">
-          <p className="font-medium">Feito com <span className="text-donation">❤️</span> | 100% Grátis e Open Source</p>
+          <div className="flex flex-col items-center gap-3 sm:flex-row"><p className="font-medium">Feito com <span className="text-donation">❤️</span></p><Button variant="donate" size="sm"><Heart fill="currentColor" /> Apoie o Projeto ❤️</Button><span className="text-muted-foreground">Open Source | 100% Grátis</span></div>
           <nav className="flex gap-5" aria-label="Redes sociais"><a href="https://github.com" className="flex items-center gap-1.5 font-semibold hover:text-primary"><Github size={17} /> GitHub</a><a href="https://x.com" className="font-semibold hover:text-primary">Twitter/X</a></nav>
         </div>
       </footer>
