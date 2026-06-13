@@ -172,7 +172,7 @@ let currentLanguage = "pt";
 
 const searchInput = document.querySelector("#search-input");
 const searchForm = document.querySelector("#search-form");
-const paletteFilter = document.querySelector("#palette-filter");
+const filterButtons = document.querySelectorAll(".filter-btn");
 const autocompleteList = document.querySelector("#autocomplete-list");
 const resultsSection = document.querySelector(".results-section");
 const resultsGrid = document.querySelector("#results-grid");
@@ -231,9 +231,14 @@ async function init() {
   });
 
   searchInput.addEventListener("keydown", handleAutocompleteKeydown);
-  paletteFilter.addEventListener("change", () => {
-    activePaletteView = paletteFilter.value;
-    applyPaletteViewFilter();
+  
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      filterButtons.forEach((btn) => btn.classList.remove("active"));
+      button.classList.add("active");
+      activePaletteView = button.dataset.filter;
+      applyPaletteViewFilter();
+    });
   });
 
   document.addEventListener("click", (event) => {
@@ -1057,7 +1062,8 @@ function handleEmptyAction(action) {
   if (action !== "explore") return;
 
   activePaletteView = "all";
-  paletteFilter.value = "all";
+  filterButtons.forEach((btn) => btn.classList.remove("active"));
+  document.querySelector(".filter-btn[data-filter='all']")?.classList.add("active");
   applyPaletteViewFilter();
   document.querySelector("#popular-palettes")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
