@@ -74,10 +74,12 @@ let palettes = {};
 
 const searchInput = document.querySelector("#search-input");
 const searchForm = document.querySelector("#search-form");
+const autocompleteList = document.querySelector("#autocomplete-list");
 const resultsGrid = document.querySelector("#results-grid");
 const popularGrid = document.querySelector("#popular-grid");
 const themeToggle = document.querySelector("#theme-toggle");
 const toast = document.querySelector("#toast");
+let activeSuggestionIndex = -1;
 
 init();
 
@@ -94,6 +96,19 @@ async function init() {
 
   searchInput.addEventListener("input", (event) => {
     filterPalettes(event.target.value);
+    renderAutocomplete(event.target.value);
+  });
+
+  searchInput.addEventListener("focus", () => {
+    renderAutocomplete(searchInput.value);
+  });
+
+  searchInput.addEventListener("keydown", handleAutocompleteKeydown);
+
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".autocomplete")) {
+      hideAutocomplete();
+    }
   });
 
   themeToggle.addEventListener("click", toggleTheme);
@@ -118,6 +133,89 @@ function filterPalettes(term) {
   });
 
   renderResults(filtered);
+}
+
+function renderAutocomplete(term) {
+  const normalizedTerm = normalize(term);
+  const suggestions = Object.keys(palettes)
+    .filter((name) => !normalizedTerm || normalize(name).includes(normalizedTerm))
+    .slice(0, 8);
+
+  if (!suggestions.length) {
+    hideAutocomplete();
+    return;
+  }
+
+  activeSuggestionIndex = -1;
+  autocompleteList.innerHTML = suggestions
+    .map(
+      (name, index) => `
+        <li role="option" id="autocomplete-option-${index}">
+          <button class="autocomplete-option" type="button" data-palette-name="${escapeAttribute(name)}">
+            ${escapeHtml(name)}
+          </button>
+        </li>
+      `
+    )
+    .join("");
+
+  autocompleteList.classList.add("is-visible");
+  searchInput.setAttribute("aria-expanded", "true");
+
+  autocompleteList.querySelectorAll(".autocomplete-option").forEach((button) => {
+    button.addEventListener("click", () => selectSuggestion(button.dataset.paletteName));
+  });
+}
+
+function hideAutocomplete() {
+  activeSuggestionIndex = -1;
+  autocompleteList.classList.remove("is-visible");
+  autocompleteList.innerHTML = "";
+  searchInput.setAttribute("aria-expanded", "false");
+  searchInput.removeAttribute("aria-activedescendant");
+}
+
+function handleAutocompleteKeydown(event) {
+  const options = [...autocompleteList.querySelectorAll(".autocomplete-option")];
+  if (!options.length || !autocompleteList.classList.contains("is-visible")) return;
+
+  if (event.key === "ArrowDown") {
+    event.preventDefault();
+    activeSuggestionIndex = (activeSuggestionIndex + 1) % options.length;
+    updateActiveSuggestion(options);
+  }
+
+  if (event.key === "ArrowUp") {
+    event.preventDefault();
+    activeSuggestionIndex = (activeSuggestionIndex - 1 + options.length) % options.length;
+    updateActiveSuggestion(options);
+  }
+
+  if (event.key === "Enter" && activeSuggestionIndex >= 0) {
+    event.preventDefault();
+    selectSuggestion(options[activeSuggestionIndex].dataset.paletteName);
+  }
+
+  if (event.key === "Escape") {
+    hideAutocomplete();
+  }
+}
+
+function updateActiveSuggestion(options) {
+  options.forEach((option, index) => {
+    option.classList.toggle("is-active", index === activeSuggestionIndex);
+  });
+
+  const activeOption = options[activeSuggestionIndex];
+  searchInput.setAttribute("aria-activedescendant", activeOption.parentElement.id);
+  activeOption.scrollIntoView({ block: "nearest" });
+}
+
+function selectSuggestion(name) {
+  searchInput.value = name;
+  filterPalettes(name);
+  hideAutocomplete();
+  searchInput.focus();
 }
 
 function renderResults(entries) {
@@ -220,4 +318,17 @@ function normalize(value) {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim();
+}
+
+function escapeHtml(value) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function escapeAttribute(value) {
+  return escapeHtml(value);
 }

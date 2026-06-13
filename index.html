@@ -47,12 +47,18 @@
           <form class="search-panel" id="search-form">
             <label class="search-label" for="search-input">Buscar paletas</label>
             <div class="search-row">
-              <input
-                id="search-input"
-                type="search"
-                placeholder="Digite um termo, ex: Tokyo, café, praia..."
-                autocomplete="off"
-              />
+              <div class="autocomplete">
+                <input
+                  id="search-input"
+                  type="search"
+                  placeholder="Digite um termo, ex: Tokyo, café, praia..."
+                  autocomplete="off"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="autocomplete-list"
+                />
+                <ul id="autocomplete-list" class="autocomplete-list" role="listbox"></ul>
+              </div>
               <button type="submit">Buscar</button>
             </div>
           </form>
