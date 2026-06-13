@@ -71,6 +71,7 @@ const popularNames = [
 ];
 
 const FAVORITES_KEY = "sentiment-favorite-palettes";
+const CUSTOM_PALETTES_KEY = "customPalettes";
 const NO_RESULTS_MESSAGE =
   'Nenhuma paleta forte encontrada. Tente termos como "calma", "cyberpunk", "noir", "amor", "floresta", "anos 80", "horror" ou "luxo".';
 const SEARCH_MIN_SCORE = 22;
@@ -160,6 +161,8 @@ const SEMANTIC_RELATIONS = mergeSemanticRelations(BASE_SEMANTIC_RELATIONS, EXTER
 let palettes = {};
 let favoriteNames = [];
 let searchIndex = [];
+let customPalettes = {};
+let editingPaletteName = "";
 
 const searchInput = document.querySelector("#search-input");
 const searchForm = document.querySelector("#search-form");
@@ -168,20 +171,30 @@ const resultsGrid = document.querySelector("#results-grid");
 const resultsSummary = document.querySelector("#results-summary");
 const favoritesGrid = document.querySelector("#favorites-grid");
 const popularGrid = document.querySelector("#popular-grid");
+const customGrid = document.querySelector("#custom-grid");
 const themeToggle = document.querySelector("#theme-toggle");
 const toast = document.querySelector("#toast");
+const editModal = document.querySelector("#edit-modal");
+const editModalTitle = document.querySelector("#edit-modal-title");
+const editPaletteName = document.querySelector("#edit-palette-name");
+const editColorList = document.querySelector("#edit-color-list");
+const savePaletteButton = document.querySelector("#save-palette");
+const cancelEditButton = document.querySelector("#cancel-edit");
+const deletePaletteButton = document.querySelector("#delete-palette");
 let activeSuggestionIndex = -1;
 
 init();
 
 async function init() {
   applySavedTheme();
+  customPalettes = loadCustomPalettes();
   palettes = await loadPalettes();
   searchIndex = buildSearchIndex(palettes);
   favoriteNames = loadFavoriteNames();
   renderResults(Object.entries(palettes));
   renderFavoritePalettes();
   renderPopularPalettes();
+  renderCustomPalettes();
 
   searchForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -206,6 +219,15 @@ async function init() {
   });
 
   themeToggle.addEventListener("click", toggleTheme);
+  savePaletteButton.addEventListener("click", saveEditedPalette);
+  cancelEditButton.addEventListener("click", closeEditModal);
+  deletePaletteButton.addEventListener("click", deleteEditedPalette);
+  editModal.addEventListener("click", (event) => {
+    if (event.target === editModal) closeEditModal();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && editModal.classList.contains("is-visible")) closeEditModal();
+  });
   exposeSearchDebug();
 }
 
@@ -218,11 +240,15 @@ async function loadPalettes() {
 
     return mergePaletteCatalogs(
       normalizePaletteCollection(legacyData),
-      normalizePaletteCollection(expandedData)
+      normalizePaletteCollection(expandedData),
+      normalizePaletteCollection(customPalettes, "custom")
     );
   } catch (error) {
     // Mantém o site funcional quando aberto direto pelo arquivo index.html.
-    return normalizePaletteCollection(FALLBACK_PALETTES);
+    return mergePaletteCatalogs(
+      normalizePaletteCollection(FALLBACK_PALETTES),
+      normalizePaletteCollection(customPalettes, "custom")
+    );
   }
 }
 
@@ -232,13 +258,13 @@ async function fetchJson(path) {
   return response.json();
 }
 
-function normalizePaletteCollection(data) {
+function normalizePaletteCollection(data, source = "catalog") {
   const entries = Array.isArray(data)
     ? data.map((palette) => [palette.name, palette])
     : Object.entries(data);
 
   return entries.reduce((catalog, [name, palette]) => {
-    const normalizedPalette = normalizePaletteRecord(name, palette);
+    const normalizedPalette = normalizePaletteRecord(name, palette, source);
     if (normalizedPalette) {
       catalog[normalizedPalette.name] = normalizedPalette;
     }
@@ -246,7 +272,7 @@ function normalizePaletteCollection(data) {
   }, {});
 }
 
-function normalizePaletteRecord(name, palette) {
+function normalizePaletteRecord(name, palette, source = "catalog") {
   if (Array.isArray(palette)) {
     return {
       id: createPaletteId(name),
@@ -258,7 +284,7 @@ function normalizePaletteRecord(name, palette) {
       temperature: "",
       contrast: "",
       mood: "",
-      metadata: { source: "legacy" }
+      metadata: { source }
     };
   }
 
@@ -278,7 +304,7 @@ function normalizePaletteRecord(name, palette) {
     temperature: palette.temperature || palette.temperatura || "",
     contrast: palette.contrast || palette.contraste || "",
     mood: palette.mood || palette.clima || palette.sentimento || palette.ambiente || "",
-    metadata: { ...palette }
+    metadata: { ...palette, source }
   };
 }
 
@@ -297,7 +323,10 @@ function mergePaletteCatalogs(...catalogs) {
         return;
       }
 
-      if (getPaletteCompletenessScore(palette) > getPaletteCompletenessScore(merged[existingName])) {
+      if (
+        palette.metadata?.source === "custom" ||
+        getPaletteCompletenessScore(palette) > getPaletteCompletenessScore(merged[existingName])
+      ) {
         delete merged[existingName];
         namesBySignature[signature] = palette.name;
         merged[palette.name] = palette;
@@ -841,7 +870,7 @@ function renderResults(entries, options = {}) {
   }
 
   resultsGrid.innerHTML = entries.map(([name, colors, reasons]) => createPaletteCard(name, colors, reasons)).join("");
-  bindCopyButtons(resultsGrid);
+  bindPaletteCardButtons(resultsGrid);
 }
 
 function updateResultsSummary(total, term) {
@@ -862,7 +891,7 @@ function renderPopularPalettes() {
     .map((name) => [name, palettes[name]]);
 
   popularGrid.innerHTML = popularEntries.map(([name, colors]) => createPaletteCard(name, colors)).join("");
-  bindCopyButtons(popularGrid);
+  bindPaletteCardButtons(popularGrid);
 }
 
 function renderFavoritePalettes() {
@@ -876,7 +905,22 @@ function renderFavoritePalettes() {
   }
 
   favoritesGrid.innerHTML = favoriteEntries.map(([name, colors]) => createPaletteCard(name, colors)).join("");
-  bindCopyButtons(favoritesGrid);
+  bindPaletteCardButtons(favoritesGrid);
+}
+
+function renderCustomPalettes() {
+  // Paletas editadas ficam separadas para não sobrescrever o catálogo original em disco.
+  const customEntries = Object.entries(customPalettes)
+    .map(([name, colors]) => [name, normalizePaletteRecord(name, colors, "custom")])
+    .filter(([, palette]) => palette);
+
+  if (!customEntries.length) {
+    customGrid.innerHTML = '<p class="empty-state">Você ainda não salvou nenhuma paleta personalizada.</p>';
+    return;
+  }
+
+  customGrid.innerHTML = customEntries.map(([name, palette]) => createPaletteCard(name, palette)).join("");
+  bindPaletteCardButtons(customGrid);
 }
 
 function createPaletteCard(name, colors, reasons = []) {
@@ -921,6 +965,13 @@ function createPaletteCard(name, colors, reasons = []) {
         ${isFavorite(palette.name) ? "❤️ Favoritado" : "❤️ Favoritar"}
       </button>
       <button
+        class="edit-btn"
+        type="button"
+        data-palette-name="${escapeAttribute(palette.name)}"
+      >
+        ✏️ Editar
+      </button>
+      <button
         class="share-btn"
         type="button"
         data-palette-name="${escapeAttribute(palette.name)}"
@@ -945,7 +996,7 @@ function createPaletteMetadata(palette) {
   return `<div class="palette-details">${items.map((item) => `<span>${item}</span>`).join("")}</div>`;
 }
 
-function bindCopyButtons(container) {
+function bindPaletteCardButtons(container) {
   container.querySelectorAll(".copy-btn").forEach((button) => {
     button.addEventListener("click", () => copyHex(button.dataset.hex));
   });
@@ -956,6 +1007,10 @@ function bindCopyButtons(container) {
 
   container.querySelectorAll(".favorite-btn").forEach((button) => {
     button.addEventListener("click", () => toggleFavorite(button.dataset.paletteName));
+  });
+
+  container.querySelectorAll(".edit-btn").forEach((button) => {
+    button.addEventListener("click", () => openEditModal(button.dataset.paletteName));
   });
 }
 
@@ -982,6 +1037,102 @@ function sharePalette(name, colors) {
   const text = `Acabei de gerar essa paleta no Sentiment Color Studio: ${name} + ${colors} #Design #Cores`;
   const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
   window.open(url, "_blank", "noopener,noreferrer");
+}
+
+function openEditModal(name) {
+  // Reaproveita um único modal para editar paletas do catálogo ou customizadas.
+  const palette = palettes[name] || normalizePaletteRecord(name, customPalettes[name], "custom");
+  if (!palette) return;
+
+  editingPaletteName = name;
+  editModalTitle.textContent = `Editar Paleta: ${palette.name}`;
+  editPaletteName.value = palette.name;
+  editColorList.innerHTML = palette.colors
+    .map(
+      (color, index) => `
+        <label class="edit-color-row">
+          <span>Cor ${index + 1}</span>
+          <input type="color" value="${color}" data-color-index="${index}" />
+          <code>${color}</code>
+        </label>
+      `
+    )
+    .join("");
+
+  editColorList.querySelectorAll('input[type="color"]').forEach((input) => {
+    input.addEventListener("input", () => {
+      input.nextElementSibling.textContent = input.value.toUpperCase();
+    });
+  });
+
+  deletePaletteButton.hidden = !customPalettes[editingPaletteName];
+  editModal.classList.add("is-visible");
+  editModal.setAttribute("aria-hidden", "false");
+  editPaletteName.focus();
+}
+
+function closeEditModal() {
+  editModal.classList.remove("is-visible");
+  editModal.setAttribute("aria-hidden", "true");
+  editingPaletteName = "";
+}
+
+function saveEditedPalette() {
+  // O formato em localStorage segue o contrato customPalettes: { nome: [hex...] }.
+  const nextName = editPaletteName.value.trim();
+  const nextColors = [...editColorList.querySelectorAll('input[type="color"]')].map((input) => input.value.toUpperCase());
+
+  if (!nextName || !nextColors.length) return;
+
+  if (editingPaletteName && editingPaletteName !== nextName && customPalettes[editingPaletteName]) {
+    delete customPalettes[editingPaletteName];
+  }
+
+  customPalettes[nextName] = nextColors;
+  persistCustomPalettes();
+  refreshCatalogAfterCustomChange();
+  closeEditModal();
+  showToast("Paleta salva com sucesso!");
+}
+
+function deleteEditedPalette() {
+  if (!editingPaletteName || !customPalettes[editingPaletteName]) {
+    closeEditModal();
+    return;
+  }
+
+  delete customPalettes[editingPaletteName];
+  persistCustomPalettes();
+  refreshCatalogAfterCustomChange();
+  closeEditModal();
+  showToast("Paleta personalizada excluída.");
+}
+
+function loadCustomPalettes() {
+  // Descarta registros inválidos para evitar quebrar o render se o storage for editado manualmente.
+  try {
+    const savedPalettes = JSON.parse(localStorage.getItem(CUSTOM_PALETTES_KEY) || "{}");
+    return Object.entries(savedPalettes).reduce((validPalettes, [name, colors]) => {
+      const cleanColors = sanitizeColors(colors);
+      if (name && cleanColors.length) validPalettes[name] = cleanColors;
+      return validPalettes;
+    }, {});
+  } catch (error) {
+    return {};
+  }
+}
+
+function persistCustomPalettes() {
+  localStorage.setItem(CUSTOM_PALETTES_KEY, JSON.stringify(customPalettes));
+}
+
+async function refreshCatalogAfterCustomChange() {
+  palettes = await loadPalettes();
+  searchIndex = buildSearchIndex(palettes);
+  filterPalettes(searchInput.value);
+  renderFavoritePalettes();
+  renderPopularPalettes();
+  renderCustomPalettes();
 }
 
 function toggleFavorite(name) {
