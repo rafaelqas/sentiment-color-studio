@@ -382,8 +382,7 @@ function toggleTheme() {
 
 function applySavedTheme() {
   const savedTheme = localStorage.getItem("sentiment-theme");
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const shouldUseDark = savedTheme ? savedTheme === "dark" : prefersDark;
+  const shouldUseDark = savedTheme === "dark";
 
   document.body.classList.toggle("dark", shouldUseDark);
   themeToggle.textContent = shouldUseDark ? "✨" : "☾";
