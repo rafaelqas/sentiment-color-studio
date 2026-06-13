@@ -204,12 +204,46 @@ const clearFavoritesButton = document.querySelector("#clear-favorites");
 const clearCustomPalettesButton = document.querySelector("#clear-custom-palettes");
 let activeSuggestionIndex = -1;
 
+// Funções de detecção automática
+function detectSystemTheme() {
+  if (typeof window === 'undefined' || !window.matchMedia) return 'light';
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function applyInitialTheme() {
+  const savedTheme = localStorage.getItem("sentiment-theme");
+  const theme = savedTheme || detectSystemTheme();
+  document.body.classList.toggle("dark", theme === "dark");
+  themeToggle.textContent = theme === "dark" ? "✨" : "☾";
+  themeToggle.setAttribute("aria-label", t("darkModeToggle"));
+}
+
+function detectSystemLanguage() {
+  if (typeof navigator === 'undefined' || !navigator.language) return 'pt';
+  
+  const lang = navigator.language.toLowerCase();
+  if (lang.includes('pt') || lang === 'gl') return 'pt';
+  if (lang.includes('ja')) return 'jp';
+  return 'en';
+}
+
+function applyInitialLanguage() {
+  const savedLang = localStorage.getItem(LANGUAGE_KEY);
+  if (savedLang && translations[savedLang]) {
+    currentLanguage = savedLang;
+  } else {
+    currentLanguage = detectSystemLanguage();
+  }
+  updateLanguage();
+  updateLanguageButton();
+}
+
 init();
 
 async function init() {
   await loadTranslations();
-  initLanguage();
-  applySavedTheme();
+  applyInitialLanguage();
+  applyInitialTheme();
   customPalettes = loadCustomPalettes();
   palettes = await loadPalettes();
   searchIndex = buildSearchIndex(palettes);
