@@ -337,6 +337,33 @@ h1 span {
   white-space: nowrap;
 }
 
+.palette-filter-label {
+  display: block;
+  margin: 14px 0 8px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.palette-filter {
+  width: 100%;
+  min-height: 44px;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  background: #1f2937;
+  color: #ffffff;
+  padding: 0 12px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.palette-filter:focus {
+  outline: 0;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.22);
+}
+
 .results-section,
 .favorites-section,
 .custom-section,
@@ -552,6 +579,22 @@ h1 span {
   color: var(--muted);
   font-weight: 700;
   text-align: center;
+}
+
+.collection-empty {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.collection-empty p {
+  margin: 0;
+}
+
+.empty-action-btn {
+  background: var(--indigo);
+  color: #ffffff;
+  font-weight: 700;
 }
 
 .toast {
@@ -918,6 +961,11 @@ h1 span::after {
 .favorites-section,
 .popular-section {
   padding-block: clamp(48px, 6vw, 78px);
+}
+
+.palette-collection-section {
+  padding: 20px;
+  border-top: 1px solid #374151;
 }
 
 .section-heading {

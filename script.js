@@ -164,17 +164,24 @@ let favoritePalettes = {};
 let searchIndex = [];
 let customPalettes = {};
 let editingPaletteName = "";
+let activePaletteView = "all";
 
 const searchInput = document.querySelector("#search-input");
 const searchForm = document.querySelector("#search-form");
+const paletteFilter = document.querySelector("#palette-filter");
 const autocompleteList = document.querySelector("#autocomplete-list");
+const resultsSection = document.querySelector(".results-section");
 const resultsGrid = document.querySelector("#results-grid");
 const resultsSummary = document.querySelector("#results-summary");
 const favoritesSection = document.querySelector("#my-favorites");
 const favoritesGrid = document.querySelector("#favorites-grid");
+const favoritesCount = document.querySelector("#favorites-count");
+const popularSection = document.querySelector("#popular-palettes");
 const popularGrid = document.querySelector("#popular-grid");
+const popularCount = document.querySelector("#popular-count");
 const customSection = document.querySelector("#my-palettes");
 const customGrid = document.querySelector("#custom-grid");
+const customCount = document.querySelector("#custom-count");
 const themeToggle = document.querySelector("#theme-toggle");
 const toast = document.querySelector("#toast");
 const editModal = document.querySelector("#edit-modal");
@@ -200,6 +207,7 @@ async function init() {
   renderFavoritePalettes();
   renderPopularPalettes();
   renderCustomPalettes();
+  applyPaletteViewFilter();
 
   searchForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -216,10 +224,19 @@ async function init() {
   });
 
   searchInput.addEventListener("keydown", handleAutocompleteKeydown);
+  paletteFilter.addEventListener("change", () => {
+    activePaletteView = paletteFilter.value;
+    applyPaletteViewFilter();
+  });
 
   document.addEventListener("click", (event) => {
     if (!event.target.closest(".autocomplete")) {
       hideAutocomplete();
+    }
+
+    const emptyAction = event.target.closest("[data-empty-action]");
+    if (emptyAction) {
+      handleEmptyAction(emptyAction.dataset.emptyAction);
     }
   });
 
@@ -897,6 +914,12 @@ function renderPopularPalettes() {
     .filter((name) => palettes[name])
     .map((name) => [name, palettes[name]]);
 
+  popularCount.textContent = `(${popularEntries.length})`;
+  if (!popularEntries.length) {
+    popularGrid.innerHTML = createEmptyState("Nenhuma paleta aqui ainda. Adicione uma!", "Explorar Paletas Populares", "explore");
+    return;
+  }
+
   popularGrid.innerHTML = popularEntries.map(([name, colors]) => createPaletteCard(name, colors)).join("");
   bindPaletteCardButtons(popularGrid);
 }
@@ -906,13 +929,12 @@ function renderFavoritePalettes() {
     .filter((name) => palettes[name])
     .map((name) => [name, palettes[name]]);
 
+  favoritesCount.textContent = `(${favoriteEntries.length})`;
   if (!favoriteEntries.length) {
-    favoritesSection.hidden = true;
-    favoritesGrid.innerHTML = "";
+    favoritesGrid.innerHTML = createEmptyState("Nenhuma paleta aqui ainda. Adicione uma!", "Explorar Paletas Populares", "explore");
     return;
   }
 
-  favoritesSection.hidden = false;
   favoritesGrid.innerHTML = favoriteEntries.map(([name, colors]) => createPaletteCard(name, colors)).join("");
   bindPaletteCardButtons(favoritesGrid);
 }
@@ -923,15 +945,43 @@ function renderCustomPalettes() {
     .map(([name, colors]) => [name, normalizePaletteRecord(name, colors, "custom")])
     .filter(([, palette]) => palette);
 
+  customCount.textContent = `(${customEntries.length})`;
   if (!customEntries.length) {
-    customSection.hidden = true;
-    customGrid.innerHTML = "";
+    customGrid.innerHTML = createEmptyState("Nenhuma paleta aqui ainda. Adicione uma!", "Criar a partir de uma paleta", "explore");
     return;
   }
 
-  customSection.hidden = false;
   customGrid.innerHTML = customEntries.map(([name, palette]) => createPaletteCard(name, palette)).join("");
   bindPaletteCardButtons(customGrid);
+}
+
+function createEmptyState(message, actionLabel, action) {
+  return `
+    <div class="empty-state collection-empty">
+      <p>${escapeHtml(message)}</p>
+      <button class="empty-action-btn" type="button" data-empty-action="${escapeAttribute(action)}">
+        ${escapeHtml(actionLabel)}
+      </button>
+    </div>
+  `;
+}
+
+function applyPaletteViewFilter() {
+  const showAll = activePaletteView === "all";
+
+  resultsSection.hidden = !showAll;
+  popularSection.hidden = !showAll;
+  favoritesSection.hidden = !(showAll || activePaletteView === "favorites");
+  customSection.hidden = !(showAll || activePaletteView === "custom");
+}
+
+function handleEmptyAction(action) {
+  if (action !== "explore") return;
+
+  activePaletteView = "all";
+  paletteFilter.value = "all";
+  applyPaletteViewFilter();
+  document.querySelector("#popular-palettes")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function createPaletteCard(name, colors, reasons = []) {
@@ -1159,6 +1209,7 @@ async function refreshCatalogAfterCustomChange() {
   renderFavoritePalettes();
   renderPopularPalettes();
   renderCustomPalettes();
+  applyPaletteViewFilter();
 }
 
 function toggleFavorite(name) {
@@ -1175,6 +1226,7 @@ function toggleFavorite(name) {
   renderFavoritePalettes();
   renderPopularPalettes();
   renderCustomPalettes();
+  applyPaletteViewFilter();
   showToast(wasFavorite ? "Removido dos favoritos!" : "Paleta adicionada aos favoritos!");
 }
 
@@ -1229,6 +1281,7 @@ function clearFavoritePalettes() {
   renderFavoritePalettes();
   renderPopularPalettes();
   renderCustomPalettes();
+  applyPaletteViewFilter();
   showToast("Favoritos limpos!");
 }
 

@@ -64,6 +64,12 @@
               </div>
               <button type="submit">Gerar paleta <span aria-hidden="true">✦</span></button>
             </div>
+            <label class="palette-filter-label" for="palette-filter">Filtrar visualizaÃ§Ã£o</label>
+            <select id="palette-filter" class="palette-filter">
+              <option value="all">Todas as Paletas</option>
+              <option value="favorites">Meus Favoritos</option>
+              <option value="custom">Minhas Paletas</option>
+            </select>
           </form>
           <div class="feature-notes" aria-label="Recursos disponíveis">
             <span>Favoritos</span>
@@ -82,27 +88,27 @@
         <div id="results-grid" class="palette-grid" aria-live="polite"></div>
       </section>
 
-      <section id="my-favorites" class="favorites-section saved-section" aria-labelledby="favorites-title" hidden>
+      <section id="my-favorites" class="favorites-section saved-section palette-collection-section" aria-labelledby="favorites-title">
         <div class="section-heading">
           <p class="eyebrow">Coleção salva</p>
-          <h2 id="favorites-title">Meus Favoritos</h2>
+          <h2 id="favorites-title">&#10084;&#65039; Meus Favoritos <span id="favorites-count">(0)</span></h2>
           <button id="clear-favorites" class="clear-section-btn" type="button">Limpar Tudo</button>
         </div>
         <div id="favorites-grid" class="palette-grid" aria-live="polite"></div>
       </section>
 
-      <section id="popular-palettes" class="popular-section" aria-labelledby="popular-title">
+      <section id="popular-palettes" class="popular-section palette-collection-section" aria-labelledby="popular-title">
         <div class="section-heading">
           <p class="eyebrow">Favoritas da comunidade</p>
-          <h2 id="popular-title">Paletas Populares</h2>
+          <h2 id="popular-title">&#128293; Paletas Populares <span id="popular-count">(0)</span></h2>
         </div>
         <div id="popular-grid" class="palette-grid popular-grid"></div>
       </section>
 
-      <section id="my-palettes" class="custom-section saved-section" aria-labelledby="custom-title" hidden>
+      <section id="my-palettes" class="custom-section saved-section palette-collection-section" aria-labelledby="custom-title">
         <div class="section-heading">
           <p class="eyebrow">Criações salvas</p>
-          <h2 id="custom-title">Minhas Paletas</h2>
+          <h2 id="custom-title">&#9999;&#65039; Minhas Paletas <span id="custom-count">(0)</span></h2>
           <button id="clear-custom-palettes" class="clear-section-btn" type="button">Limpar Tudo</button>
         </div>
         <div id="custom-grid" class="palette-grid" aria-live="polite"></div>
