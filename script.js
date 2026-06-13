@@ -71,14 +71,83 @@ const popularNames = [
 ];
 
 const FAVORITES_KEY = "sentiment-favorite-palettes";
+const NO_RESULTS_MESSAGE =
+  'Nenhuma paleta forte encontrada. Tente termos como "calma", "cyberpunk", "noir", "amor", "floresta", "anos 80", "horror" ou "luxo".';
+const SEARCH_MIN_SCORE = 22;
+
+const SEMANTIC_RELATIONS = {
+  tristeza: ["melancolia", "saudade", "solidao", "chuva", "azul", "cinza", "noite", "silencio", "frio"],
+  melancolia: ["tristeza", "saudade", "solidao", "azul", "cinza", "noite", "inverno"],
+  saudade: ["tristeza", "melancolia", "nostalgia", "memoria", "azul", "cinza", "chuva", "outono"],
+  solidao: ["tristeza", "melancolia", "silencio", "noite", "azul", "cinza", "frio"],
+  alegria: ["feliz", "festa", "solar", "verao", "amarelo", "laranja", "vibrante", "pop"],
+  feliz: ["alegria", "festa", "solar", "amarelo", "colorido"],
+  raiva: ["furia", "tensao", "perigo", "vermelho", "preto", "alarme", "fogo", "intenso"],
+  furia: ["raiva", "tensao", "perigo", "vermelho", "preto"],
+  tensao: ["raiva", "perigo", "alarme", "vermelho", "noir", "suspense"],
+  perigo: ["raiva", "tensao", "alarme", "vermelho", "preto"],
+  calma: ["serenidade", "paz", "cura", "verde", "azul", "pastel", "spa", "meditacao", "leve"],
+  paz: ["calma", "serenidade", "cura", "azul", "verde", "pastel", "minimal"],
+  cura: ["calma", "paz", "verde", "azul", "spa", "natureza"],
+  meditacao: ["calma", "paz", "serenidade", "spa", "verde", "azul"],
+  amor: ["romance", "paixao", "rosa", "vermelho", "pessego", "ternura", "delicado"],
+  romance: ["amor", "paixao", "rosa", "vermelho", "pastel", "ternura"],
+  paixao: ["amor", "romance", "vermelho", "rosa", "intenso"],
+  ternura: ["amor", "romance", "pessego", "rosa", "pastel", "suave"],
+  futurista: ["tech", "cyberpunk", "neon", "holograma", "ia", "robo", "digital", "clinico"],
+  tech: ["futurista", "cyberpunk", "ia", "robo", "hacker", "digital", "limpo", "azul"],
+  tecnologia: ["tech", "futurista", "ia", "digital", "hacker", "limpo", "azul"],
+  hacker: ["cyberpunk", "tech", "neon", "preto", "verde", "terminal"],
+  ia: ["futurista", "tech", "robo", "digital", "clinico", "azul", "branco"],
+  robo: ["futurista", "tech", "ia", "metal", "cinza", "azul"],
+  cyberpunk: ["futurista", "tech", "neon", "hacker", "noite", "roxo", "rosa", "ciano"],
+  retro: ["vintage", "anos 70", "anos 80", "anos 90", "vaporwave", "synthwave", "nostalgia"],
+  vintage: ["retro", "anos 70", "anos 80", "anos 90", "nostalgia", "sepia"],
+  "anos 80": ["retro", "vaporwave", "synthwave", "neon", "pop", "rosa", "roxo", "ciano"],
+  "anos 90": ["retro", "vaporwave", "pop", "grafite", "neon"],
+  vaporwave: ["retro", "anos 80", "synthwave", "rosa", "roxo", "ciano", "neon"],
+  synthwave: ["retro", "anos 80", "vaporwave", "neon", "roxo", "rosa"],
+  natureza: ["floresta", "mar", "deserto", "chuva", "neve", "campo", "outono", "verde"],
+  floresta: ["natureza", "verde", "mistico", "magico", "amazonia", "botanico", "musgo"],
+  mar: ["natureza", "oceano", "praia", "azul", "turquesa", "calma"],
+  deserto: ["natureza", "areia", "dourado", "laranja", "quente", "saara"],
+  chuva: ["natureza", "tristeza", "melancolia", "azul", "cinza", "noite"],
+  neve: ["natureza", "frio", "branco", "azul", "minimal"],
+  noite: ["escuro", "azul", "preto", "estrela", "neon", "mistério"],
+  luxo: ["ouro", "dourado", "preto", "champagne", "veludo", "marmore", "esmeralda", "elegante", "premium"],
+  elegante: ["luxo", "dourado", "champagne", "preto", "minimal", "editorial"],
+  dourado: ["ouro", "luxo", "champagne", "solar", "amarelo"],
+  horror: ["sangue", "escuro", "mofo", "estranho", "porao", "culto", "preto", "vermelho", "noir"],
+  fantasia: ["magico", "floresta", "mistico", "roxo", "verde", "dourado", "encantado"],
+  magica: ["magico", "fantasia", "floresta", "mistico", "roxo", "verde"],
+  magico: ["fantasia", "floresta", "mistico", "roxo", "verde", "dourado"],
+  kawaii: ["fofo", "pastel", "rosa", "doce", "infantil", "cute"],
+  noir: ["cinema", "preto", "cinza", "vermelho", "suspense", "noite", "elegante"],
+  "dark academia": ["academia", "biblioteca", "vintage", "marrom", "preto", "dourado", "outono"],
+  limpo: ["minimal", "branco", "azul", "clinico", "ui", "tecnologia", "leve"],
+  site: ["ui", "landing", "interface", "limpo", "digital", "produto"],
+  ui: ["interface", "site", "limpo", "azul", "branco", "tech", "fintech"],
+  azul: ["mar", "calma", "paz", "tecnologia", "noite", "frio"],
+  verde: ["natureza", "floresta", "calma", "cura", "matcha", "botanico"],
+  rosa: ["amor", "romance", "kawaii", "pastel", "doce"],
+  vermelho: ["raiva", "paixao", "amor", "perigo", "horror"],
+  preto: ["luxo", "horror", "noir", "escuro", "premium"],
+  branco: ["limpo", "minimal", "clinico", "neve", "leve"],
+  cinza: ["tristeza", "melancolia", "urbano", "neutro", "chuva"],
+  amarelo: ["alegria", "solar", "dourado", "energia"],
+  laranja: ["alegria", "verao", "solar", "quente", "deserto"],
+  roxo: ["fantasia", "misterio", "cyberpunk", "vaporwave", "luxo"]
+};
 
 let palettes = {};
 let favoriteNames = [];
+let searchIndex = [];
 
 const searchInput = document.querySelector("#search-input");
 const searchForm = document.querySelector("#search-form");
 const autocompleteList = document.querySelector("#autocomplete-list");
 const resultsGrid = document.querySelector("#results-grid");
+const resultsSummary = document.querySelector("#results-summary");
 const favoritesGrid = document.querySelector("#favorites-grid");
 const popularGrid = document.querySelector("#popular-grid");
 const themeToggle = document.querySelector("#theme-toggle");
@@ -90,6 +159,7 @@ init();
 async function init() {
   applySavedTheme();
   palettes = await loadPalettes();
+  searchIndex = buildSearchIndex(palettes);
   favoriteNames = loadFavoriteNames();
   renderResults(Object.entries(palettes));
   renderFavoritePalettes();
@@ -239,31 +309,288 @@ function createPaletteId(name) {
   return normalize(name).replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
 
-function filterPalettes(term) {
-  const normalizedTerm = normalize(term);
-  const filtered = Object.entries(palettes).filter(([name, palette]) => {
-    const searchable = [
+function buildSearchIndex(catalog) {
+  return Object.entries(catalog).map(([name, palette]) => {
+    const colorNames = [...new Set(palette.colors.flatMap(getApproximateColorNames))];
+    const fieldText = {
       name,
-      palette.colors.join(" "),
-      palette.category,
-      palette.tags.join(" "),
-      palette.suggestedUse,
-      palette.temperature,
-      palette.contrast,
-      palette.mood
-    ].join(" ");
+      category: palette.category,
+      tags: palette.tags.join(" "),
+      colors: `${palette.colors.join(" ")} ${colorNames.join(" ")}`,
+      metadata: [
+        palette.suggestedUse,
+        palette.temperature,
+        palette.contrast,
+        palette.mood,
+        Object.values(palette.metadata || {}).filter((value) => typeof value === "string").join(" ")
+      ].join(" ")
+    };
 
-    return normalize(searchable).includes(normalizedTerm);
+    const allText = Object.values(fieldText).join(" ");
+
+    return {
+      name,
+      palette,
+      fieldText,
+      colorNames,
+      tokens: {
+        name: createTokenSet(fieldText.name),
+        category: createTokenSet(fieldText.category),
+        tags: createTokenSet(fieldText.tags),
+        colors: createTokenSet(fieldText.colors),
+        metadata: createTokenSet(fieldText.metadata),
+        all: createTokenSet(allText)
+      },
+      normalized: {
+        name: normalizeSearchText(fieldText.name),
+        category: normalizeSearchText(fieldText.category),
+        tags: normalizeSearchText(fieldText.tags),
+        colors: normalizeSearchText(fieldText.colors),
+        metadata: normalizeSearchText(fieldText.metadata),
+        all: normalizeSearchText(allText)
+      }
+    };
+  });
+}
+
+function filterPalettes(term) {
+  const rankedResults = searchPalettes(term);
+  renderResults(
+    rankedResults.map((result) => [result.name, result.palette, result.reasons]),
+    { term, total: rankedResults.length }
+  );
+}
+
+function searchPalettes(term) {
+  const query = createSearchQuery(term);
+  if (!query.tokens.length) {
+    return searchIndex.map((item) => ({ ...item, score: 0, reasons: [] }));
+  }
+
+  return searchIndex
+    .map((item) => scorePalette(item, query))
+    .filter((result) => result.score >= SEARCH_MIN_SCORE)
+    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, "pt-BR"));
+}
+
+function createSearchQuery(term) {
+  const normalizedTerm = normalizeSearchText(term);
+  const tokens = tokenizeSearchText(term);
+  const expanded = new Map();
+
+  tokens.forEach((token) => {
+    expanded.set(token, { token, source: token, semantic: false });
+    getRelatedTerms(token).forEach((relatedToken) => {
+      if (!expanded.has(relatedToken)) {
+        expanded.set(relatedToken, { token: relatedToken, source: token, semantic: true });
+      }
+    });
   });
 
-  renderResults(filtered);
+  Object.entries(SEMANTIC_RELATIONS).forEach(([key, values]) => {
+    const normalizedKey = normalizeSearchText(key);
+    if (normalizedKey.includes(" ") && normalizedTerm.includes(normalizedKey)) {
+      createTokenSet([key, ...values].join(" ")).forEach((token) => {
+        if (!expanded.has(token)) {
+          expanded.set(token, { token, source: key, semantic: token !== normalizedKey });
+        }
+      });
+    }
+  });
+
+  return {
+    raw: term,
+    normalized: normalizedTerm,
+    tokens,
+    expandedTerms: [...expanded.values()]
+  };
+}
+
+function getRelatedTerms(token) {
+  const direct = SEMANTIC_RELATIONS[token] || [];
+  const reverse = Object.entries(SEMANTIC_RELATIONS)
+    .filter(([, values]) => values.map(normalizeSearchText).includes(token))
+    .map(([key]) => key);
+
+  return [...direct, ...reverse].flatMap((term) => tokenizeSearchText(term));
+}
+
+function scorePalette(item, query) {
+  let score = 0;
+  const reasons = new Map();
+  const matchedOriginalTokens = new Set();
+
+  if (query.normalized && item.normalized.name.includes(query.normalized)) {
+    score += 90;
+    reasons.set("nome", "nome da paleta");
+  }
+
+  query.expandedTerms.forEach(({ token, source, semantic }) => {
+    const weightScale = semantic ? 0.55 : 1;
+    const reasonPrefix = semantic ? `relacionado a "${source}"` : "termo encontrado";
+
+    if (item.tokens.name.has(token)) addScore(45 * weightScale, "nome", `${reasonPrefix} no nome`);
+    if (item.tokens.category.has(token)) addScore(40 * weightScale, "categoria", `${reasonPrefix} na categoria`);
+    if (item.tokens.tags.has(token)) addScore(38 * weightScale, "tag", `${reasonPrefix} nas tags`);
+    if (item.tokens.colors.has(token)) addScore(24 * weightScale, "cor", `${reasonPrefix} nas cores`);
+    if (item.tokens.metadata.has(token)) addScore(22 * weightScale, "uso", `${reasonPrefix} no uso/metadados`);
+
+    if (token.length >= 4 && item.normalized.all.includes(token)) {
+      addScore(8 * weightScale, "parcial", `${reasonPrefix} parcialmente`);
+    }
+
+    if (!semantic && token.length >= 5 && hasNearToken(token, item.tokens.all)) {
+      addScore(6, "aproximação", `aproximação de "${token}"`);
+    }
+
+    if (!semantic && (item.tokens.all.has(token) || item.normalized.all.includes(token))) {
+      matchedOriginalTokens.add(token);
+    }
+  });
+
+  if (matchedOriginalTokens.size > 1) {
+    addScore(25 + matchedOriginalTokens.size * 10, "combinação", "combinação de termos da busca");
+  }
+
+  const intentBonus = getIntentBonus(item, query);
+  if (intentBonus.score) addScore(intentBonus.score, intentBonus.key, intentBonus.reason);
+
+  function addScore(value, key, reason) {
+    score += value;
+    if (!reasons.has(key)) reasons.set(key, reason);
+  }
+
+  return {
+    name: item.name,
+    palette: item.palette,
+    score,
+    reasons: [...reasons.values()].slice(0, 3)
+  };
+}
+
+function getIntentBonus(item, query) {
+  const queryTokens = new Set(query.tokens);
+  const hasAnyQueryToken = (tokens) => tokens.some((token) => queryTokens.has(token));
+  const itemHasAny = (tokens) => tokens.some((token) => item.tokens.all.has(token));
+
+  if (
+    hasAnyQueryToken(["site", "ui", "limpo", "tecnologia", "tech"]) &&
+    itemHasAny(["ui", "interface", "landing", "site", "digital", "produto", "tech", "fintech", "clinico", "branco", "azul"])
+  ) {
+    return { score: 55, key: "perfil", reason: "perfil de UI/tecnologia limpa" };
+  }
+
+  if (
+    hasAnyQueryToken(["floresta", "magica", "magico", "fantasia"]) &&
+    itemHasAny(["floresta", "fantasia", "magico", "mistico", "verde", "encantado"])
+  ) {
+    return { score: 35, key: "perfil", reason: "perfil de natureza/fantasia" };
+  }
+
+  if (
+    hasAnyQueryToken(["dourado", "elegante", "luxo"]) &&
+    itemHasAny(["luxo", "ouro", "dourado", "champagne", "veludo", "marmore", "elegante"])
+  ) {
+    return { score: 35, key: "perfil", reason: "perfil de luxo/elegância" };
+  }
+
+  return { score: 0, key: "", reason: "" };
+}
+
+function hasNearToken(token, tokenSet) {
+  return [...tokenSet].some((candidate) => {
+    if (Math.abs(candidate.length - token.length) > 1) return false;
+    return getLevenshteinDistance(token, candidate) <= 1;
+  });
+}
+
+function getLevenshteinDistance(a, b) {
+  const matrix = Array.from({ length: a.length + 1 }, (_, index) => [index]);
+
+  for (let column = 1; column <= b.length; column++) matrix[0][column] = column;
+
+  for (let row = 1; row <= a.length; row++) {
+    for (let column = 1; column <= b.length; column++) {
+      const cost = a[row - 1] === b[column - 1] ? 0 : 1;
+      matrix[row][column] = Math.min(
+        matrix[row - 1][column] + 1,
+        matrix[row][column - 1] + 1,
+        matrix[row - 1][column - 1] + cost
+      );
+    }
+  }
+
+  return matrix[a.length][b.length];
+}
+
+function createTokenSet(text) {
+  return new Set(tokenizeSearchText(text));
+}
+
+function tokenizeSearchText(text) {
+  const normalizedText = normalizeSearchText(text);
+  if (!normalizedText) return [];
+
+  const tokens = normalizedText.split(" ").filter(Boolean);
+  return [...new Set(tokens.flatMap((token) => [token, ...getSimpleTokenVariants(token)]))];
+}
+
+function getSimpleTokenVariants(token) {
+  const variants = [];
+  if (token.length > 3 && token.endsWith("s")) variants.push(token.slice(0, -1));
+  if (token.length > 4 && token.endsWith("es")) variants.push(token.slice(0, -2));
+  if (token.endsWith("oes")) variants.push(`${token.slice(0, -3)}ao`);
+  return variants;
+}
+
+function normalizeSearchText(value) {
+  return value
+    .toString()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, " e ")
+    .replace(/[^a-z0-9#]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function getApproximateColorNames(hex) {
+  const normalizedHex = hex.replace("#", "");
+  const red = parseInt(normalizedHex.slice(0, 2), 16);
+  const green = parseInt(normalizedHex.slice(2, 4), 16);
+  const blue = parseInt(normalizedHex.slice(4, 6), 16);
+  const max = Math.max(red, green, blue);
+  const min = Math.min(red, green, blue);
+  const lightness = (max + min) / 2 / 255;
+  const delta = max - min;
+  const names = [];
+
+  if (lightness < 0.16) names.push("preto", "escuro");
+  if (lightness > 0.9) names.push("branco", "claro");
+  if (delta < 18) names.push("cinza", "neutro");
+  if (red > 190 && green > 140 && blue < 90) names.push("dourado", "ouro", "amarelo");
+  if (red > 170 && green > 120 && blue > 80 && red > blue) names.push("champagne", "pessego");
+  if (red > green + 45 && red > blue + 35) names.push("vermelho");
+  if (red > 180 && green > 80 && green < 180 && blue < 110) names.push("laranja");
+  if (red > 180 && green > 170 && blue < 130) names.push("amarelo");
+  if (green > red + 25 && green > blue + 15) names.push("verde");
+  if (blue > red + 35 && blue > green + 20) names.push("azul");
+  if (green > 130 && blue > 130 && red < 120) names.push("ciano", "turquesa");
+  if (red > 120 && blue > 130 && green < 130) names.push("roxo");
+  if (red > 190 && blue > 140 && green < 150) names.push("rosa");
+  if (red > 95 && green > 55 && green < 150 && blue < 100 && red > blue) names.push("marrom");
+  if (delta < 80 && lightness > 0.72) names.push("pastel");
+  if (delta > 130 && max > 200) names.push("vibrante", "neon");
+
+  return [...new Set(names)];
 }
 
 function renderAutocomplete(term) {
   const normalizedTerm = normalize(term);
-  const suggestions = Object.keys(palettes)
-    .filter((name) => !normalizedTerm || normalize(name).includes(normalizedTerm))
-    .slice(0, 8);
+  const suggestions = normalizedTerm
+    ? searchPalettes(term).map((result) => result.name).slice(0, 8)
+    : Object.keys(palettes).slice(0, 8);
 
   if (!suggestions.length) {
     hideAutocomplete();
@@ -342,14 +669,28 @@ function selectSuggestion(name) {
   searchInput.focus();
 }
 
-function renderResults(entries) {
+function renderResults(entries, options = {}) {
+  const term = options.term?.trim() || "";
+  updateResultsSummary(entries.length, term);
+
   if (!entries.length) {
-    resultsGrid.innerHTML = '<p class="empty-state">Nenhuma paleta encontrada. Tente outro termo!</p>';
+    resultsGrid.innerHTML = `<p class="empty-state">${NO_RESULTS_MESSAGE}</p>`;
     return;
   }
 
-  resultsGrid.innerHTML = entries.map(([name, colors]) => createPaletteCard(name, colors)).join("");
+  resultsGrid.innerHTML = entries.map(([name, colors, reasons]) => createPaletteCard(name, colors, reasons)).join("");
   bindCopyButtons(resultsGrid);
+}
+
+function updateResultsSummary(total, term) {
+  if (!resultsSummary) return;
+
+  if (!term) {
+    resultsSummary.textContent = `${total} paletas disponíveis no catálogo.`;
+    return;
+  }
+
+  resultsSummary.textContent = `${total} resultado${total === 1 ? "" : "s"} para "${term}".`;
 }
 
 function renderPopularPalettes() {
@@ -376,10 +717,13 @@ function renderFavoritePalettes() {
   bindCopyButtons(favoritesGrid);
 }
 
-function createPaletteCard(name, colors) {
+function createPaletteCard(name, colors, reasons = []) {
   const palette = Array.isArray(colors) ? normalizePaletteRecord(name, colors) : colors;
   const paletteColors = palette.colors;
   const metadata = createPaletteMetadata(palette);
+  const matchReason = reasons.length
+    ? `<p class="match-reason">Encontrada por: ${reasons.map(escapeHtml).join(", ")}</p>`
+    : "";
   const tagList = palette.tags
     .slice(0, 4)
     .map((tag) => `<span>${escapeHtml(tag)}</span>`)
@@ -401,6 +745,7 @@ function createPaletteCard(name, colors) {
     <article class="palette-card">
       <h3>${escapeHtml(palette.name)}</h3>
       <p>${paletteColors.length} cores prontas para copiar</p>
+      ${matchReason}
       ${metadata}
       ${tagList ? `<div class="tag-list">${tagList}</div>` : ""}
       <div class="swatch-strip">${swatches}</div>

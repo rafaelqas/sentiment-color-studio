@@ -363,6 +363,13 @@ h1 span {
   font-size: clamp(1.8rem, 4vw, 3rem);
 }
 
+.results-summary {
+  width: min(var(--page-width), 100%);
+  margin: -8px auto 24px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
 .palette-grid {
   width: min(var(--page-width), 100%);
   margin: 0 auto;
@@ -401,6 +408,16 @@ h1 span {
 .palette-card p {
   color: var(--muted);
   line-height: 1.4;
+}
+
+.match-reason {
+  margin-bottom: 12px;
+  border-left: 4px solid var(--green);
+  padding: 8px 10px;
+  background: color-mix(in srgb, var(--green) 12%, transparent);
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 700;
 }
 
 .palette-details {
