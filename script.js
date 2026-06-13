@@ -70,7 +70,8 @@ const popularNames = [
   "Jardim Botânico"
 ];
 
-const FAVORITES_KEY = "sentiment-favorite-palettes";
+const FAVORITES_KEY = "favoritePalettes";
+const LEGACY_FAVORITES_KEY = "sentiment-favorite-palettes";
 const CUSTOM_PALETTES_KEY = "customPalettes";
 const NO_RESULTS_MESSAGE =
   'Nenhuma paleta forte encontrada. Tente termos como "calma", "cyberpunk", "noir", "amor", "floresta", "anos 80", "horror" ou "luxo".';
@@ -159,7 +160,7 @@ const BASE_SEMANTIC_RELATIONS = {
 const SEMANTIC_RELATIONS = mergeSemanticRelations(BASE_SEMANTIC_RELATIONS, EXTERNAL_SEMANTIC_RELATIONS);
 
 let palettes = {};
-let favoriteNames = [];
+let favoritePalettes = {};
 let searchIndex = [];
 let customPalettes = {};
 let editingPaletteName = "";
@@ -169,8 +170,10 @@ const searchForm = document.querySelector("#search-form");
 const autocompleteList = document.querySelector("#autocomplete-list");
 const resultsGrid = document.querySelector("#results-grid");
 const resultsSummary = document.querySelector("#results-summary");
+const favoritesSection = document.querySelector("#my-favorites");
 const favoritesGrid = document.querySelector("#favorites-grid");
 const popularGrid = document.querySelector("#popular-grid");
+const customSection = document.querySelector("#my-palettes");
 const customGrid = document.querySelector("#custom-grid");
 const themeToggle = document.querySelector("#theme-toggle");
 const toast = document.querySelector("#toast");
@@ -181,6 +184,8 @@ const editColorList = document.querySelector("#edit-color-list");
 const savePaletteButton = document.querySelector("#save-palette");
 const cancelEditButton = document.querySelector("#cancel-edit");
 const deletePaletteButton = document.querySelector("#delete-palette");
+const clearFavoritesButton = document.querySelector("#clear-favorites");
+const clearCustomPalettesButton = document.querySelector("#clear-custom-palettes");
 let activeSuggestionIndex = -1;
 
 init();
@@ -190,7 +195,7 @@ async function init() {
   customPalettes = loadCustomPalettes();
   palettes = await loadPalettes();
   searchIndex = buildSearchIndex(palettes);
-  favoriteNames = loadFavoriteNames();
+  favoritePalettes = loadFavoritePalettes();
   renderResults(Object.entries(palettes));
   renderFavoritePalettes();
   renderPopularPalettes();
@@ -222,6 +227,8 @@ async function init() {
   savePaletteButton.addEventListener("click", saveEditedPalette);
   cancelEditButton.addEventListener("click", closeEditModal);
   deletePaletteButton.addEventListener("click", deleteEditedPalette);
+  clearFavoritesButton.addEventListener("click", clearFavoritePalettes);
+  clearCustomPalettesButton.addEventListener("click", clearCustomPalettes);
   editModal.addEventListener("click", (event) => {
     if (event.target === editModal) closeEditModal();
   });
@@ -895,15 +902,17 @@ function renderPopularPalettes() {
 }
 
 function renderFavoritePalettes() {
-  const favoriteEntries = favoriteNames
+  const favoriteEntries = Object.keys(favoritePalettes)
     .filter((name) => palettes[name])
     .map((name) => [name, palettes[name]]);
 
   if (!favoriteEntries.length) {
-    favoritesGrid.innerHTML = '<p class="empty-state">Você ainda não favoritou nenhuma paleta.</p>';
+    favoritesSection.hidden = true;
+    favoritesGrid.innerHTML = "";
     return;
   }
 
+  favoritesSection.hidden = false;
   favoritesGrid.innerHTML = favoriteEntries.map(([name, colors]) => createPaletteCard(name, colors)).join("");
   bindPaletteCardButtons(favoritesGrid);
 }
@@ -915,10 +924,12 @@ function renderCustomPalettes() {
     .filter(([, palette]) => palette);
 
   if (!customEntries.length) {
-    customGrid.innerHTML = '<p class="empty-state">Você ainda não salvou nenhuma paleta personalizada.</p>';
+    customSection.hidden = true;
+    customGrid.innerHTML = "";
     return;
   }
 
+  customSection.hidden = false;
   customGrid.innerHTML = customEntries.map(([name, palette]) => createPaletteCard(name, palette)).join("");
   bindPaletteCardButtons(customGrid);
 }
@@ -1086,13 +1097,18 @@ function saveEditedPalette() {
 
   if (editingPaletteName && editingPaletteName !== nextName && customPalettes[editingPaletteName]) {
     delete customPalettes[editingPaletteName];
+    if (favoritePalettes[editingPaletteName]) {
+      delete favoritePalettes[editingPaletteName];
+      favoritePalettes[nextName] = true;
+      saveFavoritePalettes();
+    }
   }
 
   customPalettes[nextName] = nextColors;
   persistCustomPalettes();
   refreshCatalogAfterCustomChange();
   closeEditModal();
-  showToast("Paleta salva com sucesso!");
+  showToast("Paleta salva em 'Minhas Paletas'!");
 }
 
 function deleteEditedPalette() {
@@ -1102,7 +1118,9 @@ function deleteEditedPalette() {
   }
 
   delete customPalettes[editingPaletteName];
+  delete favoritePalettes[editingPaletteName];
   persistCustomPalettes();
+  saveFavoritePalettes();
   refreshCatalogAfterCustomChange();
   closeEditModal();
   showToast("Paleta personalizada excluída.");
@@ -1136,34 +1154,87 @@ async function refreshCatalogAfterCustomChange() {
 }
 
 function toggleFavorite(name) {
-  favoriteNames = isFavorite(name)
-    ? favoriteNames.filter((favoriteName) => favoriteName !== name)
-    : [...favoriteNames, name];
+  const wasFavorite = isFavorite(name);
 
-  saveFavoriteNames();
+  if (wasFavorite) {
+    delete favoritePalettes[name];
+  } else {
+    favoritePalettes[name] = true;
+  }
+
+  saveFavoritePalettes();
   filterPalettes(searchInput.value);
   renderFavoritePalettes();
   renderPopularPalettes();
-  showToast(isFavorite(name) ? `${name} adicionada às favoritas!` : `${name} removida das favoritas.`);
+  renderCustomPalettes();
+  showToast(wasFavorite ? "Removido dos favoritos!" : "Paleta adicionada aos favoritos!");
 }
 
 function isFavorite(name) {
-  return favoriteNames.includes(name);
+  return Boolean(favoritePalettes[name]);
 }
 
-function loadFavoriteNames() {
+function loadFavoritePalettes() {
   try {
-    const savedFavorites = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
-    return Array.isArray(savedFavorites) ? savedFavorites.filter((name) => typeof name === "string") : [];
+    const savedFavorites = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "{}");
+    if (savedFavorites && !Array.isArray(savedFavorites) && typeof savedFavorites === "object") {
+      return Object.entries(savedFavorites).reduce((validFavorites, [name, isActive]) => {
+        if (name && isActive) validFavorites[name] = true;
+        return validFavorites;
+      }, {});
+    }
+
+    return migrateLegacyFavorites(savedFavorites);
   } catch (error) {
-    return [];
+    return migrateLegacyFavorites();
   }
 }
 
-function saveFavoriteNames() {
-  localStorage.setItem(FAVORITES_KEY, JSON.stringify(favoriteNames));
+function migrateLegacyFavorites(parsedLegacy = null) {
+  try {
+    const legacyFavorites = parsedLegacy || JSON.parse(localStorage.getItem(LEGACY_FAVORITES_KEY) || "[]");
+    const migratedFavorites = Array.isArray(legacyFavorites)
+      ? legacyFavorites.reduce((favorites, name) => {
+          if (typeof name === "string" && name) favorites[name] = true;
+          return favorites;
+        }, {})
+      : {};
+
+    if (Object.keys(migratedFavorites).length) {
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify(migratedFavorites));
+    }
+
+    return migratedFavorites;
+  } catch (error) {
+    return {};
+  }
 }
 
+function saveFavoritePalettes() {
+  localStorage.setItem(FAVORITES_KEY, JSON.stringify(favoritePalettes));
+}
+
+function clearFavoritePalettes() {
+  favoritePalettes = {};
+  saveFavoritePalettes();
+  filterPalettes(searchInput.value);
+  renderFavoritePalettes();
+  renderPopularPalettes();
+  renderCustomPalettes();
+  showToast("Favoritos limpos!");
+}
+
+async function clearCustomPalettes() {
+  customPalettes = {};
+  persistCustomPalettes();
+  favoritePalettes = Object.keys(favoritePalettes).reduce((favorites, name) => {
+    if (palettes[name] && palettes[name].metadata?.source !== "custom") favorites[name] = true;
+    return favorites;
+  }, {});
+  saveFavoritePalettes();
+  await refreshCatalogAfterCustomChange();
+  showToast("Minhas Paletas foram limpas!");
+}
 function exposeSearchDebug() {
   window.vibePaletteDebugSearch = (queries = []) => {
     const terms = Array.isArray(queries) ? queries : [queries];

@@ -369,6 +369,13 @@ h1 span {
   font-size: clamp(1.8rem, 4vw, 3rem);
 }
 
+.clear-section-btn {
+  background: var(--line);
+  color: var(--bg);
+  font-weight: 700;
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--line) 55%, transparent);
+}
+
 .results-summary {
   width: min(var(--page-width), 100%);
   margin: -8px auto 24px;

@@ -82,10 +82,11 @@
         <div id="results-grid" class="palette-grid" aria-live="polite"></div>
       </section>
 
-      <section class="favorites-section" aria-labelledby="favorites-title">
+      <section id="my-favorites" class="favorites-section saved-section" aria-labelledby="favorites-title" hidden>
         <div class="section-heading">
           <p class="eyebrow">Coleção salva</p>
-          <h2 id="favorites-title">Suas Paletas Favoritas</h2>
+          <h2 id="favorites-title">Meus Favoritos</h2>
+          <button id="clear-favorites" class="clear-section-btn" type="button">Limpar Tudo</button>
         </div>
         <div id="favorites-grid" class="palette-grid" aria-live="polite"></div>
       </section>
@@ -98,10 +99,11 @@
         <div id="popular-grid" class="palette-grid popular-grid"></div>
       </section>
 
-      <section class="custom-section" aria-labelledby="custom-title">
+      <section id="my-palettes" class="custom-section saved-section" aria-labelledby="custom-title" hidden>
         <div class="section-heading">
           <p class="eyebrow">Criações salvas</p>
-          <h2 id="custom-title">Suas Paletas Personalizadas</h2>
+          <h2 id="custom-title">Minhas Paletas</h2>
+          <button id="clear-custom-palettes" class="clear-section-btn" type="button">Limpar Tudo</button>
         </div>
         <div id="custom-grid" class="palette-grid" aria-live="polite"></div>
       </section>
