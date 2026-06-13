@@ -258,6 +258,14 @@ function createPaletteCard(name, colors) {
       <p>${colors.length} cores prontas para copiar</p>
       <div class="swatch-strip">${swatches}</div>
       <div class="color-list">${colorRows}</div>
+      <button
+        class="share-btn"
+        type="button"
+        data-palette-name="${escapeAttribute(name)}"
+        data-palette-colors="${escapeAttribute(colors.join(" "))}"
+      >
+        Compartilhar
+      </button>
     </article>
   `;
 }
@@ -265,6 +273,10 @@ function createPaletteCard(name, colors) {
 function bindCopyButtons(container) {
   container.querySelectorAll(".copy-btn").forEach((button) => {
     button.addEventListener("click", () => copyHex(button.dataset.hex));
+  });
+
+  container.querySelectorAll(".share-btn").forEach((button) => {
+    button.addEventListener("click", () => sharePalette(button.dataset.paletteName, button.dataset.paletteColors));
   });
 }
 
@@ -285,6 +297,12 @@ async function copyHex(hex) {
   }
 
   showToast(`Hex ${hex} copiado!`);
+}
+
+function sharePalette(name, colors) {
+  const text = `Acabei de gerar essa paleta no Sentiment Color Studio: ${name} + ${colors} #Design #Cores`;
+  const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
+  window.open(url, "_blank", "noopener,noreferrer");
 }
 
 function showToast(message) {

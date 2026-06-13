@@ -407,6 +407,14 @@ h1 span {
   font-weight: 700;
 }
 
+.share-btn {
+  width: 100%;
+  margin-top: 14px;
+  background: var(--indigo);
+  color: #ffffff;
+  font-weight: 700;
+}
+
 .empty-state {
   grid-column: 1 / -1;
   margin: 0;
