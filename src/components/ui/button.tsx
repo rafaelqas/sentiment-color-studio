@@ -10,6 +10,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
+        hero: "rounded-xl border-2 border-foreground bg-primary text-primary-foreground shadow-brutal hover:-translate-y-0.5 hover:shadow-brutal-lg active:translate-y-0 active:shadow-brutal",
+        donate: "rounded-xl border-2 border-foreground bg-donation text-donation-foreground shadow-brutal hover:-translate-y-0.5",
+        copy: "rounded-lg border border-border bg-background text-foreground shadow-soft hover:border-primary hover:text-primary data-[copied=true]:border-success data-[copied=true]:bg-success data-[copied=true]:text-success-foreground",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
           "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
