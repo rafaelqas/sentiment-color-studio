@@ -75,8 +75,7 @@ const LEGACY_FAVORITES_KEY = "sentiment-favorite-palettes";
 const CUSTOM_PALETTES_KEY = "customPalettes";
 const LANGUAGE_KEY = "language";
 const LANGUAGE_SEQUENCE = ["pt", "en", "jp"];
-const NO_RESULTS_MESSAGE =
-  'Nenhuma paleta forte encontrada. Tente termos como "calma", "cyberpunk", "noir", "amor", "floresta", "anos 80", "horror" ou "luxo".';
+const NO_RESULTS_MESSAGE = null;
 const SEARCH_MIN_SCORE = 22;
 
 const SEMANTIC_CONFIG = window.VIBEPALETTE_SEMANTIC || {};
@@ -338,7 +337,11 @@ function updateLanguage() {
       element.innerHTML = langData[key];
       return;
     }
-    element.textContent = langData[key];
+    if (element.hasAttribute("data-translate-aria")) {
+      element.setAttribute("aria-label", langData[key]);
+    } else {
+      element.textContent = langData[key];
+    }
   });
 
   document.querySelectorAll("[data-placeholder]").forEach((element) => {
@@ -972,7 +975,7 @@ function renderResults(entries, options = {}) {
   updateResultsSummary(entries.length, term);
 
   if (!entries.length) {
-    resultsGrid.innerHTML = `<p class="empty-state">${escapeHtml(t("noResults"))}</p>`;
+    resultsGrid.innerHTML = `<p class="empty-state" data-translate="noResults">${escapeHtml(t("noResults"))}</p>`;
     return;
   }
 
@@ -984,11 +987,12 @@ function updateResultsSummary(total, term) {
   if (!resultsSummary) return;
 
   if (!term) {
-    resultsSummary.textContent = `${total} paletas disponíveis no catálogo.`;
+    resultsSummary.textContent = t("resultsAvailable").replace("{count}", total);
     return;
   }
 
-  resultsSummary.textContent = `${total} resultado${total === 1 ? "" : "s"} para "${term}".`;
+  const resultText = total === 1 ? t("resultSingular") : t("resultPlural");
+  resultsSummary.textContent = resultText.replace("{count}", total).replace("{term}", term);
 }
 
 function renderPopularPalettes() {
@@ -999,7 +1003,7 @@ function renderPopularPalettes() {
 
   popularCount.textContent = `(${popularEntries.length})`;
   if (!popularEntries.length) {
-    popularGrid.innerHTML = createEmptyState(t("noResults"), t("popularSection"), "explore");
+    popularGrid.innerHTML = createEmptyState("noResults", "exploreBtn", "explore");
     return;
   }
 
@@ -1014,7 +1018,7 @@ function renderFavoritePalettes() {
 
   favoritesCount.textContent = `(${favoriteEntries.length})`;
   if (!favoriteEntries.length) {
-    favoritesGrid.innerHTML = createEmptyState(t("noFavorites"), t("popularSection"), "explore");
+    favoritesGrid.innerHTML = createEmptyState("noFavorites", "exploreBtn", "explore");
     return;
   }
 
@@ -1030,7 +1034,7 @@ function renderCustomPalettes() {
 
   customCount.textContent = `(${customEntries.length})`;
   if (!customEntries.length) {
-    customGrid.innerHTML = createEmptyState(t("noCustomPalettes"), t("popularSection"), "explore");
+    customGrid.innerHTML = createEmptyState("noCustomPalettes", "exploreBtn", "explore");
     return;
   }
 
@@ -1038,12 +1042,12 @@ function renderCustomPalettes() {
   bindPaletteCardButtons(customGrid);
 }
 
-function createEmptyState(message, actionLabel, action) {
+function createEmptyState(messageKey, actionLabelKey, action) {
   return `
     <div class="empty-state collection-empty">
-      <p>${escapeHtml(message)}</p>
-      <button class="empty-action-btn" type="button" data-empty-action="${escapeAttribute(action)}">
-        ${escapeHtml(actionLabel)}
+      <p data-translate="${messageKey}">${escapeHtml(t(messageKey))}</p>
+      <button class="empty-action-btn" type="button" data-empty-action="${escapeAttribute(action)}" data-translate="${actionLabelKey}">
+        ${escapeHtml(t(actionLabelKey))}
       </button>
     </div>
   `;
@@ -1073,7 +1077,7 @@ function createPaletteCard(name, colors, reasons = []) {
   const paletteColors = palette.colors;
   const metadata = createPaletteMetadata(palette);
   const matchReason = reasons.length
-    ? `<p class="match-reason">Encontrada por: ${reasons.map(escapeHtml).join(", ")}</p>`
+    ? `<p class="match-reason">${t("foundBy")} ${reasons.map(escapeHtml).join(", ")}</p>`
     : "";
   const tagList = palette.tags
     .slice(0, 4)
@@ -1095,7 +1099,7 @@ function createPaletteCard(name, colors, reasons = []) {
   return `
     <article class="palette-card">
       <h3>${escapeHtml(palette.name)}</h3>
-      <p>${paletteColors.length} cores prontas para copiar</p>
+      <p>${t("paletteReady").replace("{count}", paletteColors.length)}</p>
       ${matchReason}
       ${metadata}
       ${tagList ? `<div class="tag-list">${tagList}</div>` : ""}
@@ -1186,7 +1190,7 @@ async function copyHex(hex) {
     helper.remove();
   }
 
-  showToast(`${hex} ${t("toastCopied")}`);
+  showToast(t("toastCopiedWithColor").replace("{color}", hex));
 }
 
 function sharePalette(name, colors) {
@@ -1201,13 +1205,13 @@ function openEditModal(name) {
   if (!palette) return;
 
   editingPaletteName = name;
-  editModalTitle.textContent = `Editar Paleta: ${palette.name}`;
+  editModalTitle.textContent = `${t("editModalTitle")}: ${palette.name}`;
   editPaletteName.value = palette.name;
   editColorList.innerHTML = palette.colors
     .map(
       (color, index) => `
         <label class="edit-color-row">
-          <span>Cor ${index + 1}</span>
+          <span>${t("colorLabel").replace("{index}", index + 1)}</span>
           <input type="color" value="${color}" data-color-index="${index}" />
           <code>${color}</code>
         </label>
@@ -1268,7 +1272,7 @@ function deleteEditedPalette() {
   saveFavoritePalettes();
   refreshCatalogAfterCustomChange();
   closeEditModal();
-  showToast("Paleta personalizada excluída.");
+  showToast(t("toastPaletteDeleted"));
 }
 
 function loadCustomPalettes() {
@@ -1369,7 +1373,7 @@ function clearFavoritePalettes() {
   renderPopularPalettes();
   renderCustomPalettes();
   applyPaletteViewFilter();
-  showToast("Favoritos limpos!");
+  showToast(t("toastFavoritesCleared"));
 }
 
 async function clearCustomPalettes() {
@@ -1381,7 +1385,7 @@ async function clearCustomPalettes() {
   }, {});
   saveFavoritePalettes();
   await refreshCatalogAfterCustomChange();
-  showToast("Minhas Paletas foram limpas!");
+  showToast(t("toastCustomCleared"));
 }
 function exposeSearchDebug() {
   window.vibePaletteDebugSearch = (queries = []) => {
