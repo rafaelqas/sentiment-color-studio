@@ -18,20 +18,22 @@
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="Sentiment Color Studio, início">
-        <span class="brand-mark" aria-hidden="true">◇</span>
-        <span>
-          <strong>VibePalette</strong>
-          <small>Sentiment Color Studio</small>
-        </span>
-      </a>
-
-      <nav class="header-actions" aria-label="Ações principais">
-        <a class="donate-link" href="https://ko-fi.com/SEU_USUARIO" target="_blank" rel="noreferrer">
-          Apoie o Projeto ❤️
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="Sentiment Color Studio, início">
+          <span class="brand-mark" aria-hidden="true">◇</span>
+          <span>
+            <strong>VibePalette</strong>
+            <small>Sentiment Color Studio</small>
+          </span>
         </a>
-        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar tema">☾</button>
-      </nav>
+
+        <nav class="header-actions" aria-label="Ações principais">
+          <a class="donate-link" href="https://ko-fi.com/SEU_USUARIO" target="_blank" rel="noreferrer">
+            Apoie o Projeto <span aria-hidden="true">♥</span>
+          </a>
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar tema">☾</button>
+        </nav>
+      </div>
     </header>
 
     <main id="top">
@@ -48,10 +50,11 @@
             <label class="search-label" for="search-input">Buscar paletas</label>
             <div class="search-row">
               <div class="autocomplete">
+                <span class="search-icon" aria-hidden="true">⌕</span>
                 <input
                   id="search-input"
                   type="search"
-                  placeholder="Digite um termo, ex: Tokyo, café, praia..."
+                  placeholder="Digite um sentimento, ex: Café no Outono"
                   autocomplete="off"
                   aria-autocomplete="list"
                   aria-expanded="false"
@@ -59,7 +62,7 @@
                 />
                 <ul id="autocomplete-list" class="autocomplete-list" role="listbox"></ul>
               </div>
-              <button type="submit">Buscar</button>
+              <button type="submit">Gerar paleta <span aria-hidden="true">✦</span></button>
             </div>
           </form>
         </div>
