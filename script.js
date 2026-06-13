@@ -967,29 +967,37 @@ function createPaletteCard(name, colors, reasons = []) {
       ${tagList ? `<div class="tag-list">${tagList}</div>` : ""}
       <div class="swatch-strip">${swatches}</div>
       <div class="color-list">${colorRows}</div>
-      <button
-        class="favorite-btn${isFavorite(palette.name) ? " is-favorite" : ""}"
-        type="button"
-        data-palette-name="${escapeAttribute(palette.name)}"
-        aria-pressed="${isFavorite(palette.name)}"
-      >
-        ${isFavorite(palette.name) ? "❤️ Favoritado" : "❤️ Favoritar"}
-      </button>
-      <button
-        class="edit-btn"
-        type="button"
-        data-palette-name="${escapeAttribute(palette.name)}"
-      >
-        ✏️ Editar
-      </button>
-      <button
-        class="share-btn"
-        type="button"
-        data-palette-name="${escapeAttribute(palette.name)}"
-        data-palette-colors="${escapeAttribute(paletteColors.join(" "))}"
-      >
-        Compartilhar
-      </button>
+      <div class="palette-actions">
+        <button
+          class="action-btn favorito favorite-btn${isFavorite(palette.name) ? " is-favorite" : ""}"
+          type="button"
+          title="${isFavorite(palette.name) ? "Remover dos favoritos" : "Favoritar"}"
+          data-palette-name="${escapeAttribute(palette.name)}"
+          aria-pressed="${isFavorite(palette.name)}"
+        >
+          <span class="icon" aria-hidden="true">&#10084;&#65039;</span>
+          <span class="text">${isFavorite(palette.name) ? "Fav+" : "Fav"}</span>
+        </button>
+        <button
+          class="action-btn editar edit-btn"
+          type="button"
+          title="Editar"
+          data-palette-name="${escapeAttribute(palette.name)}"
+        >
+          <span class="icon" aria-hidden="true">&#9999;&#65039;</span>
+          <span class="text">Edit</span>
+        </button>
+        <button
+          class="action-btn compartilhar share-btn"
+          type="button"
+          title="Compartilhar"
+          data-palette-name="${escapeAttribute(palette.name)}"
+          data-palette-colors="${escapeAttribute(paletteColors.join(" "))}"
+        >
+          <span class="icon" aria-hidden="true">&#128228;</span>
+          <span class="text">Comp</span>
+        </button>
+      </div>
     </article>
   `;
 }
