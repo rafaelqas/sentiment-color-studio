@@ -23,7 +23,7 @@
           <span class="brand-mark" aria-hidden="true">◇</span>
           <span>
             <strong>VibePalette</strong>
-            <small>Sentiment Color Studio</small>
+            <small data-translate="title">Sentiment Color Studio</small>
           </span>
         </a>
 
@@ -31,6 +31,7 @@
           <a class="donate-link" href="https://ko-fi.com/SEU_USUARIO" target="_blank" rel="noreferrer">
             Apoie o Projeto <span aria-hidden="true">♥</span>
           </a>
+          <button id="language-toggle" class="language-btn" type="button" data-translate="languageBtn">&#127760; PT</button>
           <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar tema">☾</button>
         </nav>
       </div>
@@ -40,7 +41,7 @@
       <section class="hero">
         <div class="hero-inner">
           <p class="eyebrow">Cores que sentem com você</p>
-          <h1>Transforme uma <span>vibe</span> em cores.</h1>
+          <h1 data-translate="subtitle">Transforme uma vibe em cores.</h1>
           <p class="hero-copy">
             Busque sentimentos, lugares, épocas ou estéticas e encontre paletas prontas para
             interfaces, marcas, posts e experimentos visuais.
@@ -54,6 +55,7 @@
                 <input
                   id="search-input"
                   type="search"
+                  data-placeholder="searchPlaceholder"
                   placeholder="Digite um sentimento, ex: Café no Outono"
                   autocomplete="off"
                   aria-autocomplete="list"
@@ -62,9 +64,9 @@
                 />
                 <ul id="autocomplete-list" class="autocomplete-list" role="listbox"></ul>
               </div>
-              <button type="submit">Gerar paleta <span aria-hidden="true">✦</span></button>
+              <button id="generate-btn" type="submit" data-translate="generateBtn">Gerar Paleta</button>
             </div>
-            <label class="palette-filter-label" for="palette-filter">Filtrar visualizaÃ§Ã£o</label>
+            <label class="palette-filter-label" for="palette-filter">Filtrar visualização</label>
             <select id="palette-filter" class="palette-filter">
               <option value="all">Todas as Paletas</option>
               <option value="favorites">Meus Favoritos</option>
@@ -91,7 +93,7 @@
       <section id="my-favorites" class="favorites-section saved-section palette-collection-section" aria-labelledby="favorites-title">
         <div class="section-heading">
           <p class="eyebrow">Coleção salva</p>
-          <h2 id="favorites-title">&#10084;&#65039; Meus Favoritos <span id="favorites-count">(0)</span></h2>
+          <h2 id="favorites-title"><span data-translate="favoritesSection">&#10084;&#65039; Meus Favoritos</span> <span id="favorites-count">(0)</span></h2>
           <button id="clear-favorites" class="clear-section-btn" type="button">Limpar Tudo</button>
         </div>
         <div id="favorites-grid" class="palette-grid" aria-live="polite"></div>
@@ -100,7 +102,7 @@
       <section id="popular-palettes" class="popular-section palette-collection-section" aria-labelledby="popular-title">
         <div class="section-heading">
           <p class="eyebrow">Favoritas da comunidade</p>
-          <h2 id="popular-title">&#128293; Paletas Populares <span id="popular-count">(0)</span></h2>
+          <h2 id="popular-title"><span data-translate="popularSection">&#128293; Paletas Populares</span> <span id="popular-count">(0)</span></h2>
         </div>
         <div id="popular-grid" class="palette-grid popular-grid"></div>
       </section>
@@ -108,7 +110,7 @@
       <section id="my-palettes" class="custom-section saved-section palette-collection-section" aria-labelledby="custom-title">
         <div class="section-heading">
           <p class="eyebrow">Criações salvas</p>
-          <h2 id="custom-title">&#9999;&#65039; Minhas Paletas <span id="custom-count">(0)</span></h2>
+          <h2 id="custom-title"><span data-translate="myPalettesSection">&#9999;&#65039; Minhas Paletas</span> <span id="custom-count">(0)</span></h2>
           <button id="clear-custom-palettes" class="clear-section-btn" type="button">Limpar Tudo</button>
         </div>
         <div id="custom-grid" class="palette-grid" aria-live="polite"></div>

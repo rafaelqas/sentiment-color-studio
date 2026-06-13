@@ -73,6 +73,8 @@ const popularNames = [
 const FAVORITES_KEY = "favoritePalettes";
 const LEGACY_FAVORITES_KEY = "sentiment-favorite-palettes";
 const CUSTOM_PALETTES_KEY = "customPalettes";
+const LANGUAGE_KEY = "language";
+const LANGUAGE_SEQUENCE = ["pt", "en", "jp"];
 const NO_RESULTS_MESSAGE =
   'Nenhuma paleta forte encontrada. Tente termos como "calma", "cyberpunk", "noir", "amor", "floresta", "anos 80", "horror" ou "luxo".';
 const SEARCH_MIN_SCORE = 22;
@@ -165,6 +167,8 @@ let searchIndex = [];
 let customPalettes = {};
 let editingPaletteName = "";
 let activePaletteView = "all";
+let translations = {};
+let currentLanguage = "pt";
 
 const searchInput = document.querySelector("#search-input");
 const searchForm = document.querySelector("#search-form");
@@ -183,6 +187,7 @@ const customSection = document.querySelector("#my-palettes");
 const customGrid = document.querySelector("#custom-grid");
 const customCount = document.querySelector("#custom-count");
 const themeToggle = document.querySelector("#theme-toggle");
+const languageToggle = document.querySelector("#language-toggle");
 const toast = document.querySelector("#toast");
 const editModal = document.querySelector("#edit-modal");
 const editModalTitle = document.querySelector("#edit-modal-title");
@@ -198,6 +203,8 @@ let activeSuggestionIndex = -1;
 init();
 
 async function init() {
+  await loadTranslations();
+  initLanguage();
   applySavedTheme();
   customPalettes = loadCustomPalettes();
   palettes = await loadPalettes();
@@ -241,6 +248,7 @@ async function init() {
   });
 
   themeToggle.addEventListener("click", toggleTheme);
+  languageToggle.addEventListener("click", changeLanguage);
   savePaletteButton.addEventListener("click", saveEditedPalette);
   cancelEditButton.addEventListener("click", closeEditModal);
   deletePaletteButton.addEventListener("click", deleteEditedPalette);
@@ -280,6 +288,71 @@ async function fetchJson(path) {
   const response = await fetch(path, { cache: "no-store" });
   if (!response.ok) throw new Error(`${path} não encontrado`);
   return response.json();
+}
+
+async function loadTranslations() {
+  try {
+    translations = await fetchJson("translations.json");
+  } catch (error) {
+    console.error("Erro ao carregar traduções:", error);
+    translations = {};
+  }
+}
+
+function initLanguage() {
+  const savedLang = localStorage.getItem(LANGUAGE_KEY);
+  if (savedLang && translations[savedLang]) {
+    currentLanguage = savedLang;
+  }
+
+  updateLanguage();
+  updateLanguageButton();
+}
+
+function changeLanguage() {
+  const currentIndex = LANGUAGE_SEQUENCE.indexOf(currentLanguage);
+  const nextIndex = (currentIndex + 1) % LANGUAGE_SEQUENCE.length;
+  currentLanguage = LANGUAGE_SEQUENCE[nextIndex];
+  localStorage.setItem(LANGUAGE_KEY, currentLanguage);
+  updateLanguage();
+  updateLanguageButton();
+  rerenderLocalizedContent();
+}
+
+function updateLanguage() {
+  const langData = translations[currentLanguage];
+  if (!langData) return;
+
+  document.documentElement.lang = currentLanguage === "jp" ? "ja" : currentLanguage;
+  document.title = `${langData.title} (VibePalette)`;
+
+  document.querySelectorAll("[data-translate]").forEach((element) => {
+    const key = element.getAttribute("data-translate");
+    if (langData[key]) element.textContent = langData[key];
+  });
+
+  document.querySelectorAll("[data-placeholder]").forEach((element) => {
+    const key = element.getAttribute("data-placeholder");
+    if (langData[key]) element.placeholder = langData[key];
+  });
+}
+
+function updateLanguageButton() {
+  if (!languageToggle || !translations[currentLanguage]) return;
+  languageToggle.textContent = translations[currentLanguage].languageBtn;
+}
+
+function rerenderLocalizedContent() {
+  filterPalettes(searchInput.value);
+  renderFavoritePalettes();
+  renderPopularPalettes();
+  renderCustomPalettes();
+  applyPaletteViewFilter();
+  applySavedTheme();
+}
+
+function t(key) {
+  return translations[currentLanguage]?.[key] || translations.pt?.[key] || key;
 }
 
 function normalizePaletteCollection(data, source = "catalog") {
@@ -889,7 +962,7 @@ function renderResults(entries, options = {}) {
   updateResultsSummary(entries.length, term);
 
   if (!entries.length) {
-    resultsGrid.innerHTML = `<p class="empty-state">${NO_RESULTS_MESSAGE}</p>`;
+    resultsGrid.innerHTML = `<p class="empty-state">${escapeHtml(t("noResults"))}</p>`;
     return;
   }
 
@@ -916,7 +989,7 @@ function renderPopularPalettes() {
 
   popularCount.textContent = `(${popularEntries.length})`;
   if (!popularEntries.length) {
-    popularGrid.innerHTML = createEmptyState("Nenhuma paleta aqui ainda. Adicione uma!", "Explorar Paletas Populares", "explore");
+    popularGrid.innerHTML = createEmptyState(t("noResults"), t("popularSection"), "explore");
     return;
   }
 
@@ -931,7 +1004,7 @@ function renderFavoritePalettes() {
 
   favoritesCount.textContent = `(${favoriteEntries.length})`;
   if (!favoriteEntries.length) {
-    favoritesGrid.innerHTML = createEmptyState("Nenhuma paleta aqui ainda. Adicione uma!", "Explorar Paletas Populares", "explore");
+    favoritesGrid.innerHTML = createEmptyState(t("noFavorites"), t("popularSection"), "explore");
     return;
   }
 
@@ -947,7 +1020,7 @@ function renderCustomPalettes() {
 
   customCount.textContent = `(${customEntries.length})`;
   if (!customEntries.length) {
-    customGrid.innerHTML = createEmptyState("Nenhuma paleta aqui ainda. Adicione uma!", "Criar a partir de uma paleta", "explore");
+    customGrid.innerHTML = createEmptyState(t("noCustomPalettes"), t("popularSection"), "explore");
     return;
   }
 
@@ -1002,7 +1075,7 @@ function createPaletteCard(name, colors, reasons = []) {
         <div class="color-row">
           <span class="color-dot" style="background:${color}" aria-hidden="true"></span>
           <code>${color}</code>
-          <button class="copy-btn" type="button" data-hex="${color}">Copiar</button>
+          <button class="copy-btn" type="button" data-hex="${color}" data-translate="copyBtn">${escapeHtml(t("copyBtn"))}</button>
         </div>
       `
     )
@@ -1021,31 +1094,34 @@ function createPaletteCard(name, colors, reasons = []) {
         <button
           class="action-btn favorito favorite-btn${isFavorite(palette.name) ? " is-favorite" : ""}"
           type="button"
-          title="${isFavorite(palette.name) ? "Remover dos favoritos" : "Favoritar"}"
+          title="${escapeAttribute(t("favoriteBtn"))}"
+          aria-label="${escapeAttribute(t("favoriteBtn"))}"
           data-palette-name="${escapeAttribute(palette.name)}"
           aria-pressed="${isFavorite(palette.name)}"
         >
           <span class="icon" aria-hidden="true">&#10084;&#65039;</span>
-          <span class="text">${isFavorite(palette.name) ? "Fav+" : "Fav"}</span>
+          <span class="text">${currentLanguage === "jp" ? "お気" : "Fav"}</span>
         </button>
         <button
           class="action-btn editar edit-btn"
           type="button"
-          title="Editar"
+          title="${escapeAttribute(t("editBtn"))}"
+          aria-label="${escapeAttribute(t("editBtn"))}"
           data-palette-name="${escapeAttribute(palette.name)}"
         >
           <span class="icon" aria-hidden="true">&#9999;&#65039;</span>
-          <span class="text">Edit</span>
+          <span class="text">${currentLanguage === "jp" ? "編" : "Edit"}</span>
         </button>
         <button
           class="action-btn compartilhar share-btn"
           type="button"
-          title="Compartilhar"
+          title="${escapeAttribute(t("shareBtn"))}"
+          aria-label="${escapeAttribute(t("shareBtn"))}"
           data-palette-name="${escapeAttribute(palette.name)}"
           data-palette-colors="${escapeAttribute(paletteColors.join(" "))}"
         >
           <span class="icon" aria-hidden="true">&#128228;</span>
-          <span class="text">Comp</span>
+          <span class="text">${currentLanguage === "jp" ? "共" : "Comp"}</span>
         </button>
       </div>
     </article>
@@ -1099,7 +1175,7 @@ async function copyHex(hex) {
     helper.remove();
   }
 
-  showToast(`Hex ${hex} copiado!`);
+  showToast(`${hex} ${t("toastCopied")}`);
 }
 
 function sharePalette(name, colors) {
@@ -1166,7 +1242,7 @@ function saveEditedPalette() {
   persistCustomPalettes();
   refreshCatalogAfterCustomChange();
   closeEditModal();
-  showToast("Paleta salva em 'Minhas Paletas'!");
+  showToast(t("toastSavedPalette"));
 }
 
 function deleteEditedPalette() {
@@ -1227,7 +1303,7 @@ function toggleFavorite(name) {
   renderPopularPalettes();
   renderCustomPalettes();
   applyPaletteViewFilter();
-  showToast(wasFavorite ? "Removido dos favoritos!" : "Paleta adicionada aos favoritos!");
+  showToast(wasFavorite ? t("toastRemovedFromFavorites") : t("toastAddedToFavorites"));
 }
 
 function isFavorite(name) {
@@ -1323,7 +1399,7 @@ function toggleTheme() {
   const isDark = document.body.classList.toggle("dark");
   localStorage.setItem("sentiment-theme", isDark ? "dark" : "light");
   themeToggle.textContent = isDark ? "✨" : "☾";
-  themeToggle.setAttribute("aria-label", isDark ? "Ativar tema claro" : "Ativar tema escuro");
+  themeToggle.setAttribute("aria-label", t("darkModeToggle"));
 }
 
 function applySavedTheme() {
@@ -1332,7 +1408,7 @@ function applySavedTheme() {
 
   document.body.classList.toggle("dark", shouldUseDark);
   themeToggle.textContent = shouldUseDark ? "✨" : "☾";
-  themeToggle.setAttribute("aria-label", shouldUseDark ? "Ativar tema claro" : "Ativar tema escuro");
+  themeToggle.setAttribute("aria-label", t("darkModeToggle"));
 }
 
 function normalize(value) {
