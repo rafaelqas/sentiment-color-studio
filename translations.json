@@ -51,8 +51,8 @@
     "foundBy": "Encontrada por:",
     "paletteReady": "{count} cores prontas para copiar",
     "resultsAvailable": "{count} paletas disponíveis no catálogo.",
-    "resultSingular": "{count} resultado para \"{term}\"",
-    "resultPlural": "{count} resultados para \"{term}\"",
+    "resultSingular": "{count} resultado para '{term}'",
+    "resultPlural": "{count} resultados para '{term}'",
     "exploreBtn": "Explorar",
     "colorLabel": "Cor {index}"
   },
@@ -108,8 +108,8 @@
     "foundBy": "Found by:",
     "paletteReady": "{count} colors ready to copy",
     "resultsAvailable": "{count} palettes available in the catalog.",
-    "resultSingular": "{count} result for \"{term}\"",
-    "resultPlural": "{count} results for \"{term}\"",
+    "resultSingular": "{count} result for '{term}'",
+    "resultPlural": "{count} results for '{term}'",
     "exploreBtn": "Explore",
     "colorLabel": "Color {index}"
   },
@@ -165,8 +165,8 @@
     "foundBy": "見つかりました：",
     "paletteReady": "{count}色コピーの準備ができました",
     "resultsAvailable": "カタログに{count}個のパレットが利用可能です。",
-    "resultSingular": "{count}件の結果 "{term}"",
-    "resultPlural": "{count}件の結果 "{term}"",
+    "resultSingular": "{count}件の結果 '{term}'",
+    "resultPlural": "{count}件の結果 '{term}'",
     "exploreBtn": "探索",
     "colorLabel": "色 {index}"
   }

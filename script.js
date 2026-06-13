@@ -297,6 +297,7 @@ async function fetchJson(path) {
 async function loadTranslations() {
   try {
     translations = await fetchJson("translations.json");
+    console.log("Traduções carregadas:", translations);
   } catch (error) {
     console.error("Erro ao carregar traduções:", error);
     translations = {};
@@ -314,6 +315,7 @@ function initLanguage() {
 }
 
 function changeLanguage() {
+  console.log("Trocando idioma para:", currentLanguage);
   const currentIndex = LANGUAGE_SEQUENCE.indexOf(currentLanguage);
   const nextIndex = (currentIndex + 1) % LANGUAGE_SEQUENCE.length;
   currentLanguage = LANGUAGE_SEQUENCE[nextIndex];
@@ -321,6 +323,7 @@ function changeLanguage() {
   updateLanguage();
   updateLanguageButton();
   rerenderLocalizedContent();
+  console.log("Idioma alterado para:", currentLanguage);
 }
 
 function updateLanguage() {
