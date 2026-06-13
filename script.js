@@ -75,7 +75,23 @@ const NO_RESULTS_MESSAGE =
   'Nenhuma paleta forte encontrada. Tente termos como "calma", "cyberpunk", "noir", "amor", "floresta", "anos 80", "horror" ou "luxo".';
 const SEARCH_MIN_SCORE = 22;
 
-const SEMANTIC_RELATIONS = {
+const SEMANTIC_CONFIG = window.VIBEPALETTE_SEMANTIC || {};
+const EXTERNAL_SEMANTIC_RELATIONS = SEMANTIC_CONFIG.relations || {};
+const SEMANTIC_FAMILIES = SEMANTIC_CONFIG.families || {};
+const SEMANTIC_EXPRESSIONS = SEMANTIC_CONFIG.expressions || [];
+const RELATION_TYPE_WEIGHTS = {
+  direct: 0.78,
+  synonym: 0.78,
+  aesthetic: 0.64,
+  color: 0.6,
+  environment: 0.58,
+  use: 0.56,
+  culture: 0.52,
+  family: 0.46,
+  distant: 0.34
+};
+
+const BASE_SEMANTIC_RELATIONS = {
   tristeza: ["melancolia", "saudade", "solidao", "chuva", "azul", "cinza", "noite", "silencio", "frio"],
   melancolia: ["tristeza", "saudade", "solidao", "azul", "cinza", "noite", "inverno"],
   saudade: ["tristeza", "melancolia", "nostalgia", "memoria", "azul", "cinza", "chuva", "outono"],
@@ -139,6 +155,8 @@ const SEMANTIC_RELATIONS = {
   roxo: ["fantasia", "misterio", "cyberpunk", "vaporwave", "luxo"]
 };
 
+const SEMANTIC_RELATIONS = mergeSemanticRelations(BASE_SEMANTIC_RELATIONS, EXTERNAL_SEMANTIC_RELATIONS);
+
 let palettes = {};
 let favoriteNames = [];
 let searchIndex = [];
@@ -188,6 +206,7 @@ async function init() {
   });
 
   themeToggle.addEventListener("click", toggleTheme);
+  exposeSearchDebug();
 }
 
 async function loadPalettes() {
@@ -309,6 +328,15 @@ function createPaletteId(name) {
   return normalize(name).replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
 
+function mergeSemanticRelations(...maps) {
+  return maps.reduce((merged, map) => {
+    Object.entries(map || {}).forEach(([term, relations]) => {
+      merged[normalizeSearchText(term)] = [...(merged[normalizeSearchText(term)] || []), ...relations];
+    });
+    return merged;
+  }, {});
+}
+
 function buildSearchIndex(catalog) {
   return Object.entries(catalog).map(([name, palette]) => {
     const colorNames = [...new Set(palette.colors.flatMap(getApproximateColorNames))];
@@ -376,24 +404,22 @@ function searchPalettes(term) {
 function createSearchQuery(term) {
   const normalizedTerm = normalizeSearchText(term);
   const tokens = tokenizeSearchText(term);
+  const phrases = findQueryExpressions(normalizedTerm);
   const expanded = new Map();
 
-  tokens.forEach((token) => {
-    expanded.set(token, { token, source: token, semantic: false });
-    getRelatedTerms(token).forEach((relatedToken) => {
-      if (!expanded.has(relatedToken)) {
-        expanded.set(relatedToken, { token: relatedToken, source: token, semantic: true });
-      }
+  [...tokens, ...phrases].forEach((termToken) => {
+    addExpandedTerm(expanded, termToken, termToken, false, "direct", 1);
+    getRelatedTerms(termToken).forEach((relation) => {
+      addExpandedTerm(expanded, relation.term, termToken, true, relation.type, relation.weightScale);
     });
   });
 
   Object.entries(SEMANTIC_RELATIONS).forEach(([key, values]) => {
     const normalizedKey = normalizeSearchText(key);
     if (normalizedKey.includes(" ") && normalizedTerm.includes(normalizedKey)) {
-      createTokenSet([key, ...values].join(" ")).forEach((token) => {
-        if (!expanded.has(token)) {
-          expanded.set(token, { token, source: key, semantic: token !== normalizedKey });
-        }
+      addExpandedTerm(expanded, normalizedKey, key, false, "direct", 1);
+      normalizeRelationList(values).forEach((relation) => {
+        addExpandedTerm(expanded, relation.term, key, true, relation.type, relation.weightScale);
       });
     }
   });
@@ -402,17 +428,82 @@ function createSearchQuery(term) {
     raw: term,
     normalized: normalizedTerm,
     tokens,
+    phrases,
     expandedTerms: [...expanded.values()]
   };
 }
 
-function getRelatedTerms(token) {
-  const direct = SEMANTIC_RELATIONS[token] || [];
-  const reverse = Object.entries(SEMANTIC_RELATIONS)
-    .filter(([, values]) => values.map(normalizeSearchText).includes(token))
-    .map(([key]) => key);
+function addExpandedTerm(map, term, source, semantic, relationType, weightScale) {
+  tokenizeSearchText(term).forEach((token) => {
+    const existing = map.get(token);
+    const next = {
+      token,
+      source: normalizeSearchText(source),
+      semantic,
+      relationType,
+      weightScale
+    };
 
-  return [...direct, ...reverse].flatMap((term) => tokenizeSearchText(term));
+    if (!existing || next.weightScale > existing.weightScale || (!next.semantic && existing.semantic)) {
+      map.set(token, next);
+    }
+  });
+
+  const normalizedTerm = normalizeSearchText(term);
+  if (normalizedTerm.includes(" ")) {
+    const existing = map.get(normalizedTerm);
+    const next = {
+      token: normalizedTerm,
+      source: normalizeSearchText(source),
+      semantic,
+      relationType,
+      weightScale
+    };
+
+    if (!existing || next.weightScale > existing.weightScale || (!next.semantic && existing.semantic)) {
+      map.set(normalizedTerm, next);
+    }
+  }
+}
+
+function getRelatedTerms(token) {
+  const normalizedToken = normalizeSearchText(token);
+  const direct = normalizeRelationList(SEMANTIC_RELATIONS[normalizedToken] || []);
+  const reverse = Object.entries(SEMANTIC_RELATIONS)
+    .filter(([, values]) => normalizeRelationList(values).some((relation) => relation.term === normalizedToken))
+    .map(([key]) => ({ term: key, type: "direct", weightScale: RELATION_TYPE_WEIGHTS.direct }));
+
+  return [...direct, ...reverse];
+}
+
+function normalizeRelationList(values) {
+  return values.map((value) => {
+    if (typeof value === "string") {
+      return {
+        term: normalizeSearchText(value),
+        type: "direct",
+        weightScale: RELATION_TYPE_WEIGHTS.direct
+      };
+    }
+
+    const type = value.type || "direct";
+    return {
+      term: normalizeSearchText(value.term),
+      type,
+      weightScale: value.weightScale || RELATION_TYPE_WEIGHTS[type] || RELATION_TYPE_WEIGHTS.direct
+    };
+  });
+}
+
+function findQueryExpressions(normalizedTerm) {
+  const expressionSet = new Set([
+    ...SEMANTIC_EXPRESSIONS,
+    ...Object.keys(SEMANTIC_RELATIONS).filter((term) => normalizeSearchText(term).includes(" "))
+  ]);
+
+  return [...expressionSet]
+    .map(normalizeSearchText)
+    .filter((expression) => expression && normalizedTerm.includes(expression));
 }
 
 function scorePalette(item, query) {
@@ -425,15 +516,15 @@ function scorePalette(item, query) {
     reasons.set("nome", "nome da paleta");
   }
 
-  query.expandedTerms.forEach(({ token, source, semantic }) => {
-    const weightScale = semantic ? 0.55 : 1;
+  query.expandedTerms.forEach(({ token, source, semantic, weightScale: semanticWeightScale }) => {
+    const weightScale = semantic ? semanticWeightScale || 0.55 : 1;
     const reasonPrefix = semantic ? `relacionado a "${source}"` : "termo encontrado";
 
-    if (item.tokens.name.has(token)) addScore(45 * weightScale, "nome", `${reasonPrefix} no nome`);
-    if (item.tokens.category.has(token)) addScore(40 * weightScale, "categoria", `${reasonPrefix} na categoria`);
-    if (item.tokens.tags.has(token)) addScore(38 * weightScale, "tag", `${reasonPrefix} nas tags`);
-    if (item.tokens.colors.has(token)) addScore(24 * weightScale, "cor", `${reasonPrefix} nas cores`);
-    if (item.tokens.metadata.has(token)) addScore(22 * weightScale, "uso", `${reasonPrefix} no uso/metadados`);
+    if (fieldMatches(item, "name", token)) addScore(45 * weightScale, "nome", `${reasonPrefix} no nome`);
+    if (fieldMatches(item, "category", token)) addScore(40 * weightScale, "categoria", `${reasonPrefix} na categoria`);
+    if (fieldMatches(item, "tags", token)) addScore(38 * weightScale, "tag", `${reasonPrefix} nas tags`);
+    if (fieldMatches(item, "colors", token)) addScore(24 * weightScale, "cor", `${reasonPrefix} nas cores`);
+    if (fieldMatches(item, "metadata", token)) addScore(22 * weightScale, "uso", `${reasonPrefix} no uso/metadados`);
 
     if (token.length >= 4 && item.normalized.all.includes(token)) {
       addScore(8 * weightScale, "parcial", `${reasonPrefix} parcialmente`);
@@ -468,33 +559,97 @@ function scorePalette(item, query) {
   };
 }
 
+function fieldMatches(item, field, token) {
+  return item.tokens[field].has(token) || (token.length >= 4 && item.normalized[field].includes(token));
+}
+
 function getIntentBonus(item, query) {
   const queryTokens = new Set(query.tokens);
   const hasAnyQueryToken = (tokens) => tokens.some((token) => queryTokens.has(token));
   const itemHasAny = (tokens) => tokens.some((token) => item.tokens.all.has(token));
+  const bonuses = [];
+
+  if (
+    hasAnyQueryToken(["luxo", "elegante", "japones", "japao"]) &&
+    hasAnyQueryToken(["luxo", "elegante"]) &&
+    hasAnyQueryToken(["japones", "japao"]) &&
+    itemHasAny(["japao", "tokyo", "toquio", "kyoto", "sakura", "templo", "samurai", "minimalismo"])
+  ) {
+    bonuses.push({ score: 210, key: "perfil", reason: "estética japonesa para busca de luxo" });
+  }
+
+  if (
+    hasAnyQueryToken(["luxo", "elegante", "japones", "japao"]) &&
+    hasAnyQueryToken(["luxo", "elegante"]) &&
+    hasAnyQueryToken(["japones", "japao"]) &&
+    itemHasAny(["japao", "tokyo", "toquio", "kyoto", "sakura", "templo", "samurai", "minimalismo"]) &&
+    itemHasAny(["luxo", "ouro", "dourado", "preto", "champagne", "elegante", "premium"])
+  ) {
+    bonuses.push({ score: 230, key: "perfil", reason: "combinação de luxo e estética japonesa" });
+  }
 
   if (
     hasAnyQueryToken(["site", "ui", "limpo", "tecnologia", "tech"]) &&
     itemHasAny(["ui", "interface", "landing", "site", "digital", "produto", "tech", "fintech", "clinico", "branco", "azul"])
   ) {
-    return { score: 55, key: "perfil", reason: "perfil de UI/tecnologia limpa" };
+    bonuses.push({ score: 55, key: "perfil", reason: "perfil de UI/tecnologia limpa" });
   }
 
   if (
     hasAnyQueryToken(["floresta", "magica", "magico", "fantasia"]) &&
     itemHasAny(["floresta", "fantasia", "magico", "mistico", "verde", "encantado"])
   ) {
-    return { score: 35, key: "perfil", reason: "perfil de natureza/fantasia" };
+    bonuses.push({ score: 35, key: "perfil", reason: "perfil de natureza/fantasia" });
   }
 
   if (
     hasAnyQueryToken(["dourado", "elegante", "luxo"]) &&
     itemHasAny(["luxo", "ouro", "dourado", "champagne", "veludo", "marmore", "elegante"])
   ) {
-    return { score: 35, key: "perfil", reason: "perfil de luxo/elegância" };
+    bonuses.push({ score: 35, key: "perfil", reason: "perfil de luxo/elegância" });
   }
 
-  return { score: 0, key: "", reason: "" };
+  if (
+    hasAnyQueryToken(["anime", "japao", "toquio", "tokyo"]) &&
+    itemHasAny(["japao", "tokyo", "toquio", "kyoto", "sakura", "anime", "manga", "escola"])
+  ) {
+    bonuses.push({ score: 58, key: "perfil", reason: "perfil de anime/Japão" });
+  } else if (
+    hasAnyQueryToken(["anime"]) &&
+    itemHasAny(["kawaii", "pastel", "neon", "cyberpunk", "fantasia"])
+  ) {
+    bonuses.push({ score: 28, key: "perfil", reason: "associação estética de anime" });
+  }
+
+  if (
+    hasAnyQueryToken(["manga", "mangá"]) &&
+    itemHasAny(["manga", "quadrinhos", "nanquim", "preto", "branco", "cinza", "contraste", "noir", "tinta"])
+  ) {
+    bonuses.push({ score: 48, key: "perfil", reason: "perfil de mangá/preto e branco" });
+  }
+
+  if (
+    hasAnyQueryToken(["depressao", "tristeza", "saudade", "luto"]) &&
+    itemHasAny(["tristeza", "melancolia", "saudade", "chuva", "cinza", "azul", "noite", "quarto", "luto"])
+  ) {
+    bonuses.push({ score: 38, key: "perfil", reason: "perfil emocional frio/melancólico" });
+  }
+
+  if (
+    hasAnyQueryToken(["horror", "hospital", "escuro"]) &&
+    itemHasAny(["horror", "hospital", "sangue", "mofo", "porao", "escuro", "culto", "preto", "cinza"])
+  ) {
+    bonuses.push({ score: 38, key: "perfil", reason: "perfil de horror/suspense" });
+  }
+
+  if (
+    hasAnyQueryToken(["dashboard", "financeiro", "fintech"]) &&
+    itemHasAny(["dashboard", "ui", "fintech", "azul", "verde", "confiavel", "escuro", "limpo"])
+  ) {
+    bonuses.push({ score: 42, key: "perfil", reason: "perfil de dashboard/produto digital" });
+  }
+
+  return bonuses.sort((a, b) => b.score - a.score)[0] || { score: 0, key: "", reason: "" };
 }
 
 function hasNearToken(token, tokenSet) {
@@ -567,9 +722,12 @@ function getApproximateColorNames(hex) {
   const names = [];
 
   if (lightness < 0.16) names.push("preto", "escuro");
+  if (lightness < 0.32) names.push("escuro");
   if (lightness > 0.9) names.push("branco", "claro");
+  if (lightness > 0.78) names.push("claro");
   if (delta < 18) names.push("cinza", "neutro");
   if (red > 190 && green > 140 && blue < 90) names.push("dourado", "ouro", "amarelo");
+  if (red > 190 && green > 160 && blue > 110 && delta < 95) names.push("bege", "champagne");
   if (red > 170 && green > 120 && blue > 80 && red > blue) names.push("champagne", "pessego");
   if (red > green + 45 && red > blue + 35) names.push("vermelho");
   if (red > 180 && green > 80 && green < 180 && blue < 110) names.push("laranja");
@@ -578,10 +736,14 @@ function getApproximateColorNames(hex) {
   if (blue > red + 35 && blue > green + 20) names.push("azul");
   if (green > 130 && blue > 130 && red < 120) names.push("ciano", "turquesa");
   if (red > 120 && blue > 130 && green < 130) names.push("roxo");
-  if (red > 190 && blue > 140 && green < 150) names.push("rosa");
+  if (red > 190 && blue > 140 && green < 150) names.push("rosa", "magenta");
+  if (red > 180 && blue > 180 && green < 120) names.push("magenta");
   if (red > 95 && green > 55 && green < 150 && blue < 100 && red > blue) names.push("marrom");
   if (delta < 80 && lightness > 0.72) names.push("pastel");
   if (delta > 130 && max > 200) names.push("vibrante", "neon");
+  if (blue > red + 35 && blue > green + 20 && lightness < 0.38) names.push("azul escuro");
+  if (blue > red + 20 && blue > green && lightness > 0.7) names.push("azul claro");
+  if (red > 190 && blue > 140 && green < 170 && lightness > 0.7) names.push("rosa pastel");
 
   return [...new Set(names)];
 }
@@ -849,6 +1011,22 @@ function loadFavoriteNames() {
 
 function saveFavoriteNames() {
   localStorage.setItem(FAVORITES_KEY, JSON.stringify(favoriteNames));
+}
+
+function exposeSearchDebug() {
+  window.vibePaletteDebugSearch = (queries = []) => {
+    const terms = Array.isArray(queries) ? queries : [queries];
+    return terms.map((term) => ({
+      term,
+      results: searchPalettes(term)
+        .slice(0, 8)
+        .map((result) => ({
+          name: result.name,
+          score: Math.round(result.score),
+          reasons: result.reasons
+        }))
+    }));
+  };
 }
 
 function showToast(message) {
