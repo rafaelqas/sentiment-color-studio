@@ -80,13 +80,17 @@
         </div>
       </section>
 
-      <section class="results-section" aria-labelledby="results-title">
+      <section id="popular-palettes" class="popular-section palette-collection-section" aria-labelledby="popular-title">
         <div class="section-heading">
-          <p class="eyebrow" data-translate="resultsEyebrow">Biblioteca cromática</p>
-          <h2 id="results-title" data-translate="resultsTitle">Resultados</h2>
+          <p class="eyebrow" data-translate="popularEyebrow">Biblioteca cromática</p>
+          <h2 id="popular-title"><span data-translate="popularSection">&#128293; Paletas disponíveis</span> <span id="popular-count">(0)</span></h2>
         </div>
         <p id="results-summary" class="results-summary" aria-live="polite"></p>
-        <div id="results-grid" class="palette-grid" aria-live="polite"></div>
+        <div id="palettes-container" class="palette-grid popular-grid"></div>
+        <div class="pagination-actions">
+          <button id="load-more-btn" class="load-more-btn" type="button" data-translate="loadMoreBtn">Mostrar mais</button>
+          <button id="show-less-btn" class="load-more-btn hidden" type="button" data-translate="showLessBtn">Mostrar menos</button>
+        </div>
       </section>
 
       <section id="my-favorites" class="favorites-section saved-section palette-collection-section" aria-labelledby="favorites-title">
@@ -96,18 +100,6 @@
           <button id="clear-favorites" class="clear-section-btn" type="button" data-translate="clearAll">Limpar Tudo</button>
         </div>
         <div id="favorites-grid" class="palette-grid" aria-live="polite"></div>
-      </section>
-
-      <section id="popular-palettes" class="popular-section palette-collection-section" aria-labelledby="popular-title">
-        <div class="section-heading">
-          <p class="eyebrow" data-translate="popularEyebrow">Favoritas da comunidade</p>
-          <h2 id="popular-title"><span data-translate="popularSection">&#128293; Paletas Populares</span> <span id="popular-count">(0)</span></h2>
-        </div>
-        <div id="palettes-container" class="palette-grid popular-grid"></div>
-        <div class="pagination-actions">
-          <button id="load-more-btn" class="load-more-btn" type="button" data-translate="loadMoreBtn">Mostrar mais</button>
-          <button id="show-less-btn" class="load-more-btn hidden" type="button" data-translate="showLessBtn">Mostrar menos</button>
-        </div>
       </section>
 
       <section id="my-palettes" class="custom-section saved-section palette-collection-section" aria-labelledby="custom-title">

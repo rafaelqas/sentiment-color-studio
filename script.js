@@ -175,8 +175,8 @@ const searchInput = document.querySelector("#search-input");
 const searchForm = document.querySelector("#search-form");
 const filterButtons = document.querySelectorAll(".filter-btn");
 const autocompleteList = document.querySelector("#autocomplete-list");
-const resultsSection = document.querySelector(".results-section");
-const resultsGrid = document.querySelector("#results-grid");
+const resultsSection = document.querySelector("#popular-palettes");
+const resultsGrid = document.querySelector("#palettes-container");
 const resultsSummary = document.querySelector("#results-summary");
 const favoritesSection = document.querySelector("#my-favorites");
 const favoritesGrid = document.querySelector("#favorites-grid");
@@ -254,7 +254,6 @@ async function init() {
   searchIndex = buildSearchIndex(palettes);
   favoritePalettes = loadFavoritePalettes();
   visiblePalettes = palettesPerLoad;
-  renderResults(Object.entries(palettes).slice(0, visiblePalettes));
   renderFavoritePalettes();
   renderPopularPalettes();
   renderCustomPalettes();
@@ -592,11 +591,18 @@ function buildSearchIndex(catalog) {
 }
 
 function filterPalettes(term) {
+  if (!term.trim()) {
+    updateResultsSummary(0, "");
+    renderPopularPalettes();
+    return;
+  }
   const rankedResults = searchPalettes(term);
   renderResults(
     rankedResults.map((result) => [result.name, result.palette, result.reasons]),
     { term, total: rankedResults.length }
   );
+  if (loadMoreBtn) loadMoreBtn.classList.add('hidden');
+  if (showLessBtn) showLessBtn.classList.add('hidden');
 }
 
 function searchPalettes(term) {
@@ -1158,7 +1164,6 @@ function applyPaletteViewFilter() {
   const showAll = activePaletteView === "all";
 
   resultsSection.hidden = !showAll;
-  popularSection.hidden = !showAll;
   favoritesSection.hidden = !(showAll || activePaletteView === "favorites");
   customSection.hidden = !(showAll || activePaletteView === "custom");
 }
