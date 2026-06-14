@@ -1,0 +1,8 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Face frontal do cubo -->
+  <rect x="30" y="30" width="40" height="40" fill="#4F46E5" rx="2"/>
+  <!-- Face superior -->
+  <path d="M30 30 L50 10 L70 30 L50 50 Z" fill="#10B981"/>
+  <!-- Face lateral -->
+  <path d="M70 30 L90 50 L70 70 L50 50 Z" fill="#EC4899"/>
+</svg>

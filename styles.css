@@ -108,20 +108,17 @@ button:hover,
   min-width: 0;
 }
 
-.brand-mark {
-  display: grid;
+.brand-logo {
+  display: block;
   width: 42px;
   height: 42px;
-  place-items: center;
   flex: 0 0 auto;
-  rotate: -5deg;
-  background: var(--indigo);
-  color: #ffffff;
-  border: 2px solid var(--line);
   border-radius: 8px;
+  border: 2px solid var(--line);
   box-shadow: 3px 3px 0 var(--line);
-  font-size: 24px;
-  font-weight: 700;
+  rotate: -5deg;
+  background: var(--bg);
+  padding: 3px;
 }
 
 .brand strong,
