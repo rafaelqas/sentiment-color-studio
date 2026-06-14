@@ -239,7 +239,11 @@ function applyInitialLanguage() {
   updateLanguageButton();
 }
 
-init();
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
 
 async function init() {
   await loadTranslations();
@@ -249,7 +253,8 @@ async function init() {
   palettes = await loadPalettes();
   searchIndex = buildSearchIndex(palettes);
   favoritePalettes = loadFavoritePalettes();
-  renderResults(Object.entries(palettes));
+  visiblePalettes = palettesPerLoad;
+  renderResults(Object.entries(palettes).slice(0, visiblePalettes));
   renderFavoritePalettes();
   renderPopularPalettes();
   renderCustomPalettes();
