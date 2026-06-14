@@ -1,4 +1,4 @@
-# Sentiment Color Studio (VibePalette)
+# Sentiment Color Studio
 
 Gerador de paletas de cores por sentimentos. 100% gratuito, sem anúncios.
 

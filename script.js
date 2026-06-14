@@ -399,7 +399,7 @@ function updateLanguage() {
   if (!langData) return;
 
   document.documentElement.lang = currentLanguage === "jp" ? "ja" : currentLanguage;
-  document.title = `${langData.title} (VibePalette)`;
+  document.title = `${langData.title} - Sentiment Color Studio`;
 
   document.querySelectorAll("[data-translate]").forEach((element) => {
     const key = element.getAttribute("data-translate");

@@ -1,6 +1,6 @@
 {
   "pt": {
-    "title": "Sentiment Color Studio",
+    "title": "Transforme sentimentos em cores",
     "subtitle": "Transforme uma <span class='highlight'>vibe</span> em cores.",
     "searchPlaceholder": "Digite um sentimento, ex: Café no Outono",
     "generateBtn": "Gerar Paleta",
@@ -27,7 +27,7 @@
     "toastCustomCleared": "Minhas Paletas foram limpas!",
     "darkModeToggle": "Alternar modo escuro",
     "languageBtn": "🌐 PT",
-    "brandName": "VibePalette",
+    "brandName": "Sentiment Color Studio",
     "supportProject": "Apoie o Projeto ❤️",
     "toggleThemeAria": "Alternar tema",
     "heroEyebrow": "Cores que sentem com você",
@@ -60,7 +60,7 @@
     "scrollToTopBtn": "↑ Topo"
   },
   "en": {
-    "title": "Sentiment Color Studio",
+    "title": "Turn feelings into colors",
     "subtitle": "Turn a <span class='highlight'>vibe</span> into colors.",
     "searchPlaceholder": "Type a feeling, e.g., Autumn Coffee",
     "generateBtn": "Generate Palette",
@@ -87,7 +87,7 @@
     "toastCustomCleared": "My Palettes cleared!",
     "darkModeToggle": "Toggle dark mode",
     "languageBtn": "🌐 EN",
-    "brandName": "VibePalette",
+    "brandName": "Sentiment Color Studio",
     "supportProject": "Support Project ❤️",
     "toggleThemeAria": "Toggle theme",
     "heroEyebrow": "Colors that feel with you",
@@ -120,7 +120,7 @@
     "scrollToTopBtn": "↑ Top"
   },
   "jp": {
-    "title": "センチメントカラーストゥジオ",
+    "title": "感情を色に変える",
     "subtitle": "<span class='highlight'>気分</span>を色に変えましょう。",
     "searchPlaceholder": "例: 秋のコーヒー",
     "generateBtn": "パレットを生成",
@@ -147,7 +147,7 @@
     "toastCustomCleared": "マイパレットをクリアしました！",
     "darkModeToggle": "ダークモードを切り替え",
     "languageBtn": "🌐 JP",
-    "brandName": "VibePalette",
+    "brandName": "Sentiment Color Studio",
     "supportProject": "プロジェクトをサポート ❤️",
     "toggleThemeAria": "テーマを切り替え",
     "heroEyebrow": "あなたと一緒に感じる色",
