@@ -438,6 +438,16 @@ function t(key) {
   return translations[currentLanguage]?.[key] || translations.pt?.[key] || key;
 }
 
+/**
+ * Translates a palette name from Portuguese to the current language.
+ * Only names registered in translations.paletteNames will be translated.
+ * Names in other languages (e.g. "Tokyo Night", "Dreamcore") are returned as-is.
+ */
+function tPaletteName(name) {
+  if (currentLanguage === "pt") return name;
+  return translations.paletteNames?.[currentLanguage]?.[name] ?? name;
+}
+
 function normalizePaletteCollection(data, source = "catalog") {
   const entries = Array.isArray(data)
     ? data.map((palette) => [palette.name, palette])
@@ -981,7 +991,7 @@ function renderAutocomplete(term) {
       (name, index) => `
         <li role="option" id="autocomplete-option-${index}">
           <button class="autocomplete-option" type="button" data-palette-name="${escapeAttribute(name)}">
-            ${escapeHtml(name)}
+            ${escapeHtml(tPaletteName(name))}
           </button>
         </li>
       `
@@ -1204,7 +1214,7 @@ function createPaletteCard(name, colors, reasons = []) {
 
   return `
     <article class="palette-card">
-      <h3>${escapeHtml(palette.name)}</h3>
+      <h3>${escapeHtml(tPaletteName(palette.name))}</h3>
       <p>${t("paletteReady").replace("{count}", paletteColors.length)}</p>
       ${matchReason}
       ${metadata}
@@ -1311,7 +1321,7 @@ function openEditModal(name) {
   if (!palette) return;
 
   editingPaletteName = name;
-  editModalTitle.textContent = `${t("editModalTitle")}: ${palette.name}`;
+  editModalTitle.textContent = `${t("editModalTitle")}: ${tPaletteName(palette.name)}`;
   editPaletteName.value = palette.name;
   editColorList.innerHTML = palette.colors
     .map(
