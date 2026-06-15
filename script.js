@@ -339,6 +339,19 @@ async function init() {
   if (tt) tt.addEventListener('click', toggleTheme);
   const lt = document.querySelector('#language-toggle');
   if (lt) lt.addEventListener('click', changeLanguage);
+
+  // Global click delegation as a fallback for pages where buttons were inserted later or have different load ordering
+  document.addEventListener('click', (ev) => {
+    const t = ev.target;
+    if (t.closest && t.closest('#theme-toggle')) {
+      ev.preventDefault();
+      toggleTheme();
+    }
+    if (t.closest && t.closest('#language-toggle')) {
+      ev.preventDefault();
+      changeLanguage();
+    }
+  });
   savePaletteButton.addEventListener("click", saveEditedPalette);
   cancelEditButton.addEventListener("click", closeEditModal);
   deletePaletteButton.addEventListener("click", deleteEditedPalette);
@@ -1572,8 +1585,11 @@ function showToast(message) {
 function toggleTheme() {
   const isDark = document.body.classList.toggle("dark");
   localStorage.setItem("sentiment-theme", isDark ? "dark" : "light");
-  themeToggle.textContent = isDark ? "✨" : "☾";
-  themeToggle.setAttribute("aria-label", t("darkModeToggle"));
+  const tt = document.querySelector('#theme-toggle');
+  if (tt) {
+    tt.textContent = isDark ? "✨" : "☾";
+    tt.setAttribute("aria-label", t("darkModeToggle"));
+  }
 }
 
 function applySavedTheme() {
