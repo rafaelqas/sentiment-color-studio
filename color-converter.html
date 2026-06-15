@@ -205,15 +205,11 @@
     </div>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <div id="modal-overlay" class="modal-overlay" aria-hidden="true"></div>
+<div id="modal-overlay" class="modal-overlay" aria-hidden="true"></div>
 
     <script src="data/semantic-map.js"></script>
+    <script src="script.js"></script>
     <script>
-      // Use global translation and theme helpers from script.js. Minimal local fallbacks.
-      function getTranslation(key, params){
-        if (window.getTranslation) return window.getTranslation(key, params || {});
-        return key;
-      }
       function showToast(msg){
         if (window.showToast) return window.showToast(msg);
         const t = document.getElementById('toast'); if(t){ t.textContent = msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500); }
@@ -488,9 +484,7 @@
           transform: translateY(0);
         }
       `;
-      document.head.appendChild(style);
-
+document.head.appendChild(style);
     </script>
-    <script src="script.js"></script>
   </body>
 </html>

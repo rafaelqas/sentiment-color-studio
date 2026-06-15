@@ -160,10 +160,10 @@
     <script src="data/semantic-map.js"></script>
     <script src="script.js"></script>
     <script>
-      // Theme/language toggle handlers
+      // Theme/language toggle handlers - use global functions exposed by script.js
       document.addEventListener('DOMContentLoaded', ()=>{
-        const tt = document.querySelector('#theme-toggle'); if (tt) tt.addEventListener('click', toggleTheme);
-        const lt = document.querySelector('#language-toggle'); if (lt) lt.addEventListener('click', changeLanguage);
+        const tt = document.querySelector('#theme-toggle'); if (tt && window.toggleTheme) tt.addEventListener('click', window.toggleTheme);
+        const lt = document.querySelector('#language-toggle'); if (lt && window.changeLanguage) lt.addEventListener('click', window.changeLanguage);
       });
       
       // Utilities

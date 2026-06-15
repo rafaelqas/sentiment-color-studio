@@ -71,8 +71,7 @@ button:hover,
   box-shadow: 4px 4px 0 var(--line);
 }
 
-.site-header,
-.site-footer {
+.site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -85,6 +84,18 @@ button:hover,
   z-index: 10;
 }
 
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background: var(--card);
+  border-top: 3px solid var(--line);
+  border-bottom: 0;
+  padding: 14px clamp(18px, 4vw, 48px);
+  position: static;
+}
+
 .header-inner {
   width: min(var(--page-width), 100%);
   margin: 0 auto;
@@ -92,13 +103,6 @@ button:hover,
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-}
-
-.site-footer {
-  border-top: 3px solid var(--line);
-  border-bottom: 0;
-  position: static;
-  flex-wrap: wrap;
 }
 
 .brand {

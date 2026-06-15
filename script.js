@@ -301,24 +301,24 @@ async function init() {
   renderCustomPalettes();
   applyPaletteViewFilter();
 
-  searchForm.addEventListener("submit", (event) => {
+  searchForm?.addEventListener("submit", (event) => {
     event.preventDefault();
     filterPalettes(searchInput.value);
   });
 
-  searchInput.addEventListener("input", (event) => {
+  searchInput?.addEventListener("input", (event) => {
     filterPalettes(event.target.value);
     renderAutocomplete(event.target.value);
   });
 
-  searchInput.addEventListener("focus", () => {
+  searchInput?.addEventListener("focus", () => {
     renderAutocomplete(searchInput.value);
   });
 
-  searchInput.addEventListener("keydown", handleAutocompleteKeydown);
+  searchInput?.addEventListener("keydown", handleAutocompleteKeydown);
   
   filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
+    button?.addEventListener("click", () => {
       filterButtons.forEach((btn) => btn.classList.remove("active"));
       button.classList.add("active");
       activePaletteView = button.dataset.filter;
@@ -364,16 +364,18 @@ async function init() {
       return;
     }
   });
-  savePaletteButton.addEventListener("click", saveEditedPalette);
-  cancelEditButton.addEventListener("click", closeEditModal);
-  deletePaletteButton.addEventListener("click", deleteEditedPalette);
-  clearFavoritesButton.addEventListener("click", clearFavoritePalettes);
-  clearCustomPalettesButton.addEventListener("click", clearCustomPalettes);
-  editModal.addEventListener("click", (event) => {
-    if (event.target === editModal) closeEditModal();
-  });
+  if (savePaletteButton) savePaletteButton.addEventListener("click", saveEditedPalette);
+  if (cancelEditButton) cancelEditButton.addEventListener("click", closeEditModal);
+  if (deletePaletteButton) deletePaletteButton.addEventListener("click", deleteEditedPalette);
+  if (clearFavoritesButton) clearFavoritesButton.addEventListener("click", clearFavoritePalettes);
+  if (clearCustomPalettesButton) clearCustomPalettesButton.addEventListener("click", clearCustomPalettes);
+  if (editModal) {
+    editModal.addEventListener("click", (event) => {
+      if (event.target === editModal) closeEditModal();
+    });
+  }
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && editModal.classList.contains("is-visible")) closeEditModal();
+    if (event.key === "Escape" && editModal && editModal.classList.contains("is-visible")) closeEditModal();
   });
   
   // Paginação progressiva
