@@ -378,6 +378,9 @@
         </a>
 
         <nav class="header-actions" aria-label="Ações principais">
+          <button class="tools-link" type="button" id="open-tools-modal" data-translate="toolsBtn">
+            Ferramentas
+          </button>
           <button class="donate-link" type="button" id="open-donate-modal" data-translate="supportProject">
             Apoie o Projeto <span aria-hidden="true">♥</span>
           </button>
@@ -539,12 +542,210 @@
       </div>
     </div>
 
+    <!-- Modal: Ferramentas -->
+    <div id="tools-modal" class="info-modal" role="dialog" aria-modal="true" aria-labelledby="tools-modal-title" aria-hidden="true">
+      <button class="info-modal-close" type="button" id="close-tools-modal" aria-label="Fechar modal">×</button>
+      <h2 id="tools-modal-title" data-translate="toolsModalTitle">Ferramentas</h2>
+      <p data-translate="toolsModalDescription">Selecione uma ferramenta para explorar mais funcionalidades de cores.</p>
+      <div class="tools-list">
+        <a href="color-wheel.html" class="tool-card">
+          <div class="tool-icon">🎨</div>
+          <div class="tool-info">
+            <h3 class="tool-name" data-translate="colorWheelToolName">Roda de Cores</h3>
+            <p class="tool-description" data-translate="colorWheelToolDescription">Seletor interativo de cores com esquemas harmoniosos</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Modal: Apoiar o Projeto -->
+    <div id="donate-modal" class="info-modal" role="dialog" aria-modal="true" aria-labelledby="donate-modal-title" aria-hidden="true">
+      <button class="info-modal-close" type="button" id="close-donate-modal" aria-label="Fechar modal">×</button>
+      <h2 id="donate-modal-title" data-translate="donateModalTitle">Apoie o Sentiment Color Studio</h2>
+      <p data-translate="donateModalText">Se gostou do projeto, considere fazer uma doação para ajudar a mantê-lo no ar.</p>
+      <div class="donate-options">
+        <a href="https://livepix.gg/" target="_blank" rel="noreferrer" class="donate-option-btn donate-pix" data-translate="donatePix">
+          🇧🇷 Doar via PIX
+        </a>
+        <a href="https://ko-fi.com/" target="_blank" rel="noreferrer" class="donate-option-btn donate-kofi" data-translate="donateKofi">
+          🌍 Doar via Ko-fi
+        </a>
+      </div>
+    </div>
+
+    <!-- Modal: Política de Privacidade -->
+    <div id="privacy-modal" class="info-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" aria-hidden="true">
+      <button class="info-modal-close" type="button" id="close-privacy-modal" aria-label="Fechar modal">×</button>
+      <h2 id="privacy-modal-title" data-translate="privacyModalTitle">Política de Privacidade</h2>
+      <div class="privacy-content">
+        <p data-translate="privacyModalText1">Todos os dados do <strong>Sentiment Color Studio</strong> são armazenados <strong>localmente no seu navegador</strong> (usando localStorage).</p>
+        <p data-translate="privacyModalText2"><strong>Nenhuma informação é enviada para servidores externos</strong> ou compartilhada com terceiros.</p>
+        <p data-translate="privacyModalText3">As paletas criadas ou favoritadas <strong>ficam salvas apenas no seu dispositivo</strong>.</p>
+      </div>
+    </div>
+
     <!-- Overlay compartilhado para todos os modais -->
     <div id="modal-overlay" class="modal-overlay" aria-hidden="true"></div>
 
     <script src="data/semantic-map.js"></script>
     <script>
-      // Variáveis globais
+      // Configurações
+      const LANGUAGE_KEY = "language";
+      const LANGUAGE_SEQUENCE = ["pt", "en", "jp"];
+      let translations = {};
+      let currentLanguage = "pt";
+
+      // Função para carregar JSON
+      async function fetchJson(url) {
+        const response = await fetch(url);
+        return response.json();
+      }
+
+      // Função para carregar traduções
+      async function loadTranslations() {
+        try {
+          translations = await fetchJson("translations.json");
+        } catch (error) {
+          console.error("Erro ao carregar traduções:", error);
+          translations = {};
+        }
+      }
+
+      // Função de tradução
+      function t(key) {
+        return translations[currentLanguage]?.[key] || translations.pt?.[key] || key;
+      }
+
+      // Função para detectar tema do sistema
+      function detectSystemTheme() {
+        if (typeof window === 'undefined' || !window.matchMedia) return 'light';
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+
+      // Função para detectar linguagem do sistema
+      function detectSystemLanguage() {
+        if (typeof navigator === 'undefined' || !navigator.language) return 'pt';
+        const lang = navigator.language.toLowerCase();
+        if (lang.includes('pt') || lang === 'gl') return 'pt';
+        if (lang.includes('ja')) return 'jp';
+        return 'en';
+      }
+
+      // Função para aplicar tema inicial
+      function applyInitialTheme() {
+        const savedTheme = localStorage.getItem("sentiment-theme");
+        const theme = savedTheme || detectSystemTheme();
+        document.body.classList.toggle("dark", theme === "dark");
+        const themeToggle = document.querySelector("#theme-toggle");
+        if (themeToggle) {
+          themeToggle.textContent = theme === "dark" ? "✨" : "☾";
+          themeToggle.setAttribute("aria-label", t("darkModeToggle"));
+        }
+      }
+
+      // Função para aplicar linguagem inicial
+      async function applyInitialLanguage() {
+        await loadTranslations();
+        const savedLang = localStorage.getItem(LANGUAGE_KEY);
+        if (savedLang && translations[savedLang]) {
+          currentLanguage = savedLang;
+        } else {
+          currentLanguage = detectSystemLanguage();
+        }
+        updateLanguage();
+        updateLanguageButton();
+      }
+
+      // Função para atualizar linguagem
+      function updateLanguage() {
+        const langData = translations[currentLanguage];
+        if (!langData) return;
+        
+        document.documentElement.lang = currentLanguage === "jp" ? "ja" : currentLanguage;
+        document.title = `${langData.title || 'Roda de Cores'} - Sentiment Color Studio`;
+
+        document.querySelectorAll("[data-translate]").forEach((element) => {
+          const key = element.getAttribute("data-translate");
+          if (!langData[key]) return;
+          if (key === "subtitle" || key.startsWith("privacyModalText") || key.startsWith("toolsModal") || key.startsWith("colorWheel")) {
+            element.innerHTML = langData[key];
+            return;
+          }
+          if (element.hasAttribute("data-translate-aria")) {
+            element.setAttribute("aria-label", langData[key]);
+          } else {
+            element.textContent = langData[key];
+          }
+        });
+
+        document.querySelectorAll("[data-placeholder]").forEach((element) => {
+          const key = element.getAttribute("data-placeholder");
+          if (langData[key]) element.placeholder = langData[key];
+        });
+      }
+
+      // Função para atualizar botão de linguagem
+      function updateLanguageButton() {
+        const languageToggle = document.querySelector("#language-toggle");
+        if (!languageToggle || !translations[currentLanguage]) return;
+        languageToggle.textContent = translations[currentLanguage].languageBtn;
+      }
+
+      // Função para trocar linguagem
+      function changeLanguage() {
+        const currentIndex = LANGUAGE_SEQUENCE.indexOf(currentLanguage);
+        const nextIndex = (currentIndex + 1) % LANGUAGE_SEQUENCE.length;
+        currentLanguage = LANGUAGE_SEQUENCE[nextIndex];
+        localStorage.setItem(LANGUAGE_KEY, currentLanguage);
+        updateLanguage();
+        updateLanguageButton();
+      }
+
+      // Função para trocar tema
+      function toggleTheme() {
+        const isDark = document.body.classList.toggle("dark");
+        localStorage.setItem("sentiment-theme", isDark ? "dark" : "light");
+        const themeToggle = document.querySelector("#theme-toggle");
+        if (themeToggle) {
+          themeToggle.textContent = isDark ? "✨" : "☾";
+          themeToggle.setAttribute("aria-label", t("darkModeToggle"));
+        }
+      }
+
+      // Funções para modais
+      const modalOverlay = document.getElementById("modal-overlay");
+      const donateModal = document.getElementById("donate-modal");
+      const privacyModal = document.getElementById("privacy-modal");
+      const toolsModal = document.getElementById("tools-modal");
+
+      function openInfoModal(modal) {
+        if (!modal || !modalOverlay) return;
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+        modalOverlay.classList.add("active");
+        modalOverlay.setAttribute("aria-hidden", "false");
+      }
+
+      function closeInfoModals() {
+        if (donateModal) {
+          donateModal.classList.remove("active");
+          donateModal.setAttribute("aria-hidden", "true");
+        }
+        if (privacyModal) {
+          privacyModal.classList.remove("active");
+          privacyModal.setAttribute("aria-hidden", "true");
+        }
+        if (toolsModal) {
+          toolsModal.classList.remove("active");
+          toolsModal.setAttribute("aria-hidden", "true");
+        }
+        if (modalOverlay) {
+          modalOverlay.classList.remove("active");
+          modalOverlay.setAttribute("aria-hidden", "true");
+        }
+      }
+
+      // Variáveis globais da roda de cores
       let hue = 0;
       let saturation = 100;
       let lightness = 50;
@@ -889,10 +1090,61 @@
         return key;
       }
 
-      // Inicializar
-      initColorWheel();
-      updateColorDisplay();
-      updateSelectorPosition();
+      // Inicializar tema, linguagem e roda de cores
+      async function init() {
+        await applyInitialLanguage();
+        applyInitialTheme();
+        
+        // Adicionar event listeners
+        const themeToggle = document.querySelector("#theme-toggle");
+        const languageToggle = document.querySelector("#language-toggle");
+        
+        if (themeToggle) {
+          themeToggle.addEventListener("click", toggleTheme);
+        }
+        
+        if (languageToggle) {
+          languageToggle.addEventListener("click", changeLanguage);
+        }
+        
+        // Event listeners para modais
+        document.getElementById("open-tools-modal")?.addEventListener("click", () => openInfoModal(toolsModal));
+        document.getElementById("open-donate-modal")?.addEventListener("click", () => openInfoModal(donateModal));
+        document.getElementById("open-donate-modal-footer")?.addEventListener("click", () => openInfoModal(donateModal));
+        document.getElementById("open-privacy-modal")?.addEventListener("click", () => openInfoModal(privacyModal));
+        
+        // Event listeners para fechar modais
+        document.getElementById("close-tools-modal")?.addEventListener("click", closeInfoModals);
+        document.getElementById("close-donate-modal")?.addEventListener("click", closeInfoModals);
+        document.getElementById("close-privacy-modal")?.addEventListener("click", closeInfoModals);
+        
+        // Fechar ao clicar no overlay
+        modalOverlay?.addEventListener("click", closeInfoModals);
+        
+        // Fechar com a tecla Escape
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") {
+            const isInfoModalOpen = donateModal?.classList.contains("active") || 
+                                      privacyModal?.classList.contains("active") || 
+                                      toolsModal?.classList.contains("active");
+            if (isInfoModalOpen) {
+              closeInfoModals();
+            }
+          }
+        });
+        
+        // Inicializar roda de cores
+        initColorWheel();
+        updateColorDisplay();
+        updateSelectorPosition();
+      }
+
+      // Chamar init quando a página carregar
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
 
       // Adicionar classes de estilo para toast
       const style = document.createElement('style');
