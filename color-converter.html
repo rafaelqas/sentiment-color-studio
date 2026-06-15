@@ -209,153 +209,20 @@
 
     <script src="data/semantic-map.js"></script>
     <script>
-      // Configurações de tema e tradução
-      const LANGUAGE_KEY = "language";
-      const LANGUAGE_SEQUENCE = ["pt", "en", "jp"];
-      let translations = {};
-      let currentLanguage = "pt";
-
-      // Função para carregar JSON
-      async function fetchJson(url) {
-        const response = await fetch(url);
-        return response.json();
+      // Use global translation and theme helpers from script.js. Minimal local fallbacks.
+      function getTranslation(key, params){
+        if (window.getTranslation) return window.getTranslation(key, params || {});
+        return key;
       }
-
-      // Função para carregar traduções
-      async function loadTranslations() {
-        try {
-          translations = await fetchJson("translations.json");
-        } catch (error) {
-          console.error("Erro ao carregar traduções:", error);
-          translations = {};
-        }
+      function showToast(msg){
+        if (window.showToast) return window.showToast(msg);
+        const t = document.getElementById('toast'); if(t){ t.textContent = msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500); }
       }
-
-      // Função de tradução
-      function t(key) {
-        return translations[currentLanguage]?.[key] || translations.pt?.[key] || key;
-      }
-
-      // Função para detectar tema do sistema
-      function detectSystemTheme() {
-        if (typeof window === 'undefined' || !window.matchMedia) return 'light';
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-
-      // Função para detectar linguagem do sistema
-      function detectSystemLanguage() {
-        if (typeof navigator === 'undefined' || !navigator.language) return 'pt';
-        const lang = navigator.language.toLowerCase();
-        if (lang.includes('pt') || lang === 'gl') return 'pt';
-        if (lang.includes('ja')) return 'jp';
-        return 'en';
-      }
-
-      // Função para aplicar tema inicial
-      function applyInitialTheme() {
-        const savedTheme = localStorage.getItem("sentiment-theme");
-        const theme = savedTheme || detectSystemTheme();
-        document.body.classList.toggle("dark", theme === "dark");
-        const themeToggle = document.querySelector("#theme-toggle");
-        if (themeToggle) {
-          themeToggle.textContent = theme === "dark" ? "✨" : "☾";
-          themeToggle.setAttribute("aria-label", t("darkModeToggle"));
-        }
-      }
-
-      // Função para aplicar linguagem inicial
-      async function applyInitialLanguage() {
-        await loadTranslations();
-        const savedLang = localStorage.getItem(LANGUAGE_KEY);
-        if (savedLang && translations[savedLang]) {
-          currentLanguage = savedLang;
-        } else {
-          currentLanguage = detectSystemLanguage();
-        }
-        updateLanguage();
-        updateLanguageButton();
-      }
-
-      // Função para atualizar linguagem
-      function updateLanguage() {
-        const langData = translations[currentLanguage];
-        if (!langData) return;
-        
-        document.documentElement.lang = currentLanguage === "jp" ? "ja" : currentLanguage;
-        document.title = `${langData.title || 'Conversor de Cores'} - Sentiment Color Studio`;
-
-        document.querySelectorAll("[data-translate]").forEach((element) => {
-          const key = element.getAttribute("data-translate");
-          if (!langData[key]) return;
-          if (key === "subtitle" || key.startsWith("privacyModalText") || key.startsWith("toolsModal") || key.startsWith("colorWheel") || key.startsWith("converter") || key.startsWith("backToHome") || key.startsWith("hexLabel") || key.startsWith("rgbLabel") || key.startsWith("hslLabel") || key.startsWith("cmykLabel")) {
-            element.innerHTML = langData[key];
-            return;
-          }
-          if (element.hasAttribute("data-translate-aria")) {
-            element.setAttribute("aria-label", langData[key]);
-          } else {
-            element.textContent = langData[key];
-          }
-        });
-
-        document.querySelectorAll("[data-placeholder]").forEach((element) => {
-          const key = element.getAttribute("data-placeholder");
-          if (langData[key]) element.placeholder = langData[key];
-        });
-      }
-
-      // Função para atualizar botão de linguagem
-      function updateLanguageButton() {
-        const languageToggle = document.querySelector("#language-toggle");
-        if (!languageToggle || !translations[currentLanguage]) return;
-        languageToggle.textContent = translations[currentLanguage].languageBtn;
-      }
-
-      // Função para trocar linguagem
-      function changeLanguage() {
-        const currentIndex = LANGUAGE_SEQUENCE.indexOf(currentLanguage);
-        const nextIndex = (currentIndex + 1) % LANGUAGE_SEQUENCE.length;
-        currentLanguage = LANGUAGE_SEQUENCE[nextIndex];
-        localStorage.setItem(LANGUAGE_KEY, currentLanguage);
-        updateLanguage();
-        updateLanguageButton();
-      }
-
-      // Função para trocar tema
-      function toggleTheme() {
-        const isDark = document.body.classList.toggle("dark");
-        localStorage.setItem("sentiment-theme", isDark ? "dark" : "light");
-        const themeToggle = document.querySelector("#theme-toggle");
-        if (themeToggle) {
-          themeToggle.textContent = isDark ? "✨" : "☾";
-          themeToggle.setAttribute("aria-label", t("darkModeToggle"));
-        }
-      }
-
-      // Inicializar tema e linguagem
-      async function initThemeAndLanguage() {
-        await applyInitialLanguage();
-        applyInitialTheme();
-        
-        // Adicionar event listeners
-        const themeToggle = document.querySelector("#theme-toggle");
-        const languageToggle = document.querySelector("#language-toggle");
-        
-        if (themeToggle) {
-          themeToggle.addEventListener("click", toggleTheme);
-        }
-        
-        if (languageToggle) {
-          languageToggle.addEventListener("click", changeLanguage);
-        }
-      }
-
-      // Chamar init quando a página carregar
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initThemeAndLanguage);
-      } else {
-        initThemeAndLanguage();
-      }
+      // Ensure theme/language buttons are usable even if global script attaches later
+      document.addEventListener('DOMContentLoaded', ()=>{
+        const tt = document.querySelector('#theme-toggle'); if (tt && window.toggleTheme) tt.addEventListener('click', window.toggleTheme);
+        const lt = document.querySelector('#language-toggle'); if (lt && window.changeLanguage) lt.addEventListener('click', window.changeLanguage);
+      });
 
       // Conversões e sincronização em tempo real entre HEX, RGB, HSL, CMYK
       const hexInput = document.getElementById('hex-input');
@@ -600,27 +467,17 @@
         }
       });
 
-      // Função showToast
+      // Função showToast — delegate to global if available
       function showToast(msg) {
+        if (window.showToast) return window.showToast(msg);
         const t = document.getElementById('toast');
-        if (t) {
-          t.textContent = msg;
-          t.classList.add('show');
-          setTimeout(() => t.classList.remove('show'), 2500);
-        }
+        if (t) { t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2500); }
       }
 
-      // Função getTranslation (usando o sistema de tradução da página)
+      // Função getTranslation — delegate to global translations if available
       function getTranslation(key, params) {
-        const lang = currentLanguage || (document.documentElement.lang ? (document.documentElement.lang.startsWith('pt') ? 'pt' : document.documentElement.lang.startsWith('ja') ? 'jp' : 'en') : 'pt');
-        const langData = translations[lang] || translations.pt || {};
-        let str = langData[key] || key;
-        if (params) {
-          for (const [param, value] of Object.entries(params)) {
-            str = str.replace(`{${param}}`, value);
-          }
-        }
-        return str;
+        if (window.getTranslation) return window.getTranslation(key, params || {});
+        return key;
       }
 
       // Adicionar estilo para toast
