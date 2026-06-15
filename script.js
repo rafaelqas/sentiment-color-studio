@@ -337,29 +337,24 @@ async function init() {
     }
   });
 
-  // Attach theme/language toggles to current DOM elements (use querySelector to handle pages that load script at different times)
-  const tt = document.querySelector('#theme-toggle');
-  if (tt) tt.addEventListener('click', toggleTheme);
-  const lt = document.querySelector('#language-toggle');
-  if (lt) lt.addEventListener('click', changeLanguage);
-
-  // Global click delegation as a fallback for pages where buttons were inserted later or have different load ordering
-  document.addEventListener('click', (ev) => {
+// Global click delegation as a fallback for pages where buttons were inserted later or have different load ordering
+  document.addEventListener('click', function(e) {
+    var target = e.target;
     // Normalize to nearest element node in case the click target is a text node or inner element
-    let node = ev.target;
-    while (node && node.nodeType !== 1) node = node.parentElement;
-    if (!node) return;
+    while (target && target.nodeType !== 1) {
+      target = target.parentElement;
+    }
+    if (!target) return;
 
-    const themeBtn = node.closest && node.closest('#theme-toggle');
-    const langBtn = node.closest && node.closest('#language-toggle');
-
-    if (themeBtn) {
-      ev.preventDefault();
+    // Theme toggle button
+    if (target.id === 'theme-toggle' || target.closest('#theme-toggle')) {
+      e.preventDefault();
       toggleTheme();
       return;
     }
-    if (langBtn) {
-      ev.preventDefault();
+    // Language toggle button
+    if (target.id === 'language-toggle' || target.closest('#language-toggle')) {
+      e.preventDefault();
       changeLanguage();
       return;
     }

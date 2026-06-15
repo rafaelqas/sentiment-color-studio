@@ -143,12 +143,13 @@ button:hover,
 }
 
 .header-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   flex-wrap: wrap;
+   justify-content: flex-end;
+   pointer-events: auto;
+ }
 
 .donate-link {
   display: inline-flex;
@@ -164,14 +165,16 @@ button:hover,
 }
 
 .icon-btn {
-  width: 46px;
-  height: 46px;
-  padding: 0;
-  background: var(--green);
-  color: #ffffff;
-  font-size: 1.2rem;
-  font-weight: 700;
-}
+   width: 46px;
+   height: 46px;
+   padding: 0;
+   background: var(--green);
+   color: #ffffff;
+   font-size: 1.2rem;
+   font-weight: 700;
+   pointer-events: auto;
+   cursor: pointer;
+ }
 
 .hero {
   border-bottom: 3px solid var(--line);
