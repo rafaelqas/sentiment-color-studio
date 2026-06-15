@@ -342,14 +342,23 @@ async function init() {
 
   // Global click delegation as a fallback for pages where buttons were inserted later or have different load ordering
   document.addEventListener('click', (ev) => {
-    const t = ev.target;
-    if (t.closest && t.closest('#theme-toggle')) {
+    // Normalize to nearest element node in case the click target is a text node or inner element
+    let node = ev.target;
+    while (node && node.nodeType !== 1) node = node.parentElement;
+    if (!node) return;
+
+    const themeBtn = node.closest && node.closest('#theme-toggle');
+    const langBtn = node.closest && node.closest('#language-toggle');
+
+    if (themeBtn) {
       ev.preventDefault();
       toggleTheme();
+      return;
     }
-    if (t.closest && t.closest('#language-toggle')) {
+    if (langBtn) {
       ev.preventDefault();
       changeLanguage();
+      return;
     }
   });
   savePaletteButton.addEventListener("click", saveEditedPalette);
