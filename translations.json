@@ -86,7 +86,21 @@
     "monochromaticScheme": "Monocromática",
     "hueLabel": "Matiz (Hue)",
     "saturationLabel": "Saturação",
-    "lightnessLabel": "Luminosidade"
+    "lightnessLabel": "Luminosidade",
+    "backToHome": "Voltar",
+    "converterTitle": "Conversor de Cores",
+    "converterSubtitle": "Converta entre HEX, RGB, HSL e CMYK. Alterações em qualquer campo atualizam os demais em tempo real.",
+    "hexLabel": "HEX",
+    "rgbLabel": "RGB",
+    "hslLabel": "HSL",
+    "cmykLabel": "CMYK",
+    "copyAllBtn": "Copiar tudo",
+    "randomBtn": "Aleatória",
+    "invalidValue": "Valor inválido",
+    "previewLabel": "Pré-visualização",
+    "openWheel": "Abrir Roda",
+    "colorConverterToolName": "Conversor de Cores",
+    "colorConverterToolDescription": "Conversor profissional HEX / RGB / HSL / CMYK em tempo real"
   },
   "en": {
     "title": "Turn feelings into colors",
@@ -175,7 +189,21 @@
     "monochromaticScheme": "Monochromatic",
     "hueLabel": "Hue",
     "saturationLabel": "Saturation",
-    "lightnessLabel": "Lightness"
+    "lightnessLabel": "Lightness",
+    "backToHome": "Back",
+    "converterTitle": "Color Converter",
+    "converterSubtitle": "Convert between HEX, RGB, HSL and CMYK. Changes in any field update the others in real time.",
+    "hexLabel": "HEX",
+    "rgbLabel": "RGB",
+    "hslLabel": "HSL",
+    "cmykLabel": "CMYK",
+    "copyAllBtn": "Copy all",
+    "randomBtn": "Random",
+    "invalidValue": "Invalid value",
+    "previewLabel": "Preview",
+    "openWheel": "Open Wheel",
+    "colorConverterToolName": "Color Converter",
+    "colorConverterToolDescription": "Professional HEX / RGB / HSL / CMYK real-time converter"
   },
   "jp": {
     "title": "感情を色に変える",
@@ -264,8 +292,22 @@
     "monochromaticScheme": "単色",
     "hueLabel": "色相",
     "saturationLabel": "彩度",
-    "lightnessLabel": "明度"
-  },
+    "lightnessLabel": "明度",
+    "backToHome": "戻る",
+    "converterTitle": "カラーコンバーター",
+    "converterSubtitle": "HEX、RGB、HSL、CMYK間を変換します。どのフィールドを編集してもリアルタイムで他が更新されます。",
+    "hexLabel": "HEX",
+    "rgbLabel": "RGB",
+    "hslLabel": "HSL",
+    "cmykLabel": "CMYK",
+    "copyAllBtn": "すべてコピー",
+    "randomBtn": "ランダム",
+    "invalidValue": "無効な値",
+    "previewLabel": "プレビュー",
+    "openWheel": "ホイールを開く",
+    "colorConverterToolName": "カラー変換ツール",
+    "colorConverterToolDescription": "プロフェッショナルなHEX / RGB / HSL / CMYKのリアルタイムコンバーター"
+  },
   "paletteNames": {
     "en": {
       "Alegria Solar": "Solar Joy",

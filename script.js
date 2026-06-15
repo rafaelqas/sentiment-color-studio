@@ -217,6 +217,22 @@ function applyInitialTheme() {
   document.body.classList.toggle("dark", theme === "dark");
   themeToggle.textContent = theme === "dark" ? "✨" : "☾";
   themeToggle.setAttribute("aria-label", t("darkModeToggle"));
+
+  // If the user didn't pick a theme explicitly, follow system changes live.
+  try {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const handleSystemChange = (e) => {
+      const explicit = localStorage.getItem("sentiment-theme");
+      if (explicit) return; // preference wins if user set one
+      const newTheme = e.matches ? 'dark' : 'light';
+      document.body.classList.toggle('dark', newTheme === 'dark');
+      themeToggle.textContent = newTheme === 'dark' ? '✨' : '☾';
+    };
+    if (mq.addEventListener) mq.addEventListener('change', handleSystemChange);
+    else if (mq.addListener) mq.addListener(handleSystemChange);
+  } catch (err) {
+    // ignore - older browsers may not support matchMedia listeners
+  }
 }
 
 function detectSystemLanguage() {
