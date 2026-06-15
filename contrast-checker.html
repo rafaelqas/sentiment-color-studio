@@ -17,7 +17,10 @@
       .small{width:100px}
       .preview{height:160px;border-radius:10px;border:3px solid var(--line);display:flex;align-items:center;justify-content:center;padding:12px;color:var(--text)}
       .result{font-weight:700;margin-top:8px}
-      @media(max-width:900px){.checker-grid{grid-template-columns:1fr}.preview{height:140px}}
+      .page-top-row{display:flex;align-items:center;gap:24px;margin-bottom:20px;}
+      .page-top-row .back-link{flex-shrink:0;margin-bottom:0;}
+      .page-top-row h1{flex:1;text-align:center;}
+      @media(max-width:900px){.checker-grid{grid-template-columns:1fr}.preview{height:140px}.page-top-row{flex-direction:column;align-items:flex-start;}}
     </style>
   </head>
   <body>
@@ -41,11 +44,11 @@
     </header>
 
     <main class="checker-page">
-      <a href="index.html" class="back-link">← <span data-translate="backToHome">Voltar</span></a>
-      <div style="margin:16px 0 10px 0">
+      <div class="page-top-row">
+        <a href="index.html" class="back-link">&#8592; Voltar ao início</a>
         <h1 data-translate="contrastCheckerTitle">Verificador de Contraste</h1>
-        <p class="notice" data-translate="contrastCheckerDescription">Verifique a razão de contraste entre uma cor de fundo e uma cor de texto (WCAG).</p>
       </div>
+      <p class="notice" style="margin-bottom:16px" data-translate="contrastCheckerDescription">Verifique a razão de contraste entre uma cor de fundo e uma cor de texto (WCAG).</p>
 
       <div class="checker-grid">
         <section class="card">

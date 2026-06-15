@@ -238,6 +238,24 @@
         box-shadow: 4px 4px 0 var(--line);
       }
 
+      .page-top-row {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 20px;
+      }
+
+      .page-top-row .back-link {
+        flex-shrink: 0;
+        margin-bottom: 0;
+      }
+
+      .page-top-row .daltonism-header {
+        flex: 1;
+        margin: 0;
+        text-align: center;
+      }
+
       .color-info {
         background: var(--soft);
         border-radius: 8px;
@@ -245,6 +263,13 @@
         margin-top: 16px;
         font-size: 0.875rem;
         color: var(--muted);
+      }
+
+      @media (max-width: 900px) {
+        .page-top-row {
+          flex-direction: column;
+          align-items: flex-start;
+        }
       }
 
       @media (max-width: 768px) {
@@ -292,13 +317,15 @@
     </header>
 
     <main class="daltonism-page">
-      <a href="index.html" class="back-link" data-translate="backToHome">← Voltar ao Início</a>
-      
-      <div class="daltonism-header">
-        <h1 class="daltonism-title" data-translate="daltonismTitle">Simulador de Daltonismo</h1>
-        <p class="daltonism-subtitle" data-translate="daltonismSubtitle">
-          Visualize como pessoas com diferentes tipos de daltonismo veem suas paletas de cores.
-        </p>
+      <div class="page-top-row">
+        <a href="index.html" class="back-link" data-translate="backToHome">&#8592; Voltar ao Início</a>
+        
+        <div class="daltonism-header">
+          <h1 class="daltonism-title" data-translate="daltonismTitle">Simulador de Daltonismo</h1>
+          <p class="daltonism-subtitle" data-translate="daltonismSubtitle">
+            Visualize como pessoas com diferentes tipos de daltonismo veem suas paletas de cores.
+          </p>
+        </div>
       </div>
 
       <section class="palette-input-section">
