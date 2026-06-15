@@ -25,19 +25,32 @@
       }
 
       .color-wheel-container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 30px;
-        margin: 40px 0;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 40px;
+        max-width: 1100px;
+        margin: 40px auto;
+        align-items: start;
       }
 
       .wheel-section {
         display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 40px;
+        flex-direction: column;
+        gap: 30px;
         align-items: center;
+      }
+
+      .controls-section {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+        width: 100%;
+      }
+      
+      .color-schemes-wrapper {
+        grid-column: 1 / -1;
+        width: 100%;
+        margin-top: 20px;
       }
 
       .color-wheel-wrapper {
@@ -51,16 +64,6 @@
         height: 100%;
         cursor: crosshair;
         border-radius: 50%;
-        background: conic-gradient(
-          from 0deg,
-          hsl(0, 100%, 50%),
-          hsl(60, 100%, 50%),
-          hsl(120, 100%, 50%),
-          hsl(180, 100%, 50%),
-          hsl(240, 100%, 50%),
-          hsl(300, 100%, 50%),
-          hsl(360, 100%, 50%)
-        );
         box-shadow: var(--brutal-shadow);
       }
 
@@ -244,9 +247,8 @@
 
       .color-schemes {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        gap: 16px;
-        margin-top: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
       }
 
       .scheme-card {
@@ -344,11 +346,18 @@
         font-weight: 600;
       }
 
-      @media (max-width: 768px) {
-        .wheel-section {
-          flex-direction: column;
+      @media (max-width: 900px) {
+        .color-wheel-container {
+          grid-template-columns: 1fr;
+          justify-items: center;
         }
-        
+
+        .controls-section {
+          max-width: 600px;
+        }
+      }
+
+      @media (max-width: 768px) {
         .color-wheel-wrapper {
           width: 300px;
           height: 300px;
@@ -359,7 +368,7 @@
           height: 150px;
         }
         
-        .color-info-panel {
+        .color-info-panel, .sliders-section {
           min-width: auto;
           width: 100%;
         }
@@ -420,28 +429,29 @@
             <div class="color-preview" id="selected-color-preview"></div>
           </div>
 
-          <div class="color-info-panel">
-            <h2 class="color-info-title" data-translate="selectedColorTitle">Cor Selecionada</h2>
-            <div class="color-values">
-              <div class="color-value-row">
-                <span class="color-value-label">HEX</span>
-                <span class="color-value" id="hex-value">#FF0000</span>
-                <button class="copy-btn" onclick="copyToClipboard('hex-value')" data-translate="copyBtn">Copiar</button>
-              </div>
-              <div class="color-value-row">
-                <span class="color-value-label">RGB</span>
-                <span class="color-value" id="rgb-value">rgb(255, 0, 0)</span>
-                <button class="copy-btn" onclick="copyToClipboard('rgb-value')" data-translate="copyBtn">Copiar</button>
-              </div>
-              <div class="color-value-row">
-                <span class="color-value-label">HSL</span>
-                <span class="color-value" id="hsl-value">hsl(0, 100%, 50%)</span>
-                <button class="copy-btn" onclick="copyToClipboard('hsl-value')" data-translate="copyBtn">Copiar</button>
+          <div class="controls-section">
+            <div class="color-info-panel">
+              <h2 class="color-info-title" data-translate="selectedColorTitle">Cor Selecionada</h2>
+              <div class="color-values">
+                <div class="color-value-row">
+                  <span class="color-value-label">HEX</span>
+                  <span class="color-value" id="hex-value">#FF0000</span>
+                  <button class="copy-btn" onclick="copyToClipboard('hex-value')" data-translate="copyBtn">Copiar</button>
+                </div>
+                <div class="color-value-row">
+                  <span class="color-value-label">RGB</span>
+                  <span class="color-value" id="rgb-value">rgb(255, 0, 0)</span>
+                  <button class="copy-btn" onclick="copyToClipboard('rgb-value')" data-translate="copyBtn">Copiar</button>
+                </div>
+                <div class="color-value-row">
+                  <span class="color-value-label">HSL</span>
+                  <span class="color-value" id="hsl-value">hsl(0, 100%, 50%)</span>
+                  <button class="copy-btn" onclick="copyToClipboard('hsl-value')" data-translate="copyBtn">Copiar</button>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="sliders-section">
+            <div class="sliders-section">
             <h2 class="color-info-title" data-translate="colorControlsTitle">Controles de Cor</h2>
             
             <div class="slider-group">
@@ -475,8 +485,9 @@
             </div>
           </div>
 
-          <div class="color-schemes">
+          <div class="color-schemes-wrapper">
             <h2 class="color-info-title" data-translate="colorSchemesTitle">Esquemas de Cores</h2>
+            <div class="color-schemes">
             
             <div class="scheme-card">
               <div class="scheme-card-title" data-translate="complementaryScheme">Complementar</div>
@@ -496,6 +507,7 @@
             <div class="scheme-card">
               <div class="scheme-card-title" data-translate="monochromaticScheme">Monocromática</div>
               <div class="scheme-colors" id="monochromatic-scheme"></div>
+            </div>
             </div>
           </div>
         </div>
@@ -819,7 +831,7 @@
         const satRadius = (saturation / 100) * radius;
         
         const x = centerX + Math.cos(angle) * satRadius;
-        const y = centerY - Math.sin(angle) * satRadius;
+        const y = centerY + Math.sin(angle) * satRadius;
         
         colorSelector.style.left = `${x}px`;
         colorSelector.style.top = `${y}px`;
@@ -1041,13 +1053,17 @@
         const y = e.clientY - rect.top - centerY;
         
         // Calcular ângulo e saturação
+        // Calcular ângulo (em radianos) e converter para graus
         const angle = Math.atan2(y, x);
         const radius = Math.sqrt(x * x + y * y);
         const maxRadius = rect.width / 2;
         
-        // Converter para HSL
-        hue = ((Math.PI * 2 - angle) / (Math.PI * 2)) * 360;
-        if (hue < 0) hue += 360;
+        let degrees = (angle * 180) / Math.PI;
+        if (degrees < 0) {
+          degrees += 360;
+        }
+        
+        hue = degrees;
         
         saturation = Math.min(100, (radius / maxRadius) * 100);
         
