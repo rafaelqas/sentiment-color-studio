@@ -293,9 +293,33 @@
         transform: scale(1.05);
       }
 
+      .color-wheel-page {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 16px clamp(18px, 3vw, 40px) 40px;
+      }
+
+      .page-top-row {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 20px;
+      }
+
+      .page-top-row .back-link {
+        flex-shrink: 0;
+        margin-bottom: 0;
+      }
+
+      .page-top-row .color-wheel-header {
+        flex: 1;
+        margin: 0;
+        text-align: center;
+      }
+
       .color-wheel-header {
         text-align: center;
-        margin: 40px 0;
+        margin: 16px 0 16px 0;
       }
 
       .color-wheel-title {
@@ -331,8 +355,8 @@
 
       .color-wheel-features {
         text-align: center;
-        margin: 40px 0;
-        padding: 20px;
+        margin: 20px 0;
+        padding: 14px 20px;
         background: var(--soft);
         border-radius: 12px;
         border: 1px solid var(--line);
@@ -419,20 +443,22 @@
 
     <main>
       <div class="color-wheel-page">
-        <a href="index.html" class="back-link" data-translate="exploreBtn">← Voltar ao Início</a>
-        
-        <div class="color-wheel-header">
-          <h1 class="color-wheel-title" data-translate="colorWheelTitle">Roda de Cores</h1>
-          <p class="color-wheel-subtitle" data-translate="colorWheelDescription">
-            Explore o círculo cromático, selecione cores com precisão e descubra combinações harmoniosas.
-          </p>
-          
-          <div class="color-wheel-features">
-            <div class="feature-badges">
-              <span class="feature-badge" data-translate="colorWheelFeature1">Seletor de Cor</span>
-              <span class="feature-badge" data-translate="colorWheelFeature2">Visualização HEX/RGB/HSL</span>
-              <span class="feature-badge" data-translate="colorWheelFeature3">Esquemas de Cores</span>
-            </div>
+
+        <div class="page-top-row">
+          <a href="index.html" class="back-link">&#8592; Voltar ao início</a>
+          <div class="color-wheel-header">
+            <h1 class="color-wheel-title" data-translate="colorWheelTitle">Roda de Cores</h1>
+            <p class="color-wheel-subtitle" data-translate="colorWheelDescription">
+              Explore o círculo cromático, selecione cores com precisão e descubra combinações harmoniosas.
+            </p>
+          </div>
+        </div>
+
+        <div class="color-wheel-features">
+          <div class="feature-badges">
+            <span class="feature-badge" data-translate="colorWheelFeature1">Seletor de Cor</span>
+            <span class="feature-badge" data-translate="colorWheelFeature2">Visualização HEX/RGB/HSL</span>
+            <span class="feature-badge" data-translate="colorWheelFeature3">Esquemas de Cores</span>
           </div>
         </div>
 
