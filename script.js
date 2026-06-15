@@ -282,6 +282,9 @@ async function init() {
     };
     // showToast é definido mais abaixo; expor referência (pode ser sobrescrito por páginas locais)
     window.showToast = function(msg){ if (typeof showToast === 'function') return showToast(msg); const t = document.getElementById('toast'); if(t){ t.textContent = msg; t.classList.add('is-visible'); setTimeout(()=>t.classList.remove('is-visible'),2500); } };
+    // Expose theme and language toggles globally for pages that bind to window.toggleTheme/window.changeLanguage
+    window.toggleTheme = function(){ try { toggleTheme(); } catch(e){ console.warn('toggleTheme not ready', e); } };
+    window.changeLanguage = function(){ try { changeLanguage(); } catch(e){ console.warn('changeLanguage not ready', e); } };
   } catch (e) {
     console.warn('Não foi possível expor traduções globalmente', e);
   }
