@@ -26,9 +26,9 @@
 
       .color-wheel-container {
         display: grid;
-        grid-template-columns: auto 1fr;
+        grid-template-columns: 1fr auto 1fr;
         gap: 40px;
-        max-width: 1100px;
+        max-width: 1300px;
         margin: 40px auto;
         align-items: start;
       }
@@ -38,6 +38,7 @@
         flex-direction: column;
         gap: 30px;
         align-items: center;
+        order: 2; /* Middle column */
       }
 
       .controls-section {
@@ -45,12 +46,12 @@
         flex-direction: column;
         gap: 30px;
         width: 100%;
+        order: 3; /* Right column */
       }
       
       .color-schemes-wrapper {
-        grid-column: 1 / -1;
         width: 100%;
-        margin-top: 20px;
+        order: 1; /* Left column */
       }
 
       .color-wheel-wrapper {
@@ -101,35 +102,35 @@
         box-shadow: var(--brutal-shadow);
         border: 3px solid var(--line);
       }
-
       .color-info-panel {
         background: var(--card);
         border: 3px solid var(--line);
-        border-radius: 16px;
-        padding: 24px;
-        min-width: 320px;
+        border-radius: 12px;
+        padding: 16px 20px;
         box-shadow: var(--brutal-shadow);
+        width: 100%;
       }
 
       .color-info-title {
-        font-family: "Space Grotesk", sans-serif;
-        font-size: 1.5rem;
+        font-size: 1.1rem;
         font-weight: 700;
-        margin: 0 0 20px 0;
+        margin-bottom: 16px;
         color: var(--text);
+        border-bottom: 2px solid var(--line);
+        padding-bottom: 8px;
       }
 
       .color-values {
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 8px;
       }
 
       .color-value-row {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 10px 0;
+        padding: 8px 0;
         border-bottom: 1px solid var(--line);
       }
 
@@ -157,6 +158,8 @@
         padding: 8px 16px;
         border-radius: 8px;
         font-size: 0.875rem;
+        color: var(--text);
+        font-weight: 600;
         cursor: pointer;
         transition: all 0.2s ease;
       }
@@ -246,8 +249,8 @@
       }
 
       .color-schemes {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        display: flex;
+        flex-direction: column;
         gap: 20px;
       }
 
@@ -567,32 +570,13 @@
             <p class="tool-description" data-translate="colorWheelToolDescription">Seletor interativo de cores com esquemas harmoniosos</p>
           </div>
         </a>
-      </div>
-    </div>
-
-    <!-- Modal: Apoiar o Projeto -->
-    <div id="donate-modal" class="info-modal" role="dialog" aria-modal="true" aria-labelledby="donate-modal-title" aria-hidden="true">
-      <button class="info-modal-close" type="button" id="close-donate-modal" aria-label="Fechar modal">×</button>
-      <h2 id="donate-modal-title" data-translate="donateModalTitle">Apoie o Sentiment Color Studio</h2>
-      <p data-translate="donateModalText">Se gostou do projeto, considere fazer uma doação para ajudar a mantê-lo no ar.</p>
-      <div class="donate-options">
-        <a href="https://livepix.gg/" target="_blank" rel="noreferrer" class="donate-option-btn donate-pix" data-translate="donatePix">
-          🇧🇷 Doar via PIX
+        <a href="color-converter.html" class="tool-card">
+          <div class="tool-icon">🔁</div>
+          <div class="tool-info">
+            <h3 class="tool-name" data-translate="colorConverterToolName">Conversor de Cores</h3>
+            <p class="tool-description" data-translate="colorConverterToolDescription">Conversor profissional HEX / RGB / HSL / CMYK em tempo real</p>
+          </div>
         </a>
-        <a href="https://ko-fi.com/" target="_blank" rel="noreferrer" class="donate-option-btn donate-kofi" data-translate="donateKofi">
-          🌍 Doar via Ko-fi
-        </a>
-      </div>
-    </div>
-
-    <!-- Modal: Política de Privacidade -->
-    <div id="privacy-modal" class="info-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" aria-hidden="true">
-      <button class="info-modal-close" type="button" id="close-privacy-modal" aria-label="Fechar modal">×</button>
-      <h2 id="privacy-modal-title" data-translate="privacyModalTitle">Política de Privacidade</h2>
-      <div class="privacy-content">
-        <p data-translate="privacyModalText1">Todos os dados do <strong>Sentiment Color Studio</strong> são armazenados <strong>localmente no seu navegador</strong> (usando localStorage).</p>
-        <p data-translate="privacyModalText2"><strong>Nenhuma informação é enviada para servidores externos</strong> ou compartilhada com terceiros.</p>
-        <p data-translate="privacyModalText3">As paletas criadas ou favoritadas <strong>ficam salvas apenas no seu dispositivo</strong>.</p>
       </div>
     </div>
 

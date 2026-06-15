@@ -1501,6 +1501,18 @@ body.dark .info-modal p {
   margin-top: 20px;
 }
 
+.copy-btn {
+  background: var(--card);
+  border: 2px solid var(--line);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
 .tool-card {
   display: flex;
   align-items: center;

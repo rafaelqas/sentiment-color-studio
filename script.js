@@ -215,8 +215,11 @@ function applyInitialTheme() {
   const savedTheme = localStorage.getItem("sentiment-theme");
   const theme = savedTheme || detectSystemTheme();
   document.body.classList.toggle("dark", theme === "dark");
-  themeToggle.textContent = theme === "dark" ? "✨" : "☾";
-  themeToggle.setAttribute("aria-label", t("darkModeToggle"));
+  const tt = document.querySelector('#theme-toggle');
+  if (tt) {
+    tt.textContent = theme === "dark" ? "✨" : "☾";
+    tt.setAttribute("aria-label", t("darkModeToggle"));
+  }
 
   // If the user didn't pick a theme explicitly, follow system changes live.
   try {
@@ -226,7 +229,8 @@ function applyInitialTheme() {
       if (explicit) return; // preference wins if user set one
       const newTheme = e.matches ? 'dark' : 'light';
       document.body.classList.toggle('dark', newTheme === 'dark');
-      themeToggle.textContent = newTheme === 'dark' ? '✨' : '☾';
+      const tt2 = document.querySelector('#theme-toggle');
+      if (tt2) tt2.textContent = newTheme === 'dark' ? '✨' : '☾';
     };
     if (mq.addEventListener) mq.addEventListener('change', handleSystemChange);
     else if (mq.addListener) mq.addListener(handleSystemChange);
@@ -330,8 +334,11 @@ async function init() {
     }
   });
 
-  themeToggle.addEventListener("click", toggleTheme);
-  languageToggle.addEventListener("click", changeLanguage);
+  // Attach theme/language toggles to current DOM elements (use querySelector to handle pages that load script at different times)
+  const tt = document.querySelector('#theme-toggle');
+  if (tt) tt.addEventListener('click', toggleTheme);
+  const lt = document.querySelector('#language-toggle');
+  if (lt) lt.addEventListener('click', changeLanguage);
   savePaletteButton.addEventListener("click", saveEditedPalette);
   cancelEditButton.addEventListener("click", closeEditModal);
   deletePaletteButton.addEventListener("click", deleteEditedPalette);
@@ -456,8 +463,9 @@ function updateLanguage() {
 }
 
 function updateLanguageButton() {
-  if (!languageToggle || !translations[currentLanguage]) return;
-  languageToggle.textContent = translations[currentLanguage].languageBtn;
+  const lt = document.querySelector('#language-toggle');
+  if (!lt || !translations[currentLanguage]) return;
+  lt.textContent = translations[currentLanguage].languageBtn;
 }
 
 function rerenderLocalizedContent() {
@@ -1573,8 +1581,11 @@ function applySavedTheme() {
   const shouldUseDark = savedTheme === "dark";
 
   document.body.classList.toggle("dark", shouldUseDark);
-  themeToggle.textContent = shouldUseDark ? "✨" : "☾";
-  themeToggle.setAttribute("aria-label", t("darkModeToggle"));
+  const tt = document.querySelector('#theme-toggle');
+  if (tt) {
+    tt.textContent = shouldUseDark ? "✨" : "☾";
+    tt.setAttribute("aria-label", t("darkModeToggle"));
+  }
 }
 
 function normalize(value) {
