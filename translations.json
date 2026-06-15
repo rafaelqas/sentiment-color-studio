@@ -451,7 +451,9 @@
       "Cobalto Solar": "Solar Cobalt",
       "Terra Molhada": "Wet Earth",
       "Tempestade Elétrica": "Electric Storm",
-      "Céu de Monção": "Monsoon Sky"
+      "Céu de Monção": "Monsoon Sky",
+      "Praia de Fernando de Noronha": "Fernando de Noronha Beach",
+      "Museu moderno": "Modern Museum"
     },
     "jp": {
       "Alegria Solar": "太陽の喜び",
@@ -697,7 +699,9 @@
       "Cobalto Solar": "太陽のコバルト",
       "Terra Molhada": "湿った大地",
       "Tempestade Elétrica": "電気の嵐",
-      "Céu de Monção": "モンスーンの空"
+      "Céu de Monção": "モンスーンの空",
+      "Praia de Fernando de Noronha": "フェルナンド・デ・ノローニャのビーチ",
+      "Museu moderno": "現代美術館"
     }
   }
 }
