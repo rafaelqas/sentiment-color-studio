@@ -35,8 +35,8 @@
           <button class="donate-link" type="button" id="open-donate-modal" data-translate="supportProject">
             Apoie o Projeto <span aria-hidden="true">♥</span>
           </button>
-          <button id="language-toggle" class="language-btn" type="button" onclick="window.changeLanguage ? window.changeLanguage() : (document.getElementById('language-toggle').textContent = '🇺🇸 EN')" data-translate="languageBtn">&#127760; PT</button>
-          <button id="theme-toggle" class="icon-btn" type="button" onclick="window.toggleTheme ? window.toggleTheme() : document.body.classList.toggle('dark')" data-translate="toggleThemeAria" data-translate-aria="true">☾</button>
+          <button id="language-toggle" class="language-btn" type="button" data-translate="languageBtn">&#127760; PT</button>
+          <button id="theme-toggle" class="icon-btn" type="button" data-translate="toggleThemeAria" data-translate-aria="true">☾</button>
         </nav>
       </div>
     </header>
@@ -218,7 +218,7 @@
         <p data-translate="privacyModalText3">As paletas criadas ou favoritadas <strong>ficam salvas apenas no seu dispositivo</strong>.</p>
       </div>
     </div>
-    <script src="data/semantic-map.js"></script>
-    <script src="script.js"></script>
+    <script type="module" src="data/semantic-map.js"></script>
+    <script type="module" src="script.js"></script>
   </body>
 </html>

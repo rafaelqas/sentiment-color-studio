@@ -160,6 +160,11 @@ const BASE_SEMANTIC_RELATIONS = {
 
 const SEMANTIC_RELATIONS = mergeSemanticRelations(BASE_SEMANTIC_RELATIONS, EXTERNAL_SEMANTIC_RELATIONS);
 
+// Translation helper - must be defined before init() calls it
+function t(key) {
+  return translations[currentLanguage]?.[key] || translations.pt?.[key] || key;
+}
+
 let palettes = {};
 let favoritePalettes = {};
 let searchIndex = [];
@@ -497,10 +502,6 @@ function rerenderLocalizedContent() {
   renderCustomPalettes();
   applyPaletteViewFilter();
   applySavedTheme();
-}
-
-function t(key) {
-  return translations[currentLanguage]?.[key] || translations.pt?.[key] || key;
 }
 
 /**

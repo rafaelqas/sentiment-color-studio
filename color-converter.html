@@ -207,18 +207,11 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="modal-overlay" class="modal-overlay" aria-hidden="true"></div>
 
-    <script src="data/semantic-map.js"></script>
-    <script src="script.js"></script>
-    <script>
-      function showToast(msg){
-        if (window.showToast) return window.showToast(msg);
-        const t = document.getElementById('toast'); if(t){ t.textContent = msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2500); }
-      }
-      // Ensure theme/language buttons are usable even if global script attaches later
-      document.addEventListener('DOMContentLoaded', ()=>{
-        const tt = document.querySelector('#theme-toggle'); if (tt && window.toggleTheme) tt.addEventListener('click', window.toggleTheme);
-        const lt = document.querySelector('#language-toggle'); if (lt && window.changeLanguage) lt.addEventListener('click', window.changeLanguage);
-      });
+<script type="module" src="data/semantic-map.js"></script>
+    <script type="module" src="script.js"></script>
+    <script type="module">
+      // Page-specific code that runs after script.js is loaded
+      // Color converter functionality...
 
       // Conversões e sincronização em tempo real entre HEX, RGB, HSL, CMYK
       const hexInput = document.getElementById('hex-input');
