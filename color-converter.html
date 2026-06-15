@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Conversor profissional de cores: HEX, RGB, HSL, CMYK. Atualização em tempo real." />
+    <title>Conversor de Cores - Sentiment Color Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Small page-specific adjustments */
+      .converter-page { max-width: var(--page-width); margin: 0 auto; padding: 20px clamp(18px, 4vw, 48px); }
+      .converter-grid { display: grid; grid-template-columns: 1fr 320px; gap: 24px; align-items: start; }
+      .inputs-card { background: var(--card); border: 3px solid var(--line); border-radius: 12px; padding: 20px; box-shadow: var(--brutal-shadow); }
+      .field-row { display:flex; gap:12px; align-items:center; margin-bottom:12px; }
+      .field-row label { min-width: 72px; font-weight:600; color:var(--muted); text-transform:uppercase; font-size:0.8rem; }
+      .field-row input { flex:1; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:var(--soft); color:var(--text); font-family:inherit; }
+      .small-input { width:84px; }
+      .preview-panel { display:flex; flex-direction:column; gap:12px; align-items:center; }
+      .color-preview-large { width:100%; height:180px; border-radius:12px; border:3px solid var(--line); box-shadow:var(--brutal-shadow); }
+      .converter-actions { display:flex; gap:8px; justify-content:flex-end; margin-top:12px; }
+      .notice { color:var(--muted); font-size:0.9rem; }
+      @media (max-width:900px){ .converter-grid{ grid-template-columns: 1fr; } .preview-panel{ order:-1; } }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Sentiment Color Studio, início">
+          <img src="logo.svg" alt="Sentiment Color Studio logo" class="brand-logo" aria-hidden="true" width="36" height="36" />
+          <span>
+            <strong data-translate="brandName">Sentiment Color Studio</strong>
+            <small data-translate="title">Transforme sentimentos em cores</small>
+          </span>
+        </a>
+
+        <nav class="header-actions" aria-label="Ações principais">
+          <button class="donate-link" type="button" id="open-donate-modal" data-translate="supportProject">Apoie o Projeto <span aria-hidden="true">♥</span></button>
+          <button id="language-toggle" class="language-btn" type="button" data-translate="languageBtn">🌐 PT</button>
+          <button id="theme-toggle" class="icon-btn" type="button" data-translate="toggleThemeAria" data-translate-aria="true">☾</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="converter-page">
+      <a href="index.html" class="back-link">← <span data-translate="backToHome">Voltar</span></a>
+
+      <div class="converter-header" style="margin:18px 0 8px 0;">
+        <h1 class="color-wheel-title" data-translate="converterTitle">Conversor de Cores</h1>
+        <p class="color-wheel-subtitle notice" data-translate="converterSubtitle">Converta entre HEX, RGB, HSL e CMYK. Alterações em qualquer campo atualizam os demais em tempo real.</p>
+      </div>
+
+      <div class="converter-grid">
+        <div class="inputs-card">
+          <form id="converter-form" autocomplete="off" onsubmit="return false;">
+            <div class="field-row">
+              <label for="hex-input" data-translate="hexLabel">HEX</label>
+              <input id="hex-input" class="small-input" type="text" placeholder="#A1B2C3" maxlength="7" />
+              <button type="button" class="copy-btn" id="copy-hex" data-translate="copyBtn">Copiar</button>
+            </div>
+
+            <fieldset style="border:none;margin:8px 0;padding:0;">
+              <legend style="font-weight:700;margin-bottom:8px;color:var(--muted);text-transform:uppercase;font-size:0.8rem;" data-translate="rgbLabel">RGB</legend>
+              <div class="field-row">
+                <label for="r-input">R</label>
+                <input id="r-input" class="small-input" type="number" min="0" max="255" />
+                <label for="g-input">G</label>
+                <input id="g-input" class="small-input" type="number" min="0" max="255" />
+                <label for="b-input">B</label>
+                <input id="b-input" class="small-input" type="number" min="0" max="255" />
+                <button type="button" class="copy-btn" id="copy-rgb" data-translate="copyBtn">Copiar</button>
+              </div>
+            </fieldset>
+
+            <fieldset style="border:none;margin:8px 0;padding:0;">
+              <legend style="font-weight:700;margin-bottom:8px;color:var(--muted);text-transform:uppercase;font-size:0.8rem;" data-translate="hslLabel">HSL</legend>
+              <div class="field-row">
+                <label for="h-input">H</label>
+                <input id="h-input" class="small-input" type="number" min="0" max="360" />
+                <label for="s-input">S</label>
+                <input id="s-input" class="small-input" type="number" min="0" max="100" />
+                <label for="l-input">L</label>
+                <input id="l-input" class="small-input" type="number" min="0" max="100" />
+                <button type="button" class="copy-btn" id="copy-hsl" data-translate="copyBtn">Copiar</button>
+              </div>
+            </fieldset>
+
+            <fieldset style="border:none;margin:8px 0;padding:0;">
+              <legend style="font-weight:700;margin-bottom:8px;color:var(--muted);text-transform:uppercase;font-size:0.8rem;" data-translate="cmykLabel">CMYK</legend>
+              <div class="field-row">
+                <label for="c-input">C</label>
+                <input id="c-input" class="small-input" type="number" min="0" max="100" />
+                <label for="m-input">M</label>
+                <input id="m-input" class="small-input" type="number" min="0" max="100" />
+                <label for="y-input">Y</label>
+                <input id="y-input" class="small-input" type="number" min="0" max="100" />
+                <label for="k-input">K</label>
+                <input id="k-input" class="small-input" type="number" min="0" max="100" />
+                <button type="button" class="copy-btn" id="copy-cmyk" data-translate="copyBtn">Copiar</button>
+              </div>
+            </fieldset>
+
+            <div class="converter-actions">
+              <button type="button" class="copy-btn" id="copy-all" data-translate="copyAllBtn">Copiar tudo</button>
+              <button type="button" id="random-color" class="copy-btn" data-translate="randomBtn">Aleatória</button>
+            </div>
+
+            <p id="error-message" class="notice" style="color:var(--danger);display:none;" data-translate="invalidValue">Valor inválido</p>
+          </form>
+        </div>
+
+        <aside class="preview-panel">
+          <div style="width:100%;">
+            <div class="preview-card inputs-card">
+              <h3 style="margin:0 0 8px 0;" data-translate="previewLabel">Pré-visualização</h3>
+              <div id="color-preview" class="color-preview-large" role="img" aria-label="Preview da cor"></div>
+              <p class="notice" id="preview-values" style="margin-top:8px;">#FFFFFF — rgb(255,255,255) — hsl(0,0%,100%)</p>
+              <div style="display:flex;gap:8px;margin-top:8px;">
+                <button id="copy-preview-hex" class="copy-btn" data-translate="copyBtn">Copiar HEX</button>
+                <button id="open-wheel" class="copy-btn" onclick="location.href='color-wheel.html'" data-translate="openWheel">Abrir Roda</button>
+              </div>
+            </div>
+            <p class="notice" style="margin-top:10px;">Os controles de tema, idioma e modais permanecem funcionando através dos scripts globais.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p data-translate="footerDescription">Open source, gratuito e feito para explorar cor com intenção.</p>
+      <div class="footer-actions">
+        <button class="donate-link" type="button" id="open-donate-modal-footer" data-translate="supportProject">Apoie o Projeto ❤️</button>
+        <button class="privacy-btn" type="button" id="open-privacy-modal" data-translate="privacyBtn">🔒 Política de Privacidade</button>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="modal-overlay" class="modal-overlay" aria-hidden="true"></div>
+
+    <script src="data/semantic-map.js"></script>
+    <script src="script.js"></script>
+    <script>
+      // Conversões e sincronização em tempo real entre HEX, RGB, HSL, CMYK
+      const hexInput = document.getElementById('hex-input');
+      const rInput = document.getElementById('r-input');
+      const gInput = document.getElementById('g-input');
+      const bInput = document.getElementById('b-input');
+      const hInput = document.getElementById('h-input');
+      const sInput = document.getElementById('s-input');
+      const lInput = document.getElementById('l-input');
+      const cInput = document.getElementById('c-input');
+      const mInput = document.getElementById('m-input');
+      const yInput = document.getElementById('y-input');
+      const kInput = document.getElementById('k-input');
+
+      const preview = document.getElementById('color-preview');
+      const previewValues = document.getElementById('preview-values');
+      const errorMessage = document.getElementById('error-message');
+
+      function clamp(n, a, b){ return Math.min(b, Math.max(a, n)); }
+
+      // HEX <-> RGB
+      function hexToRgb(hex){
+        if(!hex) return null;
+        const cleaned = hex.replace('#','').trim();
+        if(!/^[0-9A-Fa-f]{6}$/.test(cleaned)) return null;
+        const r = parseInt(cleaned.slice(0,2),16);
+        const g = parseInt(cleaned.slice(2,4),16);
+        const b = parseInt(cleaned.slice(4,6),16);
+        return [r,g,b];
+      }
+      function rgbToHex(r,g,b){
+        return '#' + [r,g,b].map(x => {
+          const h = Math.round(clamp(x,0,255)).toString(16).toUpperCase();
+          return h.length===1? '0'+h : h;
+        }).join('');
+      }
+
+      // RGB <-> HSL
+      function rgbToHsl(r,g,b){
+        r/=255; g/=255; b/=255;
+        const max = Math.max(r,g,b), min = Math.min(r,g,b);
+        let h=0,s=0,l=(max+min)/2;
+        if(max!==min){
+          const d = max-min;
+          s = l>0.5 ? d/(2-max-min) : d/(max+min);
+          switch(max){ case r: h = (g-b)/d + (g<b?6:0); break; case g: h = (b-r)/d + 2; break; case b: h = (r-g)/d +4; break; }
+          h = h*60;
+        }
+        return [Math.round(h), Math.round(s*100), Math.round(l*100)];
+      }
+      function hslToRgb(h,s,l){
+        h = h/360; s = s/100; l = l/100;
+        let r,g,b;
+        if(s===0){ r=g=b=l; }
+        else{
+          const q = l<0.5 ? l*(1+s) : l + s - l*s;
+          const p = 2*l - q;
+          const hue2rgb = (p,q,t)=>{ if(t<0) t+=1; if(t>1) t-=1; if(t<1/6) return p+(q-p)*6*t; if(t<1/2) return q; if(t<2/3) return p + (q-p)*(2/3 - t)*6; return p; };
+          r = hue2rgb(p,q,h+1/3);
+          g = hue2rgb(p,q,h);
+          b = hue2rgb(p,q,h-1/3);
+        }
+        return [Math.round(r*255), Math.round(g*255), Math.round(b*255)];
+      }
+
+      // RGB <-> CMYK (percent values)
+      function rgbToCmyk(r,g,b){
+        const rr = r/255, gg = g/255, bb = b/255;
+        const k = 1 - Math.max(rr,gg,bb);
+        if(k === 1) return [0,0,0,100];
+        const c = (1-rr - k) / (1-k);
+        const m = (1-gg - k) / (1-k);
+        const y = (1-bb - k) / (1-k);
+        return [Math.round(c*100), Math.round(m*100), Math.round(y*100), Math.round(k*100)];
+      }
+      function cmykToRgb(c,m,y,k){
+        c/=100; m/=100; y/=100; k/=100;
+        const r = 255 * (1-c) * (1-k);
+        const g = 255 * (1-m) * (1-k);
+        const b = 255 * (1-y) * (1-k);
+        return [Math.round(r), Math.round(g), Math.round(b)];
+      }
+
+      // Update UI helpers
+      function setPreviewFromRgb(r,g,b){
+        const hex = rgbToHex(r,g,b);
+        preview.style.backgroundColor = hex;
+        previewValues.textContent = `${hex} — rgb(${r}, ${g}, ${b}) — hsl(${rgbToHsl(r,g,b).join(',')})`;
+      }
+
+      function showError(show, text){
+        errorMessage.style.display = show ? 'block' : 'none';
+        if(text) errorMessage.textContent = text;
+      }
+
+      // Sync flows
+      let ignoreEvents = false;
+
+      function updateFromHex(){
+        if(ignoreEvents) return; ignoreEvents=true;
+        const rgb = hexToRgb(hexInput.value);
+        if(!rgb){ showError(true, getTranslation('invalidValue') || 'Valor inválido'); ignoreEvents=false; return; }
+        showError(false);
+        const [r,g,b] = rgb;
+        rInput.value = r; gInput.value = g; bInput.value = b;
+        const hsl = rgbToHsl(r,g,b);
+        hInput.value = hsl[0]; sInput.value = hsl[1]; lInput.value = hsl[2];
+        const cmyk = rgbToCmyk(r,g,b);
+        cInput.value = cmyk[0]; mInput.value = cmyk[1]; yInput.value = cmyk[2]; kInput.value = cmyk[3];
+        setPreviewFromRgb(r,g,b);
+        ignoreEvents=false;
+      }
+
+      function updateFromRgb(){
+        if(ignoreEvents) return; ignoreEvents=true;
+        const r = parseInt(rInput.value); const g = parseInt(gInput.value); const b = parseInt(bInput.value);
+        if(Number.isNaN(r)||Number.isNaN(g)||Number.isNaN(b)) { showError(true, getTranslation('invalidValue')||'Valor inválido'); ignoreEvents=false; return; }
+        showError(false);
+        const rr = clamp(r,0,255), gg = clamp(g,0,255), bb = clamp(b,0,255);
+        hexInput.value = rgbToHex(rr,gg,bb);
+        const hsl = rgbToHsl(rr,gg,bb);
+        hInput.value = hsl[0]; sInput.value = hsl[1]; lInput.value = hsl[2];
+        const cmyk = rgbToCmyk(rr,gg,bb);
+        cInput.value = cmyk[0]; mInput.value = cmyk[1]; yInput.value = cmyk[2]; kInput.value = cmyk[3];
+        setPreviewFromRgb(rr,gg,bb);
+        ignoreEvents=false;
+      }
+
+      function updateFromHsl(){
+        if(ignoreEvents) return; ignoreEvents=true;
+        const h = parseFloat(hInput.value); const s = parseFloat(sInput.value); const l = parseFloat(lInput.value);
+        if(Number.isNaN(h)||Number.isNaN(s)||Number.isNaN(l)) { showError(true, getTranslation('invalidValue')||'Valor inválido'); ignoreEvents=false; return; }
+        showError(false);
+        const hh = ((h%360)+360)%360, ss = clamp(s,0,100), ll = clamp(l,0,100);
+        const rgb = hslToRgb(hh,ss,ll);
+        rInput.value = rgb[0]; gInput.value = rgb[1]; bInput.value = rgb[2];
+        hexInput.value = rgbToHex(rgb[0],rgb[1],rgb[2]);
+        const cmyk = rgbToCmyk(rgb[0],rgb[1],rgb[2]);
+        cInput.value = cmyk[0]; mInput.value = cmyk[1]; yInput.value = cmyk[2]; kInput.value = cmyk[3];
+        setPreviewFromRgb(rgb[0],rgb[1],rgb[2]);
+        ignoreEvents=false;
+      }
+
+      function updateFromCmyk(){
+        if(ignoreEvents) return; ignoreEvents=true;
+        const c = parseFloat(cInput.value); const m = parseFloat(mInput.value); const y = parseFloat(yInput.value); const k = parseFloat(kInput.value);
+        if([c,m,y,k].some(v => Number.isNaN(v))) { showError(true, getTranslation('invalidValue')||'Valor inválido'); ignoreEvents=false; return; }
+        showError(false);
+        const cc = clamp(c,0,100), mm = clamp(m,0,100), yy = clamp(y,0,100), kk = clamp(k,0,100);
+        const rgb = cmykToRgb(cc,mm,yy,kk);
+        rInput.value = rgb[0]; gInput.value = rgb[1]; bInput.value = rgb[2];
+        hexInput.value = rgbToHex(rgb[0],rgb[1],rgb[2]);
+        const hsl = rgbToHsl(rgb[0],rgb[1],rgb[2]);
+        hInput.value = hsl[0]; sInput.value = hsl[1]; lInput.value = hsl[2];
+        setPreviewFromRgb(rgb[0],rgb[1],rgb[2]);
+        ignoreEvents=false;
+      }
+
+      // Event listeners
+      hexInput.addEventListener('input', () => { updateFromHex(); });
+      rInput.addEventListener('input', () => { updateFromRgb(); });
+      gInput.addEventListener('input', () => { updateFromRgb(); });
+      bInput.addEventListener('input', () => { updateFromRgb(); });
+      hInput.addEventListener('input', () => { updateFromHsl(); });
+      sInput.addEventListener('input', () => { updateFromHsl(); });
+      lInput.addEventListener('input', () => { updateFromHsl(); });
+      cInput.addEventListener('input', () => { updateFromCmyk(); });
+      mInput.addEventListener('input', () => { updateFromCmyk(); });
+      yInput.addEventListener('input', () => { updateFromCmyk(); });
+      kInput.addEventListener('input', () => { updateFromCmyk(); });
+
+      // Copy buttons
+      function writeClipboard(text){ navigator.clipboard.writeText(text).then(()=>{ showToast((getTranslation('toastCopied')||'Copiado') + ': ' + text); }); }
+      document.getElementById('copy-hex').addEventListener('click', ()=> writeClipboard(hexInput.value || '')); 
+      document.getElementById('copy-rgb').addEventListener('click', ()=> writeClipboard(`rgb(${rInput.value||0}, ${gInput.value||0}, ${bInput.value||0})`)); 
+      document.getElementById('copy-hsl').addEventListener('click', ()=> writeClipboard(`hsl(${hInput.value||0}, ${sInput.value||0}%, ${lInput.value||0}%)`)); 
+      document.getElementById('copy-cmyk').addEventListener('click', ()=> writeClipboard(`cmyk(${cInput.value||0}%, ${mInput.value||0}%, ${yInput.value||0}%, ${kInput.value||0}%)`)); 
+      document.getElementById('copy-preview-hex').addEventListener('click', ()=> writeClipboard(hexInput.value || ''));
+      document.getElementById('copy-all').addEventListener('click', ()=> writeClipboard(`${hexInput.value||''} | rgb(${rInput.value||0},${gInput.value||0},${bInput.value||0}) | hsl(${hInput.value||0},${sInput.value||0}%,${lInput.value||0}%) | cmyk(${cInput.value||0}%,${mInput.value||0}%,${yInput.value||0}%,${kInput.value||0}%)`));
+
+      document.getElementById('random-color').addEventListener('click', ()=>{
+        const r = Math.floor(Math.random()*256); const g = Math.floor(Math.random()*256); const b = Math.floor(Math.random()*256);
+        rInput.value=r; gInput.value=g; bInput.value=b; updateFromRgb();
+      });
+
+      // Initialize with white
+      hexInput.value = '#FFFFFF'; updateFromHex();
+
+      // Preserve translations + toast from global scripts (script.js defines getTranslation and showToast in other pages). If not available, provide fallbacks.
+      function getTranslation(key, params){ try{ if(window.translations && translations[document.documentElement.lang] && translations[document.documentElement.lang][key]){ return translations[document.documentElement.lang][key]; } }catch(e){} return null; }
+      function showToast(msg){ try{ if(typeof window.showToast === 'function'){ window.showToast(msg); return; } }catch(e){} const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), 2500); }
+
+    </script>
+  </body>
+</html>
