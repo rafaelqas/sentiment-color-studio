@@ -19,7 +19,14 @@
       .result{font-weight:700;margin-top:8px}
       .page-top-row{display:flex;align-items:center;gap:24px;margin-bottom:20px;}
       .page-top-row .back-link{flex-shrink:0;margin-bottom:0;}
-      .page-top-row h1{flex:1;text-align:center;}
+      .checker-header {
+        flex: 1;
+        text-align: center;
+        margin: 0;
+      }
+      .page-top-row h1 {
+        margin: 0 0 12px;
+      }
       @media(max-width:900px){.checker-grid{grid-template-columns:1fr}.preview{height:140px}.page-top-row{flex-direction:column;align-items:flex-start;}}
     </style>
   </head>
@@ -45,10 +52,14 @@
 
     <main class="checker-page">
       <div class="page-top-row">
-        <a href="index.html" class="back-link">&#8592; Voltar ao início</a>
-        <h1 data-translate="contrastCheckerTitle">Verificador de Contraste</h1>
+        <a href="index.html" class="back-link">&#8592; <span data-translate="backToHome">Voltar ao início</span></a>
+        
+        <div class="checker-header">
+          <h1 data-translate="contrastCheckerTitle">Verificador de Contraste</h1>
+          <p class="color-wheel-subtitle notice" data-translate="contrastCheckerDescription">Verifique a razão de contraste entre uma cor de fundo e uma cor de texto (WCAG).</p>
+        </div>
       </div>
-      <p class="notice" style="margin-bottom:16px" data-translate="contrastCheckerDescription">Verifique a razão de contraste entre uma cor de fundo e uma cor de texto (WCAG).</p>
+    </main>
 
       <div class="checker-grid">
         <section class="card">
