@@ -57,7 +57,16 @@
     "colorLabel": "Cor {index}",
     "loadMoreBtn": "Mostrar mais",
     "showLessBtn": "Mostrar menos",
-    "scrollToTopBtn": "↑ Topo"
+    "scrollToTopBtn": "↑ Topo",
+    "privacyBtn": "🔒 Política de Privacidade",
+    "donateModalTitle": "Apoie o Sentiment Color Studio",
+    "donateModalText": "Se gostou do projeto, considere fazer uma doação para ajudar a mantê-lo no ar.",
+    "donatePix": "🇧🇷 Doar via PIX",
+    "donateKofi": "🌍 Doar via Ko-fi",
+    "privacyModalTitle": "Política de Privacidade",
+    "privacyModalText1": "Todos os dados do <strong>Sentiment Color Studio</strong> são armazenados <strong>localmente no seu navegador</strong> (usando localStorage).",
+    "privacyModalText2": "<strong>Nenhuma informação é enviada para servidores externos</strong> ou compartilhada com terceiros.",
+    "privacyModalText3": "As paletas criadas ou favoritadas <strong>ficam salvas apenas no seu dispositivo</strong>."
   },
   "paletteNames": {
     "en": {
@@ -521,7 +530,16 @@
     "colorLabel": "Color {index}",
     "loadMoreBtn": "Show more",
     "showLessBtn": "Show less",
-    "scrollToTopBtn": "↑ Top"
+    "scrollToTopBtn": "↑ Top",
+    "privacyBtn": "🔒 Privacy Policy",
+    "donateModalTitle": "Support Sentiment Color Studio",
+    "donateModalText": "If you like the project, consider making a donation to help keep it running.",
+    "donatePix": "🇧🇷 Donate via PIX",
+    "donateKofi": "🌍 Donate via Ko-fi",
+    "privacyModalTitle": "Privacy Policy",
+    "privacyModalText1": "All data in <strong>Sentiment Color Studio</strong> is stored <strong>locally in your browser</strong> (using localStorage).",
+    "privacyModalText2": "<strong>No information is sent to external servers</strong> or shared with third parties.",
+    "privacyModalText3": "The palettes you create or favorite <strong>are saved only on your device</strong>."
   },
   "jp": {
     "title": "感情を色に変える",
@@ -581,6 +599,15 @@
     "colorLabel": "色 {index}",
     "loadMoreBtn": "もっと見る",
     "showLessBtn": "少なく表示",
-    "scrollToTopBtn": "↑ トップ"
+    "scrollToTopBtn": "↑ トップ",
+    "privacyBtn": "🔒 プライバシーポリシー",
+    "donateModalTitle": "Sentiment Color Studioをサポート",
+    "donateModalText": "プロジェクトを気に入っていただけたら、運営を続けるために寄付をご検討ください。",
+    "donatePix": "🇧🇷 PIXで寄付する",
+    "donateKofi": "🌍 Ko-fiで寄付する",
+    "privacyModalTitle": "プライバシーポリシー",
+    "privacyModalText1": "<strong>Sentiment Color Studio</strong>のすべてのデータは、<strong>ブラウザにローカルに保存されます</strong>（localStorageを使用）。",
+    "privacyModalText2": "<strong>外部サーバーに情報が送信されること</strong>や、第三者と共有されることはありません。",
+    "privacyModalText3": "作成またはお気に入りに追加したパレットは、<strong>あなたのデバイスにのみ保存されます</strong>。"
   }
 }

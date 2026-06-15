@@ -403,7 +403,7 @@ function updateLanguage() {
   document.querySelectorAll("[data-translate]").forEach((element) => {
     const key = element.getAttribute("data-translate");
     if (!langData[key]) return;
-    if (key === "subtitle") {
+    if (key === "subtitle" || key.startsWith("privacyModalText")) {
       element.innerHTML = langData[key];
       return;
     }
