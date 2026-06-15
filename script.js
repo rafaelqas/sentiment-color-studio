@@ -1565,10 +1565,11 @@ function escapeAttribute(value) {
   return escapeHtml(value);
 }
 
-// ─── Info Modals Logic (Donate & Privacy) ─────────────
+// ─── Info Modals Logic (Donate & Privacy & Tools) ─────────────
 const modalOverlay = document.getElementById("modal-overlay");
 const donateModal = document.getElementById("donate-modal");
 const privacyModal = document.getElementById("privacy-modal");
+const toolsModal = document.getElementById("tools-modal");
 
 function openInfoModal(modal) {
   if (!modal || !modalOverlay) return;
@@ -1587,6 +1588,10 @@ function closeInfoModals() {
     privacyModal.classList.remove("active");
     privacyModal.setAttribute("aria-hidden", "true");
   }
+  if (toolsModal) {
+    toolsModal.classList.remove("active");
+    toolsModal.setAttribute("aria-hidden", "true");
+  }
   if (modalOverlay) {
     modalOverlay.classList.remove("active");
     modalOverlay.setAttribute("aria-hidden", "true");
@@ -1594,11 +1599,13 @@ function closeInfoModals() {
 }
 
 // Bind open buttons
+document.getElementById("open-tools-modal")?.addEventListener("click", () => openInfoModal(toolsModal));
 document.getElementById("open-donate-modal")?.addEventListener("click", () => openInfoModal(donateModal));
 document.getElementById("open-donate-modal-footer")?.addEventListener("click", () => openInfoModal(donateModal));
 document.getElementById("open-privacy-modal")?.addEventListener("click", () => openInfoModal(privacyModal));
 
 // Bind close buttons
+document.getElementById("close-tools-modal")?.addEventListener("click", closeInfoModals);
 document.getElementById("close-donate-modal")?.addEventListener("click", closeInfoModals);
 document.getElementById("close-privacy-modal")?.addEventListener("click", closeInfoModals);
 
@@ -1608,7 +1615,7 @@ modalOverlay?.addEventListener("click", closeInfoModals);
 // Close on Escape key (already handled partly in handleAutocompleteKeydown, adding global listener for info modals)
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
-    const isInfoModalOpen = donateModal?.classList.contains("active") || privacyModal?.classList.contains("active");
+    const isInfoModalOpen = donateModal?.classList.contains("active") || privacyModal?.classList.contains("active") || toolsModal?.classList.contains("active");
     if (isInfoModalOpen) {
       closeInfoModals();
     }

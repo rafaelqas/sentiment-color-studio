@@ -29,6 +29,9 @@
         </a>
 
         <nav class="header-actions" aria-label="Ações principais">
+          <button class="tools-link" type="button" id="open-tools-modal" data-translate="toolsBtn">
+            Ferramentas
+          </button>
           <button class="donate-link" type="button" id="open-donate-modal" data-translate="supportProject">
             Apoie o Projeto <span aria-hidden="true">♥</span>
           </button>
@@ -145,6 +148,22 @@
 
     <!-- Overlay compartilhado para todos os modais -->
     <div id="modal-overlay" class="modal-overlay" aria-hidden="true"></div>
+
+    <!-- Modal: Ferramentas -->
+    <div id="tools-modal" class="info-modal" role="dialog" aria-modal="true" aria-labelledby="tools-modal-title" aria-hidden="true">
+      <button class="info-modal-close" type="button" id="close-tools-modal" aria-label="Fechar modal">×</button>
+      <h2 id="tools-modal-title" data-translate="toolsModalTitle">Ferramentas</h2>
+      <p data-translate="toolsModalDescription">Selecione uma ferramenta para explorar mais funcionalidades de cores.</p>
+      <div class="tools-list">
+        <a href="color-wheel.html" class="tool-card">
+          <div class="tool-icon">🎨</div>
+          <div class="tool-info">
+            <h3 class="tool-name" data-translate="colorWheelToolName">Roda de Cores</h3>
+            <p class="tool-description" data-translate="colorWheelToolDescription">Seletor interativo de cores com esquemas harmoniosos</p>
+          </div>
+        </a>
+      </div>
+    </div>
 
     <!-- Modal: Apoiar o Projeto -->
     <div id="donate-modal" class="info-modal" role="dialog" aria-modal="true" aria-labelledby="donate-modal-title" aria-hidden="true">

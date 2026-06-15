@@ -1479,3 +1479,64 @@ body.dark .info-modal p {
   border-radius: 0 8px 8px 0;
   margin-bottom: 12px;
 }
+
+/* Estilos para o modal de ferramentas */
+.tools-link {
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 20px;
+  transition: all 0.2s ease;
+  font-weight: 600;
+}
+
+.tools-link:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--line);
+}
+
+.tools-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.tool-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s ease;
+}
+
+.tool-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--line);
+}
+
+.tool-icon {
+  font-size: 2rem;
+}
+
+.tool-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.tool-name {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tool-description {
+  margin: 4px 0 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
