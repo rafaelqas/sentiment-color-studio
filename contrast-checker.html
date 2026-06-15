@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Verificador de contraste WCAG para cores de texto e fundo. Mostra razão e se passa em texto normal/grande." />
+    <title>Verificador de Contraste - Sentiment Color Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+      .checker-page{max-width:var(--page-width);margin:0 auto;padding:20px clamp(18px,4vw,48px);}
+      .checker-grid{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}
+      .card{background:var(--card);border:3px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--brutal-shadow)}
+      .row{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+      .small{width:100px}
+      .preview{height:160px;border-radius:10px;border:3px solid var(--line);display:flex;align-items:center;justify-content:center;padding:12px;color:var(--text)}
+      .result{font-weight:700;margin-top:8px}
+      @media(max-width:900px){.checker-grid{grid-template-columns:1fr}.preview{height:140px}}
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Sentiment Color Studio, início">
+          <img src="logo.svg" alt="Sentiment Color Studio logo" width="36" height="36" aria-hidden="true">
+          <span>
+            <strong data-translate="brandName">Sentiment Color Studio</strong>
+            <small data-translate="title">Transforme sentimentos em cores</small>
+          </span>
+        </a>
+
+        <nav class="header-actions" aria-label="Ações principais">
+          <button class="tools-link" type="button" id="open-tools-modal" data-translate="toolsBtn">Ferramentas</button>
+          <button class="donate-link" type="button" id="open-donate-modal" data-translate="supportProject">Apoie o Projeto <span aria-hidden="true">♥</span></button>
+          <button id="language-toggle" class="language-btn" type="button" data-translate="languageBtn">🌐 PT</button>
+          <button id="theme-toggle" class="icon-btn" type="button" data-translate="toggleThemeAria" data-translate-aria="true">☾</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="checker-page">
+      <a href="index.html" class="back-link">← <span data-translate="backToHome">Voltar</span></a>
+      <div style="margin:16px 0 10px 0">
+        <h1 data-translate="contrastCheckerTitle">Verificador de Contraste</h1>
+        <p class="notice" data-translate="contrastCheckerDescription">Verifique a razão de contraste entre uma cor de fundo e uma cor de texto (WCAG).</p>
+      </div>
+
+      <div class="checker-grid">
+        <section class="card">
+          <div class="row">
+            <label for="bg-color" style="min-width:90px" data-translate="bgLabel">Fundo</label>
+            <input id="bg-color" type="color" value="#FFFFFF">
+            <input id="bg-hex" class="small" type="text" placeholder="#FFFFFF" maxlength="7">
+            <button id="swap-btn" class="copy-btn" type="button" data-translate="swapBtn">Trocar</button>
+          </div>
+
+          <div class="row">
+            <label for="text-color" style="min-width:90px" data-translate="textLabel">Texto</label>
+            <input id="text-color" type="color" value="#000000">
+            <input id="text-hex" class="small" type="text" placeholder="#000000" maxlength="7">
+            <button id="random-btn" class="copy-btn" type="button" data-translate="randomBtn">Aleatória</button>
+          </div>
+
+          <div class="row">
+            <button id="copy-ratio" class="copy-btn" type="button" data-translate="copyBtn">Copiar razão</button>
+            <button id="open-converter" class="copy-btn" type="button" onclick="location.href='color-converter.html'" data-translate="openConverter">Abrir Conversor</button>
+          </div>
+
+          <div class="result" id="ratio-output">—</div>
+          <div class="result" id="wcag-output">—</div>
+        </section>
+
+        <aside class="card preview-panel">
+          <div id="preview" class="preview">Aa  Lorem ipsum</div>
+          <p class="notice" id="explain" style="margin-top:8px">&nbsp;</p>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Modals (copied same IDs used by script.js) -->
+    <div id="tools-modal" class="info-modal" role="dialog" aria-modal="true" aria-labelledby="tools-modal-title" aria-hidden="true">
+      <button class="info-modal-close" type="button" id="close-tools-modal" aria-label="Fechar modal">×</button>
+      <h2 id="tools-modal-title" data-translate="toolsModalTitle">Ferramentas</h2>
+      <p data-translate="toolsModalDescription">Selecione uma ferramenta para explorar mais funcionalidades de cores.</p>
+      <div class="tools-list">
+        <a href="color-wheel.html" class="tool-card"><div class="tool-icon">🎨</div><div class="tool-info"><h3 data-translate="colorWheelToolName">Roda de Cores</h3></div></a>
+        <a href="color-converter.html" class="tool-card"><div class="tool-icon">🔁</div><div class="tool-info"><h3 data-translate="colorConverterToolName">Conversor de Cores</h3></div></a>
+        <a href="contrast-checker.html" class="tool-card"><div class="tool-icon">🔍</div><div class="tool-info"><h3 data-translate="contrastCheckerToolName">Verificador de Contraste</h3></div></a>
+        <a href="daltonism-simulator.html" class="tool-card"><div class="tool-icon">👁️</div><div class="tool-info"><h3 data-translate="daltonismToolName">Simulador de Daltonismo</h3></div></a>
+        <a href="map-palette-generator.html" class="tool-card"><div class="tool-icon">🗺️</div><div class="tool-info"><h3 data-translate="mapPaletteToolName">Gerador de Paleta para Mapas</h3></div></a>
+      </div>
+    </div>
+
+    <div id="donate-modal" class="info-modal" role="dialog" aria-modal="true" aria-labelledby="donate-modal-title" aria-hidden="true">
+      <button class="info-modal-close" type="button" id="close-donate-modal" aria-label="Fechar modal">×</button>
+      <h2 id="donate-modal-title" data-translate="donateModalTitle">Apoie o Sentiment Color Studio</h2>
+      <p data-translate="donateModalText">Se gostou do projeto, considere fazer uma doação para ajudar a mantê-lo no ar.</p>
+      <div class="donate-options">
+        <a href="https://livepix.gg/" target="_blank" rel="noreferrer" class="donate-option-btn donate-pix" data-translate="donatePix">🇧🇷 Doar via PIX</a>
+        <a href="https://ko-fi.com/" target="_blank" rel="noreferrer" class="donate-option-btn donate-kofi" data-translate="donateKofi">🌍 Doar via Ko-fi</a>
+      </div>
+    </div>
+
+    <div id="privacy-modal" class="info-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" aria-hidden="true">
+      <button class="info-modal-close" type="button" id="close-privacy-modal" aria-label="Fechar modal">×</button>
+      <h2 id="privacy-modal-title" data-translate="privacyModalTitle">Política de Privacidade</h2>
+      <div class="privacy-content"><p data-translate="privacyModalText1">Todos os dados do <strong>Sentiment Color Studio</strong> são armazenados <strong>localmente no seu navegador</strong> (usando localStorage).</p></div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="modal-overlay" class="modal-overlay" aria-hidden="true"></div>
+
+    <script src="data/semantic-map.js"></script>
+    <script src="script.js"></script>
+    <script>
+      // Utilities
+      function clamp(n,a,b){return Math.min(b,Math.max(a,n));}
+      function hexToRgb(hex){const c = (hex||'').replace('#','').trim(); if(!/^[0-9A-Fa-f]{6}$/.test(c)) return null; return [parseInt(c.slice(0,2),16),parseInt(c.slice(2,4),16),parseInt(c.slice(4,6),16)];}
+      function rgbToHex(r,g,b){return '#'+[r,g,b].map(x=>Math.round(clamp(x,0,255)).toString(16).padStart(2,'0')).join('').toUpperCase();}
+      function getLuminance(hex){const rgb = hexToRgb(hex); if(!rgb) return null; const [r,g,b]=rgb.map(c=>{c/=255; return c<=0.03928? c/12.92: Math.pow((c+0.055)/1.055,2.4)}); return 0.2126*r + 0.7152*g + 0.0722*b;}
+      function getContrastRatio(a,b){const L1 = getLuminance(a); const L2 = getLuminance(b); if(L1===null||L2===null) return null; const lighter = Math.max(L1,L2); const darker = Math.min(L1,L2); return (lighter + 0.05) / (darker + 0.05);}
+
+      // DOM
+      const bgColor = document.getElementById('bg-color');
+      const textColor = document.getElementById('text-color');
+      const bgHex = document.getElementById('bg-hex');
+      const textHex = document.getElementById('text-hex');
+      const preview = document.getElementById('preview');
+      const ratioOutput = document.getElementById('ratio-output');
+      const wcagOutput = document.getElementById('wcag-output');
+      const explain = document.getElementById('explain');
+
+      function updateAll(){
+        const bg = bgHex.value || bgColor.value || '#FFFFFF';
+        const fg = textHex.value || textColor.value || '#000000';
+        // Sync color inputs
+        if(/^#[0-9A-Fa-f]{6}$/.test(bg)) bgColor.value = bg;
+        if(/^#[0-9A-Fa-f]{6}$/.test(fg)) textColor.value = fg;
+        preview.style.background = bg;
+        preview.style.color = fg;
+        const ratio = getContrastRatio(bg,fg);
+        if(ratio===null){ ratioOutput.textContent = getTranslation('invalidValue') || 'Valor inválido'; wcagOutput.textContent=''; explain.textContent=''; return; }
+        const rounded = Math.round(ratio*100)/100;
+        ratioOutput.textContent = `${getTranslation('ratioLabel')||'Razão'}: ${rounded}:1`;
+        const passesNormal = rounded >= 4.5;
+        const passesLarge = rounded >= 3.0;
+        wcagOutput.innerHTML = `${getTranslation('wcagNormal')||'Texto normal'}: <strong style="color:${passesNormal?"var(--success)":"var(--danger)"}">${passesNormal? (getTranslation('pass')||'PASS'): (getTranslation('fail')||'FAIL')}</strong> — ${getTranslation('wcagLarge')||'Texto grande'}: <strong style="color:${passesLarge?"var(--success)":"var(--danger)"}">${passesLarge? (getTranslation('pass')||'PASS'):(getTranslation('fail')||'FAIL')}</strong>`;
+        explain.textContent = getTranslation('contrastAdvice') || '';
+      }
+
+      // Events
+      bgColor.addEventListener('input', ()=>{ bgHex.value = bgColor.value.toUpperCase(); updateAll(); });
+      textColor.addEventListener('input', ()=>{ textHex.value = textColor.value.toUpperCase(); updateAll(); });
+      bgHex.addEventListener('input', ()=>{ if(/^#[0-9A-Fa-f]{6}$/.test(bgHex.value)) bgColor.value = bgHex.value; updateAll(); });
+      textHex.addEventListener('input', ()=>{ if(/^#[0-9A-Fa-f]{6}$/.test(textHex.value)) textColor.value = textHex.value; updateAll(); });
+
+      document.getElementById('swap-btn').addEventListener('click', ()=>{
+        const a = bgHex.value || bgColor.value, b = textHex.value || textColor.value;
+        bgHex.value = b; textHex.value = a; bgColor.value = b; textColor.value = a; updateAll();
+      });
+
+      document.getElementById('random-btn').addEventListener('click', ()=>{
+        const r = ()=>Math.floor(Math.random()*256);
+        const h1 = rgbToHex(r(),r(),r()); const h2 = rgbToHex(r(),r(),r());
+        bgHex.value = h1; textHex.value = h2; bgColor.value = h1; textColor.value = h2; updateAll();
+      });
+
+      document.getElementById('copy-ratio').addEventListener('click', ()=>{
+        const text = ratioOutput.textContent || '';
+        navigator.clipboard?.writeText(text).then(()=>{ showToast((getTranslation('toastCopied')||'Copiado') + ': ' + text); }).catch(()=>{ showToast(getTranslation('toastCopied')||'Copiado'); });
+      });
+
+      // Init
+      bgHex.value = '#FFFFFF'; textHex.value = '#000000'; updateAll();
+
+    </script>
+  </body>
+</html>
