@@ -12,9 +12,25 @@
     <link rel="stylesheet" href="styles.css" />
     <style>
       .map-palette-page { max-width: var(--page-width); margin: 0 auto; padding: 20px clamp(18px, 4vw, 48px); }
-      .map-palette-header { text-align: center; margin: 18px 0 24px; }
+      .page-top-row {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 20px;
+      }
+
+      .page-top-row .back-link {
+        flex-shrink: 0;
+        margin-bottom: 0;
+      }
+
+      .page-top-row .map-palette-header {
+        flex: 1;
+        margin: 0;
+        text-align: center;
+      }
       .map-palette-title { font-family: "Space Grotesk", sans-serif; font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 12px; color: var(--text); }
-      .map-palette-subtitle { color: var(--muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+      .map-palette-subtitle { color: var(--muted); font-size: 1.1rem; max-width: 680px; margin: 0 auto; }
       
       .map-palette-container { display: flex; flex-direction: column; gap: 24px; max-width: 900px; margin: 0 auto; }
       
@@ -70,12 +86,13 @@
     </header>
 
     <main class="map-palette-page">
-      <a href="index.html" class="back-link">← <span data-translate="backToHome">Voltar</span></a>
-
-      <div class="map-palette-header">
-        <h1 class="map-palette-title" data-translate="mapPaletteTitle">Gerador de Paleta para Mapas</h1>
-        <p class="map-palette-subtitle" data-translate="mapPaletteDescription">Gere paletas de cores distintas e acessíveis para mapas, infográficos e visualizações de dados.</p>
-      </div>
+      <div class="page-top-row">
+          <a href="index.html" class="back-link">← <span data-translate="backToHome">Voltar</span></a>
+          <div class="map-palette-header">
+            <h1 class="map-palette-title" data-translate="mapPaletteTitle">Gerador de Paleta para Mapas</h1>
+            <p class="map-palette-subtitle" data-translate="mapPaletteDescription">Gere paletas de cores distintas e acessíveis para mapas, infográficos e visualizações de dados.</p>
+          </div>
+        </div>
 
       <div class="map-palette-features">
         <div class="feature-badges">
