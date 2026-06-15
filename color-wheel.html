@@ -26,32 +26,32 @@
 
       .color-wheel-container {
         display: grid;
-        grid-template-columns: 1fr auto 1fr;
-        gap: 40px;
+        grid-template-columns: 260px auto 1fr;
+        gap: 32px;
         max-width: 1300px;
         margin: 40px auto;
         align-items: start;
       }
 
+      .color-schemes-wrapper {
+        /* left column */
+        width: 100%;
+      }
+
       .wheel-section {
+        /* center column */
         display: flex;
         flex-direction: column;
-        gap: 30px;
+        gap: 24px;
         align-items: center;
-        order: 2; /* Middle column */
       }
 
       .controls-section {
+        /* right column */
         display: flex;
         flex-direction: column;
-        gap: 30px;
+        gap: 24px;
         width: 100%;
-        order: 3; /* Right column */
-      }
-      
-      .color-schemes-wrapper {
-        width: 100%;
-        order: 1; /* Left column */
       }
 
       .color-wheel-wrapper {
@@ -251,15 +251,17 @@
       .color-schemes {
         display: flex;
         flex-direction: column;
-        gap: 20px;
+        gap: 12px;
       }
 
       .scheme-card {
         background: var(--card);
         border: 3px solid var(--line);
         border-radius: 12px;
-        padding: 16px;
+        padding: 14px;
         box-shadow: var(--brutal-shadow);
+        /* Fixed size so it doesn't shrink/grow with color changes */
+        min-height: 110px;
       }
 
       .scheme-card-title {
@@ -278,9 +280,12 @@
       }
 
       .scheme-color {
-        height: 30px;
+        height: 28px;
+        min-height: 28px;
+        max-height: 28px;
         border-radius: 6px;
         cursor: pointer;
+        flex-shrink: 0;
         transition: transform 0.2s ease;
       }
 
@@ -349,28 +354,38 @@
         font-weight: 600;
       }
 
-      @media (max-width: 900px) {
+      @media (max-width: 1100px) {
         .color-wheel-container {
-          grid-template-columns: 1fr;
-          justify-items: center;
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: auto auto;
         }
-
+        .color-schemes-wrapper {
+          grid-column: 1 / -1;
+          order: 3;
+        }
+        .wheel-section {
+          order: 1;
+        }
         .controls-section {
-          max-width: 600px;
+          order: 2;
         }
       }
 
       @media (max-width: 768px) {
+        .color-wheel-container {
+          grid-template-columns: 1fr;
+        }
+        .color-schemes-wrapper, .wheel-section, .controls-section {
+          order: unset;
+        }
         .color-wheel-wrapper {
           width: 300px;
           height: 300px;
         }
-        
         .color-preview {
           width: 150px;
           height: 150px;
         }
-        
         .color-info-panel, .sliders-section {
           min-width: auto;
           width: 100%;
@@ -422,6 +437,35 @@
         </div>
 
         <div class="color-wheel-container">
+
+          <!-- LEFT: Esquemas de Cores -->
+          <div class="color-schemes-wrapper">
+            <h2 class="color-info-title" data-translate="colorSchemesTitle">Esquemas de Cores</h2>
+            <div class="color-schemes">
+
+              <div class="scheme-card">
+                <div class="scheme-card-title" data-translate="complementaryScheme">Complementar</div>
+                <div class="scheme-colors" id="complementary-scheme"></div>
+              </div>
+
+              <div class="scheme-card">
+                <div class="scheme-card-title" data-translate="analogousScheme">Análoga</div>
+                <div class="scheme-colors" id="analogous-scheme"></div>
+              </div>
+
+              <div class="scheme-card">
+                <div class="scheme-card-title" data-translate="triadicScheme">Triádica</div>
+                <div class="scheme-colors" id="triadic-scheme"></div>
+              </div>
+
+              <div class="scheme-card">
+                <div class="scheme-card-title" data-translate="monochromaticScheme">Monocromática</div>
+                <div class="scheme-colors" id="monochromatic-scheme"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CENTER: Roda + Preview -->
           <div class="wheel-section">
             <div class="color-wheel-wrapper">
               <canvas id="color-wheel" width="400" height="400"></canvas>
@@ -432,6 +476,7 @@
             <div class="color-preview" id="selected-color-preview"></div>
           </div>
 
+          <!-- RIGHT: Cor Selecionada + Controles -->
           <div class="controls-section">
             <div class="color-info-panel">
               <h2 class="color-info-title" data-translate="selectedColorTitle">Cor Selecionada</h2>
@@ -455,64 +500,40 @@
             </div>
 
             <div class="sliders-section">
-            <h2 class="color-info-title" data-translate="colorControlsTitle">Controles de Cor</h2>
-            
-            <div class="slider-group">
-              <div class="slider-label">
-                <span data-translate="hueLabel">Matiz (Hue)</span>
-                <span id="hue-value-display">0°</span>
-              </div>
-              <div class="slider-container">
-                <input type="range" id="hue-slider" min="0" max="360" value="0" />
-              </div>
-            </div>
+              <h2 class="color-info-title" data-translate="colorControlsTitle">Controles de Cor</h2>
 
-            <div class="slider-group">
-              <div class="slider-label">
-                <span data-translate="saturationLabel">Saturação</span>
-                <span id="saturation-value-display">100%</span>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span data-translate="hueLabel">Matiz (Hue)</span>
+                  <span id="hue-value-display">0°</span>
+                </div>
+                <div class="slider-container">
+                  <input type="range" id="hue-slider" min="0" max="360" value="0" />
+                </div>
               </div>
-              <div class="slider-container">
-                <input type="range" id="saturation-slider" min="0" max="100" value="100" />
-              </div>
-            </div>
 
-            <div class="slider-group">
-              <div class="slider-label">
-                <span data-translate="lightnessLabel">Luminosidade</span>
-                <span id="lightness-value-display">50%</span>
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span data-translate="saturationLabel">Saturação</span>
+                  <span id="saturation-value-display">100%</span>
+                </div>
+                <div class="slider-container">
+                  <input type="range" id="saturation-slider" min="0" max="100" value="100" />
+                </div>
               </div>
-              <div class="slider-container">
-                <input type="range" id="lightness-slider" min="0" max="100" value="50" />
+
+              <div class="slider-group">
+                <div class="slider-label">
+                  <span data-translate="lightnessLabel">Luminosidade</span>
+                  <span id="lightness-value-display">50%</span>
+                </div>
+                <div class="slider-container">
+                  <input type="range" id="lightness-slider" min="0" max="100" value="50" />
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="color-schemes-wrapper">
-            <h2 class="color-info-title" data-translate="colorSchemesTitle">Esquemas de Cores</h2>
-            <div class="color-schemes">
-            
-            <div class="scheme-card">
-              <div class="scheme-card-title" data-translate="complementaryScheme">Complementar</div>
-              <div class="scheme-colors" id="complementary-scheme"></div>
-            </div>
-
-            <div class="scheme-card">
-              <div class="scheme-card-title" data-translate="analogousScheme">Análoga</div>
-              <div class="scheme-colors" id="analogous-scheme"></div>
-            </div>
-
-            <div class="scheme-card">
-              <div class="scheme-card-title" data-translate="triadicScheme">Triádica</div>
-              <div class="scheme-colors" id="triadic-scheme"></div>
-            </div>
-
-            <div class="scheme-card">
-              <div class="scheme-card-title" data-translate="monochromaticScheme">Monocromática</div>
-              <div class="scheme-colors" id="monochromatic-scheme"></div>
-            </div>
-            </div>
-          </div>
         </div>
       </div>
     </main>
