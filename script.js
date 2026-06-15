@@ -263,6 +263,25 @@ if (document.readyState === "loading") {
 
 async function init() {
   await loadTranslations();
+  // Expor traduções e helpers globalmente para páginas que usam apenas scripts embedados (ex: color-converter.html)
+  try {
+    window.translations = translations;
+    window.currentLanguage = currentLanguage;
+    window.getTranslation = function(key, params = {}) {
+      const lang = currentLanguage || (document.documentElement.lang ? (document.documentElement.lang.startsWith('pt') ? 'pt' : document.documentElement.lang.startsWith('ja') ? 'jp' : 'en') : 'pt');
+      const langData = window.translations && window.translations[lang] ? window.translations[lang] : window.translations?.pt || {};
+      let str = langData[key] || key;
+      for (const [param, value] of Object.entries(params || {})) {
+        str = str.replace(`{${param}}`, value);
+      }
+      return str;
+    };
+    // showToast é definido mais abaixo; expor referência (pode ser sobrescrito por páginas locais)
+    window.showToast = function(msg){ if (typeof showToast === 'function') return showToast(msg); const t = document.getElementById('toast'); if(t){ t.textContent = msg; t.classList.add('is-visible'); setTimeout(()=>t.classList.remove('is-visible'),2500); } };
+  } catch (e) {
+    console.warn('Não foi possível expor traduções globalmente', e);
+  }
+
   applyInitialLanguage();
   applyInitialTheme();
   customPalettes = loadCustomPalettes();
