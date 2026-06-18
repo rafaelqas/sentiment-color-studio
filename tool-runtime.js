@@ -1,0 +1,242 @@
+const LANGUAGE_KEY = "language";
+const THEME_KEY = "sentiment-theme";
+const CUSTOM_KEY = "customPalettes";
+const LANGUAGES = ["pt", "en", "jp"];
+
+let translations = {};
+let language = "pt";
+
+const fallback = {
+  pt: {
+    toolsBtn: "Ferramentas", backToHome: "Voltar ao início", savePaletteBtn: "Salvar Paleta",
+    copyBtn: "Copiar", generateBtn: "Gerar", paletteNameLabel: "Nome da paleta",
+    toastToolSaved: "Paleta salva em 'Minhas Paletas'!", toastCopied: "Copiado!",
+    gradientTitle: "Gerador de Gradientes", comparatorTitle: "Comparador de Paletas e Cores",
+    customCreatorTitle: "Criador de Paleta Personalizada", chartTitle: "Gerador de Paletas para Gráficos",
+    uiTitle: "Gerador de Paletas para UI/UX", socialTitle: "Paletas para Redes Sociais",
+    warmLabel: "Quente", coolLabel: "Fria", title: "Transforme sentimentos em cores",
+    gradientTypeLabel: "Tipo", gradientDirectionLabel: "Direção", copyGradientBtn: "Copiar CSS",
+    paletteModeBtn: "Paletas", colorModeBtn: "Cores", paletteOneLabel: "Paleta 1", paletteTwoLabel: "Paleta 2",
+    colorOneLabel: "Cor 1", colorTwoLabel: "Cor 2", contrastMetric: "Contraste", temperatureMetric: "Temperatura",
+    chartTypeLabel: "Tipo", colorCountLabel: "Cores", uiModeLabel: "Tema", baseColorLabel: "Cor principal",
+    copyCssVariablesBtn: "Copiar CSS Variables", socialStyleLabel: "Estilo", exportPngBtn: "Exportar PNG"
+  },
+  en: {
+    toolsBtn: "Tools", backToHome: "Back to home", savePaletteBtn: "Save Palette",
+    copyBtn: "Copy", generateBtn: "Generate", paletteNameLabel: "Palette name",
+    toastToolSaved: "Palette saved to 'My Palettes'!", toastCopied: "Copied!",
+    gradientTitle: "Gradient Generator", comparatorTitle: "Palette and Color Comparator",
+    customCreatorTitle: "Custom Palette Creator", chartTitle: "Chart Palette Generator",
+    uiTitle: "UI/UX Palette Generator", socialTitle: "Social Media Palettes",
+    warmLabel: "Warm", coolLabel: "Cool", title: "Turn feelings into colors",
+    gradientTypeLabel: "Type", gradientDirectionLabel: "Direction", copyGradientBtn: "Copy CSS",
+    paletteModeBtn: "Palettes", colorModeBtn: "Colors", paletteOneLabel: "Palette 1", paletteTwoLabel: "Palette 2",
+    colorOneLabel: "Color 1", colorTwoLabel: "Color 2", contrastMetric: "Contrast", temperatureMetric: "Temperature",
+    chartTypeLabel: "Type", colorCountLabel: "Colors", uiModeLabel: "Theme", baseColorLabel: "Primary color",
+    copyCssVariablesBtn: "Copy CSS Variables", socialStyleLabel: "Style", exportPngBtn: "Export PNG"
+  },
+  jp: {
+    toolsBtn: "ツール", backToHome: "ホームに戻る", savePaletteBtn: "パレットを保存",
+    copyBtn: "コピー", generateBtn: "生成", paletteNameLabel: "パレット名",
+    toastToolSaved: "パレットを保存しました！", toastCopied: "コピーしました！",
+    gradientTitle: "グラデーション生成", comparatorTitle: "パレット・カラー比較",
+    customCreatorTitle: "カスタムパレット作成", chartTitle: "グラフ用パレット",
+    uiTitle: "UI/UXパレット", socialTitle: "SNS用パレット",
+    warmLabel: "暖色", coolLabel: "寒色", title: "感情を色に変える",
+    gradientTypeLabel: "種類", gradientDirectionLabel: "方向", copyGradientBtn: "CSSをコピー",
+    paletteModeBtn: "パレット", colorModeBtn: "色", paletteOneLabel: "パレット1", paletteTwoLabel: "パレット2",
+    colorOneLabel: "色1", colorTwoLabel: "色2", contrastMetric: "コントラスト", temperatureMetric: "色温度",
+    chartTypeLabel: "種類", colorCountLabel: "色数", uiModeLabel: "テーマ", baseColorLabel: "メインカラー",
+    copyCssVariablesBtn: "CSS変数をコピー", socialStyleLabel: "スタイル", exportPngBtn: "PNGを書き出す"
+  }
+};
+
+function detectLanguage() {
+  const saved = localStorage.getItem(LANGUAGE_KEY);
+  if (LANGUAGES.includes(saved)) return saved;
+  const browserLanguage = navigator.language.toLowerCase();
+  if (browserLanguage.startsWith("ja")) return "jp";
+  if (browserLanguage.startsWith("pt")) return "pt";
+  return "en";
+}
+
+function detectTheme() {
+  return localStorage.getItem(THEME_KEY) ||
+    (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+}
+
+function t(key, params = {}) {
+  let text = translations[language]?.[key] || fallback[language]?.[key] || translations.pt?.[key] || key;
+  Object.entries(params).forEach(([name, value]) => {
+    text = text.replaceAll(`{${name}}`, String(value));
+  });
+  return text;
+}
+
+function applyLanguage() {
+  document.documentElement.lang = language === "jp" ? "ja" : language;
+  document.querySelectorAll("[data-translate]").forEach((element) => {
+    const value = t(element.dataset.translate);
+    if (value === element.dataset.translate) return;
+    if (element.dataset.translateHtml === "true") element.innerHTML = value;
+    else element.textContent = value;
+  });
+  document.querySelectorAll("[data-placeholder]").forEach((element) => {
+    element.placeholder = t(element.dataset.placeholder);
+  });
+  const languageButton = document.querySelector("#language-toggle");
+  if (languageButton) languageButton.textContent = t("languageBtn");
+}
+
+function applyTheme(theme = detectTheme()) {
+  document.body.classList.toggle("dark", theme === "dark");
+  const themeButton = document.querySelector("#theme-toggle");
+  if (themeButton) {
+    themeButton.textContent = theme === "dark" ? "✨" : "☾";
+    themeButton.setAttribute("aria-label", t("toggleThemeAria"));
+  }
+}
+
+function showToast(message) {
+  const toast = document.querySelector("#toast");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.remove("is-visible");
+  void toast.offsetWidth;
+  toast.classList.add("is-visible");
+}
+
+async function copyText(text, message = t("toastCopied")) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const helper = document.createElement("textarea");
+    helper.value = text;
+    document.body.appendChild(helper);
+    helper.select();
+    document.execCommand("copy");
+    helper.remove();
+  }
+  showToast(message);
+}
+
+function loadCustomPalettes() {
+  try {
+    return JSON.parse(localStorage.getItem(CUSTOM_KEY) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function savePalette(name, colors) {
+  const cleanName = name.trim() || `Palette ${new Date().toLocaleTimeString()}`;
+  const cleanColors = colors.map((color) => color.toUpperCase());
+  const palettes = loadCustomPalettes();
+  palettes[cleanName] = cleanColors;
+  localStorage.setItem(CUSTOM_KEY, JSON.stringify(palettes));
+  showToast(t("toastToolSaved"));
+  return cleanName;
+}
+
+function download(content, filename, type) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+function paletteCss(name, colors) {
+  const slug = name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-");
+  return `:root {\n${colors.map((color, index) => `  --${slug}-color-${index + 1}: ${color};`).join("\n")}\n}`;
+}
+
+function paletteSvg(name, colors) {
+  const width = 900;
+  const swatch = width / colors.length;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="360" viewBox="0 0 ${width} 360"><rect width="100%" height="100%" fill="#fff"/><text x="32" y="52" font-family="sans-serif" font-size="28" font-weight="700">${name}</text>${colors.map((color, index) => `<rect x="${index * swatch}" y="90" width="${swatch + 1}" height="220" fill="${color}"/><text x="${index * swatch + 12}" y="340" font-family="monospace" font-size="17">${color}</text>`).join("")}</svg>`;
+}
+
+function exportPng(name, colors) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 500;
+  const context = canvas.getContext("2d");
+  context.fillStyle = "#fff";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.fillStyle = "#172033";
+  context.font = "bold 38px sans-serif";
+  context.fillText(name, 40, 60);
+  const width = canvas.width / colors.length;
+  colors.forEach((color, index) => {
+    context.fillStyle = color;
+    context.fillRect(index * width, 100, width + 1, 300);
+    context.fillStyle = "#172033";
+    context.font = "22px monospace";
+    context.fillText(color, index * width + 16, 450);
+  });
+  canvas.toBlob((blob) => {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${name.replace(/\s+/g, "-").toLowerCase()}.png`;
+    link.click();
+    URL.revokeObjectURL(url);
+  });
+}
+
+function bindModals() {
+  const overlay = document.querySelector("#modal-overlay");
+  const toolsModal = document.querySelector("#tools-modal");
+  const open = () => {
+    toolsModal?.classList.add("active");
+    toolsModal?.setAttribute("aria-hidden", "false");
+    overlay?.classList.add("active");
+  };
+  const close = () => {
+    toolsModal?.classList.remove("active");
+    toolsModal?.setAttribute("aria-hidden", "true");
+    overlay?.classList.remove("active");
+  };
+  document.querySelector("#open-tools-modal")?.addEventListener("click", open);
+  document.querySelector("#close-tools-modal")?.addEventListener("click", close);
+  overlay?.addEventListener("click", close);
+  document.addEventListener("keydown", (event) => event.key === "Escape" && close());
+}
+
+async function init() {
+  language = detectLanguage();
+  try {
+    translations = await fetch("translations.json").then((response) => response.json());
+  } catch {
+    translations = fallback;
+  }
+  applyLanguage();
+  applyTheme();
+  bindModals();
+  document.querySelector("#theme-toggle")?.addEventListener("click", () => {
+    const next = document.body.classList.contains("dark") ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  });
+  const media = window.matchMedia?.("(prefers-color-scheme: dark)");
+  media?.addEventListener?.("change", (event) => {
+    if (!localStorage.getItem(THEME_KEY)) applyTheme(event.matches ? "dark" : "light");
+  });
+  document.querySelector("#language-toggle")?.addEventListener("click", () => {
+    language = LANGUAGES[(LANGUAGES.indexOf(language) + 1) % LANGUAGES.length];
+    localStorage.setItem(LANGUAGE_KEY, language);
+    applyLanguage();
+    window.dispatchEvent(new CustomEvent("vibe-language-change", { detail: language }));
+  });
+  window.dispatchEvent(new CustomEvent("vibe-runtime-ready"));
+}
+
+window.ToolRuntime = {
+  t, showToast, copyText, savePalette, loadCustomPalettes, download,
+  paletteCss, paletteSvg, exportPng, get language() { return language; }
+};
+
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+else init();

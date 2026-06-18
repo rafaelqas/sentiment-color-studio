@@ -160,9 +160,27 @@ const BASE_SEMANTIC_RELATIONS = {
 
 const SEMANTIC_RELATIONS = mergeSemanticRelations(BASE_SEMANTIC_RELATIONS, EXTERNAL_SEMANTIC_RELATIONS);
 
+const UI_FALLBACK = {
+  pt: {
+    surpriseBtn: "Surpreenda-me", saveSurpriseBtn: "Salvar surpresa", surpriseResult: "Uma paleta aleatória para desbloquear novas ideias.",
+    copyCssVariablesBtn: "Copiar CSS Variables", exportBtn: "Exportar", exportPaletteTitle: "Exportar paleta",
+    toastCssCopied: "CSS Variables copiadas!", toastExported: "Paleta exportada!"
+  },
+  en: {
+    surpriseBtn: "Surprise me", saveSurpriseBtn: "Save surprise", surpriseResult: "A random palette to spark new ideas.",
+    copyCssVariablesBtn: "Copy CSS Variables", exportBtn: "Export", exportPaletteTitle: "Export palette",
+    toastCssCopied: "CSS Variables copied!", toastExported: "Palette exported!"
+  },
+  jp: {
+    surpriseBtn: "おまかせ", saveSurpriseBtn: "保存", surpriseResult: "新しいアイデアのためのランダムパレット。",
+    copyCssVariablesBtn: "CSS変数をコピー", exportBtn: "書き出し", exportPaletteTitle: "パレットを書き出す",
+    toastCssCopied: "CSS変数をコピーしました！", toastExported: "パレットを書き出しました！"
+  }
+};
+
 // Translation helper - must be defined before init() calls it
 function t(key) {
-  return translations[currentLanguage]?.[key] || translations.pt?.[key] || key;
+  return translations[currentLanguage]?.[key] || UI_FALLBACK[currentLanguage]?.[key] || translations.pt?.[key] || UI_FALLBACK.pt[key] || key;
 }
 
 let palettes = {};
@@ -178,7 +196,7 @@ const palettesPerLoad = 12;
 
 const searchInput = document.querySelector("#search-input");
 const searchForm = document.querySelector("#search-form");
-const filterButtons = document.querySelectorAll(".filter-btn");
+const filterButtons = document.querySelectorAll(".filter-btn[data-filter]");
 const autocompleteList = document.querySelector("#autocomplete-list");
 const resultsSection = document.querySelector("#popular-palettes");
 const resultsGrid = document.querySelector("#palettes-container");
@@ -208,7 +226,14 @@ const cancelEditButton = document.querySelector("#cancel-edit");
 const deletePaletteButton = document.querySelector("#delete-palette");
 const clearFavoritesButton = document.querySelector("#clear-favorites");
 const clearCustomPalettesButton = document.querySelector("#clear-custom-palettes");
+const surpriseButton = document.querySelector("#surprise-btn");
+const saveSurpriseButton = document.querySelector("#save-surprise-btn");
+const exportModal = document.querySelector("#export-modal");
+const exportPaletteName = document.querySelector("#export-palette-name");
+const closeExportModalButton = document.querySelector("#close-export-modal");
 let activeSuggestionIndex = -1;
+let surprisePalette = null;
+let palettePendingExport = null;
 
 // Funções de detecção automática
 function detectSystemTheme() {
@@ -353,6 +378,12 @@ async function init() {
   if (deletePaletteButton) deletePaletteButton.addEventListener("click", deleteEditedPalette);
   if (clearFavoritesButton) clearFavoritesButton.addEventListener("click", clearFavoritePalettes);
   if (clearCustomPalettesButton) clearCustomPalettesButton.addEventListener("click", clearCustomPalettes);
+  surpriseButton?.addEventListener("click", showRandomPalette);
+  saveSurpriseButton?.addEventListener("click", saveRandomPalette);
+  closeExportModalButton?.addEventListener("click", closeExportModal);
+  exportModal?.querySelectorAll("[data-export-format]").forEach((button) => {
+    button.addEventListener("click", () => exportPalette(button.dataset.exportFormat));
+  });
   if (editModal) {
     editModal.addEventListener("click", (event) => {
       if (event.target === editModal) closeEditModal();
@@ -455,15 +486,16 @@ function updateLanguage() {
 
   document.querySelectorAll("[data-translate]").forEach((element) => {
     const key = element.getAttribute("data-translate");
-    if (!langData[key]) return;
+    const value = langData[key] || UI_FALLBACK[currentLanguage]?.[key];
+    if (!value) return;
     if (key === "subtitle" || key.startsWith("privacyModalText")) {
-      element.innerHTML = langData[key];
+      element.innerHTML = value;
       return;
     }
     if (element.hasAttribute("data-translate-aria")) {
-      element.setAttribute("aria-label", langData[key]);
+      element.setAttribute("aria-label", value);
     } else {
-      element.textContent = langData[key];
+      element.textContent = value;
     }
   });
 
@@ -1309,6 +1341,28 @@ function createPaletteCard(name, colors, reasons = []) {
           <span class="icon" aria-hidden="true">&#128228;</span>
           <span class="text">${currentLanguage === "jp" ? "共" : "Comp"}</span>
         </button>
+        <button
+          class="action-btn css-vars-btn"
+          type="button"
+          title="${escapeAttribute(t("copyCssVariablesBtn"))}"
+          aria-label="${escapeAttribute(t("copyCssVariablesBtn"))}"
+          data-palette-name="${escapeAttribute(palette.name)}"
+          data-palette-colors="${escapeAttribute(paletteColors.join(" "))}"
+        >
+          <span class="icon" aria-hidden="true">{ }</span>
+          <span class="text">CSS</span>
+        </button>
+        <button
+          class="action-btn export-btn"
+          type="button"
+          title="${escapeAttribute(t("exportBtn"))}"
+          aria-label="${escapeAttribute(t("exportBtn"))}"
+          data-palette-name="${escapeAttribute(palette.name)}"
+          data-palette-colors="${escapeAttribute(paletteColors.join(" "))}"
+        >
+          <span class="icon" aria-hidden="true">↓</span>
+          <span class="text">Export</span>
+        </button>
       </div>
     </article>
   `;
@@ -1343,6 +1397,14 @@ function bindPaletteCardButtons(container) {
   container.querySelectorAll(".edit-btn").forEach((button) => {
     button.addEventListener("click", () => openEditModal(button.dataset.paletteName));
   });
+
+  container.querySelectorAll(".css-vars-btn").forEach((button) => {
+    button.addEventListener("click", () => copyCssVariables(button.dataset.paletteName, button.dataset.paletteColors.split(" ")));
+  });
+
+  container.querySelectorAll(".export-btn").forEach((button) => {
+    button.addEventListener("click", () => openExportModal(button.dataset.paletteName, button.dataset.paletteColors.split(" ")));
+  });
 }
 
 async function copyHex(hex) {
@@ -1362,6 +1424,122 @@ async function copyHex(hex) {
   }
 
   showToast(t("toastCopiedWithColor").replace("{color}", hex));
+}
+
+function showRandomPalette() {
+  const entries = Object.entries(palettes);
+  if (!entries.length) return;
+  const [name, palette] = entries[Math.floor(Math.random() * entries.length)];
+  surprisePalette = { name, colors: [...palette.colors] };
+  resultsSummary.textContent = t("surpriseResult");
+  palettesContainer.innerHTML = createPaletteCard(name, palette);
+  bindPaletteCardButtons(palettesContainer);
+  saveSurpriseButton?.classList.remove("hidden");
+  resultsSection.hidden = false;
+  resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function saveRandomPalette() {
+  if (!surprisePalette) return;
+  const baseName = `${surprisePalette.name} — Surpresa`;
+  let name = baseName;
+  let suffix = 2;
+  while (customPalettes[name]) name = `${baseName} ${suffix++}`;
+  customPalettes[name] = [...surprisePalette.colors];
+  persistCustomPalettes();
+  await refreshCatalogAfterCustomChange();
+  showToast(t("toastSavedPalette"));
+}
+
+function cssVariables(name, colors) {
+  const slug = normalize(name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "palette";
+  return `:root {\n${colors.map((color, index) => `  --${slug}-color-${index + 1}: ${color};`).join("\n")}\n}`;
+}
+
+async function copyCssVariables(name, colors) {
+  const content = cssVariables(name, colors);
+  try {
+    await navigator.clipboard.writeText(content);
+  } catch {
+    const helper = document.createElement("textarea");
+    helper.value = content;
+    document.body.appendChild(helper);
+    helper.select();
+    document.execCommand("copy");
+    helper.remove();
+  }
+  showToast(t("toastCssCopied"));
+}
+
+function openExportModal(name, colors) {
+  palettePendingExport = { name, colors };
+  if (exportPaletteName) exportPaletteName.textContent = name;
+  openInfoModal(exportModal);
+}
+
+function closeExportModal() {
+  exportModal?.classList.remove("active");
+  exportModal?.setAttribute("aria-hidden", "true");
+  if (![donateModal, privacyModal, toolsModal].some((modal) => modal?.classList.contains("active"))) {
+    modalOverlay?.classList.remove("active");
+    modalOverlay?.setAttribute("aria-hidden", "true");
+  }
+}
+
+function downloadPalette(content, filename, type) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+function paletteSvg(name, colors) {
+  const width = 1000;
+  const swatchWidth = width / colors.length;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="420" viewBox="0 0 ${width} 420"><rect width="100%" height="100%" fill="#fff"/><text x="32" y="54" font-family="sans-serif" font-size="30" font-weight="700">${escapeHtml(name)}</text>${colors.map((color, index) => `<rect x="${index * swatchWidth}" y="90" width="${swatchWidth + 1}" height="260" fill="${color}"/><text x="${index * swatchWidth + 12}" y="390" font-family="monospace" font-size="17">${color}</text>`).join("")}</svg>`;
+}
+
+function exportPalettePng(name, colors) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1200;
+  canvas.height = 500;
+  const context = canvas.getContext("2d");
+  context.fillStyle = "#FFFFFF";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.fillStyle = "#172033";
+  context.font = "700 38px sans-serif";
+  context.fillText(name, 40, 60);
+  const width = canvas.width / colors.length;
+  colors.forEach((color, index) => {
+    context.fillStyle = color;
+    context.fillRect(index * width, 100, width + 1, 300);
+    context.fillStyle = "#172033";
+    context.font = "22px monospace";
+    context.fillText(color, index * width + 16, 450);
+  });
+  canvas.toBlob((blob) => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${normalize(name).replace(/\s+/g, "-") || "paleta"}.png`;
+    link.click();
+    URL.revokeObjectURL(url);
+  });
+}
+
+function exportPalette(format) {
+  if (!palettePendingExport) return;
+  const { name, colors } = palettePendingExport;
+  const filename = normalize(name).replace(/\s+/g, "-") || "paleta";
+  if (format === "png") exportPalettePng(name, colors);
+  if (format === "svg") downloadPalette(paletteSvg(name, colors), `${filename}.svg`, "image/svg+xml");
+  if (format === "css") downloadPalette(cssVariables(name, colors), `${filename}.css`, "text/css");
+  if (format === "json") downloadPalette(JSON.stringify({ name, colors }, null, 2), `${filename}.json`, "application/json");
+  closeExportModal();
+  showToast(t("toastExported"));
 }
 
 function sharePalette(name, colors) {
@@ -1653,6 +1831,10 @@ function closeInfoModals() {
     toolsModal.classList.remove("active");
     toolsModal.setAttribute("aria-hidden", "true");
   }
+  if (exportModal) {
+    exportModal.classList.remove("active");
+    exportModal.setAttribute("aria-hidden", "true");
+  }
   if (modalOverlay) {
     modalOverlay.classList.remove("active");
     modalOverlay.setAttribute("aria-hidden", "true");
@@ -1676,7 +1858,7 @@ modalOverlay?.addEventListener("click", closeInfoModals);
 // Close on Escape key (already handled partly in handleAutocompleteKeydown, adding global listener for info modals)
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
-    const isInfoModalOpen = donateModal?.classList.contains("active") || privacyModal?.classList.contains("active") || toolsModal?.classList.contains("active");
+    const isInfoModalOpen = donateModal?.classList.contains("active") || privacyModal?.classList.contains("active") || toolsModal?.classList.contains("active") || exportModal?.classList.contains("active");
     if (isInfoModalOpen) {
       closeInfoModals();
     }

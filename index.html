@@ -75,6 +75,8 @@
               <button class="filter-btn active" data-filter="all" data-translate="allFilter">Todas</button>
               <button class="filter-btn" data-filter="favorites" data-translate="favoritesFilter">Favoritos</button>
               <button class="filter-btn" data-filter="custom" data-translate="customFilter">Minhas Paletas</button>
+              <button class="filter-btn surprise-btn" id="surprise-btn" type="button" data-translate="surpriseBtn">Surpreenda-me</button>
+              <button class="filter-btn hidden" id="save-surprise-btn" type="button" data-translate="saveSurpriseBtn">Salvar surpresa</button>
             </div>
           </form>
           <div class="feature-notes" aria-label="Recursos disponíveis">
@@ -194,6 +196,19 @@
       </div>
     </div>
 
+    <!-- Modal: Exportar paleta -->
+    <div id="export-modal" class="info-modal" role="dialog" aria-modal="true" aria-labelledby="export-modal-title" aria-hidden="true">
+      <button class="info-modal-close" type="button" id="close-export-modal" aria-label="Fechar modal">×</button>
+      <h2 id="export-modal-title" data-translate="exportPaletteTitle">Exportar paleta</h2>
+      <p id="export-palette-name"></p>
+      <div class="export-options">
+        <button type="button" data-export-format="png">PNG</button>
+        <button type="button" data-export-format="svg">SVG</button>
+        <button type="button" data-export-format="css">CSS</button>
+        <button type="button" data-export-format="json">JSON</button>
+      </div>
+    </div>
+
     <!-- Modal: Apoiar o Projeto -->
     <div id="donate-modal" class="info-modal" role="dialog" aria-modal="true" aria-labelledby="donate-modal-title" aria-hidden="true">
       <button class="info-modal-close" type="button" id="close-donate-modal" aria-label="Fechar modal">×</button>
@@ -220,6 +235,7 @@
       </div>
     </div>
     <script type="module" src="data/semantic-map.js"></script>
+    <script src="tools-catalog.js"></script>
     <script type="module" src="script.js"></script>
   </body>
 </html>

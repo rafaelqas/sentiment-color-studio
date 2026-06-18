@@ -1,11 +1,28 @@
-# Sentiment Color Studio
+# Sentiment Color Studio (VibePalette)
 
-Gerador de paletas de cores por sentimentos. 100% gratuito, sem anúncios.
+Gerador de paletas de cores por sentimentos. Gratuito, sem anúncios e executado no navegador.
 
-## Como Rodar Localmente
+## Ferramentas
+
+- Busca semântica, favoritos e paletas personalizadas.
+- Geradores de gradientes, gráficos, UI/UX, mapas e redes sociais.
+- Comparador de paletas e cores, roda de cores, conversor, contraste e simulador de daltonismo.
+- Exportação em PNG, SVG, CSS e JSON.
+- Tema e idioma automáticos, com preferências salvas localmente.
+
+## Como rodar localmente
+
 1. Clone este repositório.
-2. Abra o `index.html` no navegador.
+2. Execute `npm install`.
+3. Execute `npm run dev`.
+
+## Build
+
+Execute `npm run build`. Os arquivos de produção serão gerados em `dist/`.
 
 ## Deploy no Cloudflare Pages
-1. Conecte este repositório ao Cloudflare Pages.
-2. Use as configurações padrão (projeto estático).
+
+Conecte o repositório ao Cloudflare Pages e use:
+
+- Comando de build: `npm run build`
+- Diretório de saída: `dist`

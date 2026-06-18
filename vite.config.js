@@ -9,6 +9,9 @@ const copyRuntimeData = () => ({
     await Promise.all([
       copyFile('paletas.json', 'dist/paletas.json'),
       copyFile('translations.json', 'dist/translations.json'),
+      copyFile('tools-catalog.js', 'dist/tools-catalog.js'),
+      copyFile('tool-runtime.js', 'dist/tool-runtime.js'),
+      copyFile('new-tools.js', 'dist/new-tools.js'),
       cp('data', 'dist/data', { recursive: true })
     ])
   }
@@ -27,7 +30,13 @@ export default defineConfig({
         'color-converter': './color-converter.html',
         'contrast-checker': './contrast-checker.html',
         'daltonism-simulator': './daltonism-simulator.html',
-        'map-palette-generator': './map-palette-generator.html'
+        'map-palette-generator': './map-palette-generator.html',
+        'gradient-generator': './gradient-generator.html',
+        'palette-comparator': './palette-comparator.html',
+        'custom-palette': './custom-palette.html',
+        'chart-palette-generator': './chart-palette-generator.html',
+        'ui-palette-generator': './ui-palette-generator.html',
+        'social-palette-generator': './social-palette-generator.html'
       }
     }
   }

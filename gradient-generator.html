@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gerador de Gradientes - Sentiment Color Studio</title>
+  <link rel="icon" href="logo.svg"><link rel="stylesheet" href="styles.css">
+  <script src="tools-catalog.js" defer></script>
+</head>
+<body data-tool="gradient">
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="index.html"><img src="logo.svg" class="brand-logo" alt=""><span><strong>Sentiment Color Studio</strong><small data-translate="title">Transforme sentimentos em cores</small></span></a>
+    <nav class="header-actions"><button class="tools-link" id="open-tools-modal"><span class="tools-icon">🔍</span><span data-translate="toolsBtn">Ferramentas</span></button><button id="language-toggle" class="language-btn">🌐 PT</button><button id="theme-toggle" class="icon-btn">☾</button></nav>
+  </div></header>
+  <main class="tool-page">
+    <a href="index.html" class="back-link">← <span data-translate="backToHome">Voltar ao início</span></a>
+    <header class="tool-page-header"><h1 data-translate="gradientTitle">Gerador de Gradientes</h1><p data-translate="gradientDescription">Combine até três cores e copie um gradiente CSS pronto.</p></header>
+    <div class="tool-workspace">
+      <section class="tool-panel"><div class="tool-form-grid">
+        <label class="tool-field"><span data-translate="gradientTypeLabel">Tipo</span><select id="gradient-type"><option value="linear">Linear</option><option value="radial">Radial</option></select></label>
+        <label class="tool-field"><span data-translate="gradientDirectionLabel">Direção</span><select id="gradient-direction"><option value="to right">→</option><option value="to bottom">↓</option><option value="135deg">↘</option><option value="45deg">↗</option></select></label>
+        <label class="tool-field"><span>1</span><input class="gradient-color" type="color" value="#4F46E5"></label>
+        <label class="tool-field"><span>2</span><input class="gradient-color" type="color" value="#10B981"></label>
+        <label class="tool-field"><span>3</span><input class="gradient-color" type="color" value="#EC4899"></label>
+      </div></section>
+      <section class="tool-panel"><div id="gradient-preview" class="gradient-preview"></div><code id="gradient-code" class="code-output"></code><div class="tool-actions"><button id="copy-gradient" class="tool-primary" data-translate="copyGradientBtn">Copiar CSS</button></div></section>
+    </div>
+  </main>
+  <div id="toast" class="toast"></div><div id="modal-overlay" class="modal-overlay"></div>
+  <div id="tools-modal" class="info-modal" aria-hidden="true"><button id="close-tools-modal" class="info-modal-close">×</button><h2 data-translate="toolsModalTitle">Ferramentas</h2><p data-translate="toolsModalDescription">Selecione uma ferramenta.</p><div class="tools-list"></div></div>
+  <script src="tool-runtime.js"></script><script src="new-tools.js"></script>
+</body></html>
