@@ -1559,3 +1559,400 @@ body.dark .info-modal p {
   font-size: 0.875rem;
   color: var(--muted);
 }
+
+/* Shared layout fixes for every tool page */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.page-top-row {
+  display: grid !important;
+  grid-template-columns: minmax(170px, 1fr) minmax(0, 720px) minmax(170px, 1fr) !important;
+  align-items: center !important;
+  gap: 20px !important;
+  width: 100%;
+}
+
+.page-top-row::after {
+  content: "";
+  min-width: 0;
+}
+
+.page-top-row > .back-link {
+  justify-self: start;
+  margin: 0 !important;
+}
+
+.page-top-row > :not(.back-link) {
+  min-width: 0;
+  text-align: center !important;
+}
+
+.page-top-row h1,
+.page-top-row p {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.back-link {
+  display: inline-flex !important;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 16px !important;
+  border: 2px solid var(--line) !important;
+  border-radius: 8px !important;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 3px 3px 0 var(--line);
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.back-link:hover {
+  transform: translate(-1px, -1px) !important;
+  box-shadow: 4px 4px 0 var(--line) !important;
+}
+
+.tools-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.tools-link .tools-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.info-modal {
+  width: min(720px, calc(100vw - 32px));
+}
+
+#tools-modal .tools-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#tools-modal .tool-card {
+  min-width: 0;
+  align-items: flex-start;
+}
+
+#tools-modal .tool-info,
+#tools-modal .tool-name,
+#tools-modal .tool-description {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.converter-grid,
+.checker-grid,
+.color-wheel-container,
+.map-palette-container,
+.palette-input-section,
+.palette-preview-section,
+.daltonism-controls,
+.control-panel,
+.inputs-card,
+.preview-panel,
+.card {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .page-top-row {
+    grid-template-columns: 1fr !important;
+    justify-items: stretch;
+  }
+
+  .page-top-row::after {
+    display: none;
+  }
+
+  .page-top-row > .back-link {
+    justify-self: start;
+  }
+
+  .page-top-row > :not(.back-link) {
+    width: 100%;
+    text-align: left !important;
+  }
+
+  .page-top-row > :not(.back-link) p {
+    margin-inline: 0 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    padding: 10px 12px;
+  }
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+  }
+
+  .brand {
+    justify-self: center;
+  }
+
+  .brand strong {
+    font-size: 1.05rem;
+  }
+
+  .brand small {
+    display: block;
+    font-size: 0.68rem;
+  }
+
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+  }
+
+  .header-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto;
+    gap: 7px;
+    width: 100%;
+    max-width: none;
+  }
+
+  .header-actions > * {
+    min-width: 0;
+    min-height: 40px;
+    margin: 0;
+  }
+
+  .tools-link,
+  .header-actions .donate-link {
+    width: 100%;
+    padding: 8px 9px;
+    font-size: 0.76rem;
+    white-space: nowrap;
+  }
+
+  .language-btn {
+    padding: 7px 9px;
+    font-size: 0.75rem;
+  }
+
+  .icon-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  .site-footer {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 18px 14px;
+    text-align: center;
+  }
+
+  .footer-actions {
+    justify-content: center;
+  }
+
+  .page-top-row {
+    gap: 16px !important;
+  }
+
+  .back-link {
+    min-height: 42px;
+    padding: 9px 13px !important;
+    font-size: 0.88rem;
+  }
+
+  .color-wheel-title,
+  .daltonism-title,
+  .map-palette-title,
+  .page-top-row h1 {
+    font-size: clamp(1.9rem, 10vw, 2.35rem) !important;
+    line-height: 1.05;
+  }
+
+  #tools-modal .tools-list {
+    grid-template-columns: 1fr;
+  }
+
+  #tools-modal .tool-card {
+    padding: 12px;
+  }
+
+  #tools-modal .tool-icon {
+    font-size: 1.55rem;
+  }
+
+  .info-modal {
+    width: calc(100vw - 20px);
+    max-height: calc(100dvh - 20px);
+    padding: 18px 14px;
+  }
+
+  .converter-page,
+  .checker-page,
+  .color-wheel-page,
+  .daltonism-page,
+  .map-palette-page {
+    width: 100%;
+    padding-inline: 14px !important;
+  }
+
+  .inputs-card,
+  .card,
+  .palette-input-section,
+  .palette-preview-section,
+  .daltonism-controls,
+  .control-panel {
+    padding: 16px !important;
+  }
+
+  .converter-grid,
+  .checker-grid {
+    width: 100%;
+  }
+
+  .inputs-card,
+  .inputs-card form,
+  .inputs-card fieldset {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .field-row {
+    display: grid !important;
+    grid-template-columns: 28px minmax(0, 1fr) !important;
+    gap: 8px !important;
+    width: 100%;
+  }
+
+  .field-row label {
+    min-width: 0 !important;
+  }
+
+  .field-row input,
+  .field-row .small-input {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .field-row .copy-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  #converter-form > .field-row:first-child {
+    grid-template-columns: 46px minmax(0, 1fr) !important;
+  }
+
+  .converter-actions,
+  .preview-card > div[style*="display:flex"] {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .preview-card .copy-btn,
+  .converter-actions .copy-btn {
+    width: 100%;
+  }
+
+  .checker-page .row {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    width: 100%;
+  }
+
+  .checker-page .row label {
+    min-width: 0 !important;
+  }
+
+  .checker-page .row input[type="text"] {
+    width: 100% !important;
+    min-width: 0;
+  }
+
+  .checker-page .row .copy-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .checker-page .card,
+  .checker-page .preview,
+  .checker-page .result,
+  .checker-page .notice {
+    width: 100% !important;
+    max-width: 100%;
+  }
+
+  .color-wheel-wrapper {
+    width: min(300px, calc(100vw - 48px)) !important;
+    height: min(300px, calc(100vw - 48px)) !important;
+  }
+
+  .color-wheel-container {
+    margin-block: 24px !important;
+    gap: 20px !important;
+  }
+
+  .daltonism-buttons {
+    grid-template-columns: 1fr !important;
+  }
+
+  .daltonism-btn,
+  .daltonism-info {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .daltonism-name,
+  .daltonism-desc {
+    overflow-wrap: anywhere;
+  }
+
+  .control-row,
+  .slider-container {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .slider-container {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .slider-container input[type="range"] {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .slider-container input[type="range"] + input[type="range"] {
+    grid-column: 1;
+  }
+
+  .slider-container .value-display {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    min-width: 56px;
+  }
+
+  .palette-colors {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .palette-color {
+    width: 100%;
+    min-width: 0;
+  }
+}

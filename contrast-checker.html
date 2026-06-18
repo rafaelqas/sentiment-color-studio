@@ -36,7 +36,10 @@
         </a>
 
         <nav class="header-actions" aria-label="Ações principais">
-          <button class="tools-link" type="button" id="open-tools-modal" data-translate="toolsBtn">Ferramentas</button>
+          <button class="tools-link" type="button" id="open-tools-modal">
+            <span class="tools-icon" aria-hidden="true">🔍</span>
+            <span data-translate="toolsBtn">Ferramentas</span>
+          </button>
           <button class="donate-link" type="button" id="open-donate-modal" data-translate="supportProject">Apoie o Projeto <span aria-hidden="true">♥</span></button>
           <button id="language-toggle" class="language-btn" type="button" data-translate="languageBtn">🌐 PT</button>
           <button id="theme-toggle" class="icon-btn" type="button" data-translate="toggleThemeAria" data-translate-aria="true">☾</button>
@@ -160,12 +163,6 @@
     <script type="module" src="data/semantic-map.js"></script>
     <script type="module" src="script.js"></script>
     <script>
-      // Theme/language toggle handlers - use global functions exposed by script.js
-      document.addEventListener('DOMContentLoaded', ()=>{
-        const tt = document.querySelector('#theme-toggle'); if (tt && window.toggleTheme) tt.addEventListener('click', window.toggleTheme);
-        const lt = document.querySelector('#language-toggle'); if (lt && window.changeLanguage) lt.addEventListener('click', window.changeLanguage);
-      });
-      
       // Utilities
       function clamp(n,a,b){return Math.min(b,Math.max(a,n));}
       function hexToRgb(hex){const c = (hex||'').replace('#','').trim(); if(!/^[0-9A-Fa-f]{6}$/.test(c)) return null; return [parseInt(c.slice(0,2),16),parseInt(c.slice(2,4),16),parseInt(c.slice(4,6),16)];}
@@ -182,6 +179,7 @@
       const ratioOutput = document.getElementById('ratio-output');
       const wcagOutput = document.getElementById('wcag-output');
       const explain = document.getElementById('explain');
+      const translate = (key, fallback = '') => window.getTranslation?.(key) || fallback;
 
       function updateAll(){
         const bg = bgHex.value || bgColor.value || '#FFFFFF';
@@ -192,13 +190,13 @@
         preview.style.background = bg;
         preview.style.color = fg;
         const ratio = getContrastRatio(bg,fg);
-        if(ratio===null){ ratioOutput.textContent = getTranslation('invalidValue') || 'Valor inválido'; wcagOutput.textContent=''; explain.textContent=''; return; }
+        if(ratio===null){ ratioOutput.textContent = translate('invalidValue', 'Valor inválido'); wcagOutput.textContent=''; explain.textContent=''; return; }
         const rounded = Math.round(ratio*100)/100;
-        ratioOutput.textContent = `${getTranslation('ratioLabel')||'Razão'}: ${rounded}:1`;
+        ratioOutput.textContent = `${translate('ratioLabel', 'Razão')}: ${rounded}:1`;
         const passesNormal = rounded >= 4.5;
         const passesLarge = rounded >= 3.0;
-        wcagOutput.innerHTML = `${getTranslation('wcagNormal')||'Texto normal'}: <strong style="color:${passesNormal?"var(--success)":"var(--danger)"}">${passesNormal? (getTranslation('pass')||'PASS'): (getTranslation('fail')||'FAIL')}</strong> — ${getTranslation('wcagLarge')||'Texto grande'}: <strong style="color:${passesLarge?"var(--success)":"var(--danger)"}">${passesLarge? (getTranslation('pass')||'PASS'):(getTranslation('fail')||'FAIL')}</strong>`;
-        explain.textContent = getTranslation('contrastAdvice') || '';
+        wcagOutput.innerHTML = `${translate('wcagNormal', 'Texto normal')}: <strong style="color:${passesNormal?"var(--success)":"var(--danger)"}">${passesNormal ? translate('pass', 'PASS') : translate('fail', 'FAIL')}</strong> — ${translate('wcagLarge', 'Texto grande')}: <strong style="color:${passesLarge?"var(--success)":"var(--danger)"}">${passesLarge ? translate('pass', 'PASS') : translate('fail', 'FAIL')}</strong>`;
+        explain.textContent = translate('contrastAdvice');
       }
 
       // Events
@@ -220,7 +218,7 @@
 
       document.getElementById('copy-ratio').addEventListener('click', ()=>{
         const text = ratioOutput.textContent || '';
-        navigator.clipboard?.writeText(text).then(()=>{ showToast((getTranslation('toastCopied')||'Copiado') + ': ' + text); }).catch(()=>{ showToast(getTranslation('toastCopied')||'Copiado'); });
+        navigator.clipboard?.writeText(text).then(()=>{ window.showToast?.(translate('toastCopied', 'Copiado') + ': ' + text); }).catch(()=>{ window.showToast?.(translate('toastCopied', 'Copiado')); });
       });
 
       // Init

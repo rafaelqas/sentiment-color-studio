@@ -296,6 +296,12 @@ async function init() {
 
   applyInitialLanguage();
   applyInitialTheme();
+  themeToggle?.addEventListener("click", toggleTheme);
+  languageToggle?.addEventListener("click", changeLanguage);
+
+  const isPaletteStudioPage = Boolean(searchInput && palettesContainer && popularCount);
+  if (!isPaletteStudioPage) return;
+
   customPalettes = loadCustomPalettes();
   palettes = await loadPalettes();
   searchIndex = buildSearchIndex(palettes);
@@ -342,28 +348,6 @@ async function init() {
     }
   });
 
-// Global click delegation as a fallback for pages where buttons were inserted later or have different load ordering
-  document.addEventListener('click', function(e) {
-    var target = e.target;
-    // Normalize to nearest element node in case the click target is a text node or inner element
-    while (target && target.nodeType !== 1) {
-      target = target.parentElement;
-    }
-    if (!target) return;
-
-    // Theme toggle button
-    if (target.id === 'theme-toggle' || target.closest('#theme-toggle')) {
-      e.preventDefault();
-      toggleTheme();
-      return;
-    }
-    // Language toggle button
-    if (target.id === 'language-toggle' || target.closest('#language-toggle')) {
-      e.preventDefault();
-      changeLanguage();
-      return;
-    }
-  });
   if (savePaletteButton) savePaletteButton.addEventListener("click", saveEditedPalette);
   if (cancelEditButton) cancelEditButton.addEventListener("click", closeEditModal);
   if (deletePaletteButton) deletePaletteButton.addEventListener("click", deleteEditedPalette);
@@ -496,6 +480,11 @@ function updateLanguageButton() {
 }
 
 function rerenderLocalizedContent() {
+  if (!searchInput || !palettesContainer) {
+    applySavedTheme();
+    return;
+  }
+
   filterPalettes(searchInput.value);
   renderFavoritePalettes();
   renderPopularPalettes();
