@@ -64,6 +64,7 @@
         width: 100%;
         height: 100%;
         cursor: crosshair;
+        touch-action: none;
         border-radius: 50%;
         box-shadow: var(--brutal-shadow);
       }
@@ -78,7 +79,7 @@
         border: 3px solid white;
         box-shadow: 0 0 0 3px black, 0 0 10px rgba(0, 0, 0, 0.5);
         transform: translate(-50%, -50%);
-        cursor: move;
+        pointer-events: none;
         z-index: 10;
       }
 
@@ -92,6 +93,7 @@
         background: white;
         transform: translate(-50%, -50%);
         box-shadow: 0 0 0 3px var(--line);
+        pointer-events: none;
         z-index: 5;
       }
 
@@ -406,19 +408,43 @@
         .color-wheel-container {
           grid-template-columns: 1fr;
         }
-        .color-schemes-wrapper, .wheel-section, .controls-section {
-          order: unset;
+        .wheel-section {
+          order: 1;
+        }
+        .controls-section {
+          order: 2;
+        }
+        .color-schemes-wrapper {
+          order: 3;
         }
         .color-wheel-wrapper {
-          width: 300px;
-          height: 300px;
+          width: min(300px, calc(100vw - 48px));
+          height: min(300px, calc(100vw - 48px));
+        }
+        #color-center {
+          width: 88px;
+          height: 88px;
         }
         .color-preview {
-          width: 150px;
-          height: 150px;
+          width: min(150px, 44vw);
+          height: min(150px, 44vw);
         }
         .color-info-panel, .sliders-section {
           min-width: auto;
+          width: 100%;
+        }
+        .color-value-row {
+          display: grid;
+          grid-template-columns: auto minmax(0, 1fr);
+          gap: 8px 12px;
+        }
+        .color-value {
+          min-width: 0;
+          overflow-wrap: anywhere;
+          text-align: right;
+        }
+        .color-value-row .copy-btn {
+          grid-column: 1 / -1;
           width: 100%;
         }
       }
@@ -882,13 +908,15 @@
 
       // Atualizar a posição do seletor
       function updateSelectorPosition() {
-        const centerX = colorWheel.width / 2;
-        const centerY = colorWheel.height / 2;
-        const radius = colorWheel.width / 2;
+        const rect = colorWheel.getBoundingClientRect();
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const radius = Math.min(rect.width, rect.height) / 2;
         
         // Converter HSL para coordenadas polares
         const angle = (hue / 360) * Math.PI * 2;
-        const satRadius = (saturation / 100) * radius;
+        const selectorRadius = Math.max(0, radius - 10);
+        const satRadius = (saturation / 100) * selectorRadius;
         
         const x = centerX + Math.cos(angle) * satRadius;
         const y = centerY + Math.sin(angle) * satRadius;
@@ -1075,33 +1103,25 @@
       }
 
       // Event listeners para interatividade
-      colorWheel.addEventListener('mousedown', (e) => {
+      colorWheel.addEventListener('pointerdown', (e) => {
         isDragging = true;
+        colorWheel.setPointerCapture?.(e.pointerId);
         updateFromPosition(e);
       });
 
-      document.addEventListener('mousemove', (e) => {
+      colorWheel.addEventListener('pointermove', (e) => {
         if (isDragging) {
+          e.preventDefault();
           updateFromPosition(e);
         }
       });
 
-      document.addEventListener('mouseup', () => {
+      colorWheel.addEventListener('pointerup', (e) => {
         isDragging = false;
+        colorWheel.releasePointerCapture?.(e.pointerId);
       });
 
-      colorWheel.addEventListener('touchstart', (e) => {
-        isDragging = true;
-        updateFromPosition(e.touches[0]);
-      });
-
-      document.addEventListener('touchmove', (e) => {
-        if (isDragging) {
-          updateFromPosition(e.touches[0]);
-        }
-      });
-
-      document.addEventListener('touchend', () => {
+      colorWheel.addEventListener('pointercancel', () => {
         isDragging = false;
       });
 
@@ -1116,7 +1136,7 @@
         // Calcular ângulo (em radianos) e converter para graus
         const angle = Math.atan2(y, x);
         const radius = Math.sqrt(x * x + y * y);
-        const maxRadius = rect.width / 2;
+        const maxRadius = Math.min(rect.width, rect.height) / 2;
         
         let degrees = (angle * 180) / Math.PI;
         if (degrees < 0) {
@@ -1133,6 +1153,8 @@
         updateColorDisplay();
         updateSelectorPosition();
       }
+
+      window.addEventListener('resize', updateSelectorPosition);
 
       // Event listeners para sliders
       hueSlider.addEventListener('input', () => {
