@@ -74,15 +74,39 @@
         gap: 6px;
       }
 
-      .color-input {
+      .color-select-control {
+        position: relative;
+        display: grid;
+        place-items: center;
         width: 100%;
-        padding: 12px;
+        min-height: 44px;
         border: 2px solid var(--line);
         border-radius: 8px;
-        background: var(--soft);
+        background: var(--card);
         color: var(--text);
-        font-family: inherit;
-        font-size: 1rem;
+        font-size: 0.85rem;
+        font-weight: 800;
+        cursor: pointer;
+        overflow: hidden;
+        transition: all 0.2s ease;
+      }
+
+      .color-select-control:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 4px 4px 0 var(--line);
+      }
+
+      .color-input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+      }
+
+      .color-select-label {
+        pointer-events: none;
       }
 
       .color-preview-small {
@@ -265,6 +289,124 @@
         color: var(--muted);
       }
 
+      .palette-library {
+        display: grid;
+        gap: 14px;
+        margin-bottom: 24px;
+        padding-bottom: 24px;
+        border-bottom: 2px solid color-mix(in srgb, var(--line) 22%, transparent);
+      }
+
+      .palette-library-heading {
+        display: grid;
+        gap: 4px;
+      }
+
+      .palette-library-heading h3 {
+        margin: 0;
+        font-size: 1.1rem;
+      }
+
+      .palette-library-heading p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .palette-library-search {
+        width: 100%;
+        min-height: 46px;
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--text);
+        padding: 0 14px;
+      }
+
+      .palette-library-search:focus {
+        outline: 0;
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--indigo) 22%, transparent);
+      }
+
+      .palette-library-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .palette-library-filter {
+        padding: 8px 12px;
+        background: var(--card);
+        color: var(--text);
+        font-size: 0.82rem;
+        font-weight: 800;
+      }
+
+      .palette-library-filter.active {
+        background: var(--indigo);
+        color: #fff;
+      }
+
+      .palette-library-summary {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      .palette-library-results {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+        max-height: 460px;
+        overflow-y: auto;
+        padding: 2px 6px 6px 2px;
+        scrollbar-color: var(--indigo) var(--soft);
+      }
+
+      .palette-library-card {
+        display: grid;
+        gap: 10px;
+        min-width: 0;
+        padding: 12px;
+        background: var(--card);
+        color: var(--text);
+        text-align: left;
+      }
+
+      .palette-library-card strong {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .palette-library-swatches {
+        display: flex;
+        min-height: 42px;
+        overflow: hidden;
+        border: 2px solid var(--line);
+        border-radius: 7px;
+      }
+
+      .palette-library-swatches span {
+        flex: 1;
+      }
+
+      .palette-library-card small {
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      .palette-library-empty {
+        grid-column: 1 / -1;
+        margin: 0;
+        padding: 18px;
+        border: 2px dashed var(--line);
+        border-radius: 8px;
+        color: var(--muted);
+        text-align: center;
+        font-weight: 700;
+      }
+
       @media (max-width: 900px) {
         .page-top-row {
           flex-direction: column;
@@ -273,6 +415,21 @@
       }
 
       @media (max-width: 768px) {
+        .palette-library-results {
+          grid-template-columns: 1fr;
+          max-height: 420px;
+        }
+
+        .palette-library-filters {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+
+        .palette-library-filter {
+          width: 100%;
+          min-height: 44px;
+        }
+
         .color-input-grid {
           grid-template-columns: repeat(3, 1fr);
         }
@@ -328,10 +485,31 @@
           </p>
         </div>
       </div>
-    </main>
 
       <section class="palette-input-section">
         <h2 class="palette-input-title" data-translate="paletteInputTitle">Selecionar Paleta</h2>
+        <div class="palette-library" aria-labelledby="palette-library-title">
+          <div class="palette-library-heading">
+            <h3 id="palette-library-title" data-translate="paletteLibraryTitle">Paletas do site</h3>
+            <p data-translate="paletteLibraryDescription">Pesquise uma paleta pronta ou use suas coleções salvas.</p>
+          </div>
+          <label for="palette-library-search" data-translate="paletteSearchLabel">Pesquisar por nome</label>
+          <input
+            id="palette-library-search"
+            class="palette-library-search"
+            type="search"
+            data-placeholder="paletteSearchPlaceholder"
+            placeholder="Ex.: Tokyo Night"
+            autocomplete="off"
+          />
+          <div class="palette-library-filters" role="group" aria-label="Filtros de paleta">
+            <button class="palette-library-filter active" type="button" data-library-filter="all" data-translate="allPalettesFilter">Todas</button>
+            <button class="palette-library-filter" type="button" data-library-filter="favorites" data-translate="favoritesFilter">Favoritos</button>
+            <button class="palette-library-filter" type="button" data-library-filter="custom" data-translate="customFilter">Minhas Paletas</button>
+          </div>
+          <p id="palette-library-summary" class="palette-library-summary" aria-live="polite"></p>
+          <div id="palette-library-results" class="palette-library-results"></div>
+        </div>
         <div class="color-input-grid" id="color-inputs-container">
           <!-- Inputs de cor serão adicionados dinamicamente -->
         </div>
@@ -472,8 +650,13 @@
       // Configurações de tema e tradução
       const LANGUAGE_KEY = "language";
       const LANGUAGE_SEQUENCE = ["pt", "en", "jp"];
+      const FAVORITES_KEY = "favoritePalettes";
+      const LEGACY_FAVORITES_KEY = "sentiment-favorite-palettes";
+      const CUSTOM_PALETTES_KEY = "customPalettes";
       let translations = {};
       let currentLanguage = "pt";
+      let paletteLibrary = [];
+      let activeLibraryFilter = "all";
 
       // Função para carregar JSON
       async function fetchJson(url) {
@@ -582,6 +765,8 @@
         localStorage.setItem(LANGUAGE_KEY, currentLanguage);
         updateLanguage();
         updateLanguageButton();
+        renderColorInputs();
+        renderPaletteLibrary();
       }
 
       // Função para trocar tema
@@ -600,6 +785,149 @@
       const donateModal = document.getElementById("donate-modal");
       const privacyModal = document.getElementById("privacy-modal");
       const toolsModal = document.getElementById("tools-modal");
+
+      function normalizeLibraryName(value) {
+        return String(value || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .trim();
+      }
+
+      function sanitizeLibraryColors(value) {
+        const rawColors = Array.isArray(value) ? value : value?.colors;
+        if (!Array.isArray(rawColors)) return [];
+        return rawColors
+          .map((color) => String(color).toUpperCase())
+          .filter((color) => /^#[0-9A-F]{6}$/.test(color))
+          .slice(0, 8);
+      }
+
+      function readStoredObject(key) {
+        try {
+          const value = JSON.parse(localStorage.getItem(key) || "{}");
+          return value && typeof value === "object" ? value : {};
+        } catch {
+          return {};
+        }
+      }
+
+      function loadFavoriteNames() {
+        const current = readStoredObject(FAVORITES_KEY);
+        const currentNames = Array.isArray(current)
+          ? current
+          : Object.entries(current).filter(([, enabled]) => enabled).map(([name]) => name);
+
+        let legacyNames = [];
+        try {
+          const legacy = JSON.parse(localStorage.getItem(LEGACY_FAVORITES_KEY) || "[]");
+          if (Array.isArray(legacy)) legacyNames = legacy;
+        } catch {
+          legacyNames = [];
+        }
+
+        return new Set([...currentNames, ...legacyNames].map(normalizeLibraryName));
+      }
+
+      async function loadPaletteLibrary() {
+        const records = new Map();
+        const addPalette = (name, value, source = "catalog") => {
+          const cleanName = String(value?.name || name || "").trim();
+          const cleanColors = sanitizeLibraryColors(value);
+          if (!cleanName || !cleanColors.length) return;
+          records.set(normalizeLibraryName(cleanName), {
+            name: cleanName,
+            colors: cleanColors,
+            source
+          });
+        };
+
+        try {
+          const [legacy, expanded] = await Promise.all([
+            fetchJson("paletas.json"),
+            fetchJson("data/paletas_sentimentos_vibepalette_180.json")
+          ]);
+
+          Object.entries(legacy || {}).forEach(([name, value]) => addPalette(name, value));
+          (Array.isArray(expanded) ? expanded : Object.values(expanded || {}))
+            .forEach((value) => addPalette(value?.name, value));
+        } catch (error) {
+          console.error("Erro ao carregar biblioteca de paletas:", error);
+        }
+
+        Object.entries(readStoredObject(CUSTOM_PALETTES_KEY))
+          .forEach(([name, value]) => addPalette(name, value, "custom"));
+
+        paletteLibrary = [...records.values()].sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+        renderPaletteLibrary();
+      }
+
+      function applyLibraryPalette(palette) {
+        colors = [...palette.colors];
+        currentDaltonism = "normal";
+        renderColorInputs();
+        renderPalette();
+        document.querySelectorAll(".daltonism-btn").forEach((button) => {
+          button.classList.toggle("active", button.dataset.type === "normal");
+        });
+        showToast(t("paletteAppliedToast").replace("{name}", palette.name));
+      }
+
+      function renderPaletteLibrary() {
+        const results = document.getElementById("palette-library-results");
+        const summary = document.getElementById("palette-library-summary");
+        const search = document.getElementById("palette-library-search");
+        if (!results || !summary || !search) return;
+
+        const query = normalizeLibraryName(search.value);
+        const favoriteNames = loadFavoriteNames();
+        const filtered = paletteLibrary.filter((palette) => {
+          const matchesSearch = !query || normalizeLibraryName(palette.name).includes(query);
+          const matchesFilter =
+            activeLibraryFilter === "all" ||
+            (activeLibraryFilter === "custom" && palette.source === "custom") ||
+            (activeLibraryFilter === "favorites" && favoriteNames.has(normalizeLibraryName(palette.name)));
+          return matchesSearch && matchesFilter;
+        });
+
+        const summaryKey = filtered.length === 1 ? "paletteResultSingular" : "paletteResultsCount";
+        summary.textContent = t(summaryKey).replace("{count}", filtered.length);
+        results.innerHTML = "";
+
+        if (!filtered.length) {
+          const empty = document.createElement("p");
+          empty.className = "palette-library-empty";
+          empty.textContent = t("noPaletteLibraryResults");
+          results.appendChild(empty);
+          return;
+        }
+
+        filtered.slice(0, 12).forEach((palette) => {
+          const button = document.createElement("button");
+          button.className = "palette-library-card";
+          button.type = "button";
+          button.setAttribute("aria-label", `${t("usePaletteBtn")}: ${palette.name}`);
+
+          const name = document.createElement("strong");
+          name.textContent = palette.name;
+
+          const swatches = document.createElement("span");
+          swatches.className = "palette-library-swatches";
+          swatches.setAttribute("aria-hidden", "true");
+          palette.colors.forEach((color) => {
+            const swatch = document.createElement("span");
+            swatch.style.backgroundColor = color;
+            swatches.appendChild(swatch);
+          });
+
+          const action = document.createElement("small");
+          action.textContent = t("usePaletteBtn");
+
+          button.append(name, swatches, action);
+          button.addEventListener("click", () => applyLibraryPalette(palette));
+          results.appendChild(button);
+        });
+      }
 
       function openInfoModal(modal) {
         if (!modal || !modalOverlay) return;
@@ -694,22 +1022,32 @@
       function createColorInput(color = '#FFFFFF', index = 0) {
         const wrapper = document.createElement('div');
         wrapper.className = 'color-input-wrapper';
+
+        const control = document.createElement('label');
+        control.className = 'color-select-control';
         
         const input = document.createElement('input');
         input.type = 'color';
         input.value = color;
         input.className = 'color-input';
+        input.id = `daltonism-color-${index}`;
         input.dataset.index = index;
         input.addEventListener('input', (e) => {
           colors[index] = e.target.value;
           renderPalette();
         });
+
+        const label = document.createElement('span');
+        label.className = 'color-select-label';
+        label.textContent = t('selectColorBtn');
         
         const preview = document.createElement('div');
         preview.className = 'color-preview-small';
         preview.style.backgroundColor = color;
         
-        wrapper.appendChild(input);
+        control.appendChild(input);
+        control.appendChild(label);
+        wrapper.appendChild(control);
         wrapper.appendChild(preview);
         
         return wrapper;
@@ -849,6 +1187,7 @@
       async function init() {
         await applyInitialLanguage();
         applyInitialTheme();
+        await loadPaletteLibrary();
         
         // Adicionar event listeners para tema e linguagem
         const themeToggle = document.querySelector("#theme-toggle");
@@ -900,6 +1239,16 @@
         document.getElementById('add-color-btn')?.addEventListener('click', addColor);
         document.getElementById('clear-colors-btn')?.addEventListener('click', clearColors);
         document.getElementById('reset-daltonism')?.addEventListener('click', resetDaltonism);
+        document.getElementById('palette-library-search')?.addEventListener('input', renderPaletteLibrary);
+        document.querySelectorAll('[data-library-filter]').forEach((button) => {
+          button.addEventListener('click', () => {
+            activeLibraryFilter = button.dataset.libraryFilter;
+            document.querySelectorAll('[data-library-filter]').forEach((item) => {
+              item.classList.toggle('active', item === button);
+            });
+            renderPaletteLibrary();
+          });
+        });
         
         updateAddClearButtons();
       }
