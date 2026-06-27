@@ -2252,11 +2252,14 @@ body[data-tool="gradient"] .tool-form-grid {
   grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) minmax(240px, 1fr);
   align-items: start;
   position: relative;
+  min-height: 416px;
 }
 
 body[data-tool="gradient"] .tool-color-list {
   grid-column: 3;
   grid-row: 1 / span 2;
+  min-height: 416px;
+  align-content: start;
 }
 
 body[data-tool="gradient"] .inline-tool-actions {
@@ -2270,20 +2273,47 @@ body[data-tool="gradient"] .inline-tool-actions {
 
 body[data-tool="gradient"] .inline-tool-actions .tool-secondary {
   width: auto;
-  min-height: 38px;
-  padding: 8px 12px;
-  font-size: 0.9rem;
+  min-height: 34px;
+  padding: 6px 9px;
+  font-size: 0.82rem;
+}
+
+body[data-tool="gradient"] .gradient-color-field {
+  grid-template-columns: 20px 72px minmax(0, 1fr);
+  grid-template-areas: "label picker code";
+  align-items: center;
+  gap: 8px;
+}
+
+body[data-tool="gradient"] .gradient-color-field > span {
+  grid-area: label;
+}
+
+body[data-tool="gradient"] .gradient-color-field input[type="color"] {
+  grid-area: picker;
+  min-height: 42px;
+}
+
+body[data-tool="gradient"] .gradient-color-field .color-code-input {
+  grid-area: code;
+  min-height: 42px;
+  margin-top: 0;
 }
 
 @media (max-width: 760px) {
   body[data-tool="gradient"] .tool-form-grid {
     grid-template-columns: 1fr;
+    min-height: 0;
   }
 
   body[data-tool="gradient"] .tool-color-list,
   body[data-tool="gradient"] .inline-tool-actions {
     grid-column: 1;
     grid-row: auto;
+  }
+
+  body[data-tool="gradient"] .tool-color-list {
+    min-height: 0;
   }
 
   body[data-tool="gradient"] .inline-tool-actions {
