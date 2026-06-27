@@ -1383,11 +1383,11 @@ body.dark .highlight,
 
 /* ─── Footer actions layout ─────────────────────────── */
 .footer-actions {
-  display: flex;
+  display: grid;
   flex: 1 1 620px;
-  flex-wrap: wrap;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: flex-end;
+  justify-content: stretch;
   gap: 12px;
   min-width: 0;
 }
@@ -1397,7 +1397,21 @@ body.dark .highlight,
   flex-wrap: wrap;
   align-items: center;
   gap: 12px;
-  margin-right: auto;
+  justify-content: center;
+  grid-column: 2;
+  margin-right: 0;
+  min-width: 0;
+  justify-self: center;
+}
+
+.footer-primary-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  grid-column: 3;
+  justify-self: end;
   min-width: 0;
 }
 
@@ -1409,7 +1423,7 @@ body.dark .highlight,
   padding: 10px 20px;
   border: 1.5px solid var(--indigo);
   border-radius: 8px;
-  background: transparent;
+  background: #FFFFFF;
   color: var(--indigo);
   font-size: inherit;
   font-weight: 700;
@@ -1420,10 +1434,26 @@ body.dark .highlight,
 }
 
 .footer-extra-btn:hover {
-  background: var(--indigo);
-  color: #ffffff;
+  background: #FFFFFF;
+  color: var(--indigo);
   transform: translate(-2px, -2px);
   box-shadow: 4px 4px 0 var(--line);
+}
+
+@media (max-width: 900px) {
+  .footer-actions {
+    grid-template-columns: 1fr;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .footer-secondary-links,
+  .footer-primary-links {
+    grid-column: 1;
+    justify-content: center;
+    justify-self: stretch;
+    width: 100%;
+  }
 }
 
 /* Privacy policy button */
@@ -1877,7 +1907,21 @@ body {
   }
 
   .footer-actions {
+    grid-template-columns: 1fr;
     justify-content: center;
+    width: 100%;
+  }
+
+  .footer-secondary-links {
+    grid-column: 1;
+    width: 100%;
+  }
+
+  .footer-primary-links {
+    grid-column: 1;
+    justify-content: center;
+    justify-self: stretch;
+    width: 100%;
   }
 
   .footer-actions > * {
@@ -2329,6 +2373,13 @@ body {
     width: 100%;
   }
 
+  .tool-footer .footer-primary-links {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    width: 100%;
+  }
+
   .tool-footer .footer-extra-btn {
     width: 100%;
   }
@@ -2350,6 +2401,13 @@ body {
     grid-template-columns: 1fr;
     gap: 10px;
     margin-right: 0;
+    width: 100%;
+  }
+
+  .site-footer .footer-primary-links {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
     width: 100%;
   }
 
