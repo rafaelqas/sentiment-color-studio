@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -607,7 +607,7 @@
         <button class="privacy-btn" type="button" id="open-privacy-modal" data-translate="privacyBtn">
           🔒 Política de Privacidade
         </button>
-      </div>
+      <span class="footer-secondary-links"><a href="https://polymathtools.pages.dev/" target="_blank" rel="noreferrer" class="footer-extra-btn" data-translate="otherProjectsBtn">OUTROS PROJETOS</a><a href="https://msha.ke/rafaelqas#links" target="_blank" rel="noreferrer" class="footer-extra-btn" data-translate="socialLinksBtn">REDES</a></span></div>
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -627,10 +627,7 @@
           <span data-translate="donateKofi">Doar via Ko-fi</span>
         </a>
       </div>
-      <div class="donate-extra-actions">
-        <a href="https://polymathtools.pages.dev/" target="_blank" rel="noreferrer" class="donate-extra-btn" data-translate="otherProjectsBtn">OUTROS PROJETOS</a>
-        <a href="https://msha.ke/rafaelqas#links" target="_blank" rel="noreferrer" class="donate-extra-btn" data-translate="socialLinksBtn">REDES</a>
-      </div>
+
     </div>
 
     <!-- Modal: Política de Privacidade -->
@@ -764,7 +761,7 @@
       function updateLanguage() {
         const langData = translations[currentLanguage];
         if (!langData) return;
-        
+
         document.documentElement.lang = currentLanguage === "jp" ? "ja" : currentLanguage;
         document.title = `${langData.title || 'Roda de Cores'} - Sentiment Color Studio`;
 
@@ -918,15 +915,15 @@
         const centerX = rect.width / 2;
         const centerY = rect.height / 2;
         const radius = Math.min(rect.width, rect.height) / 2;
-        
+
         // Converter HSL para coordenadas polares
         const angle = (hue / 360) * Math.PI * 2;
         const selectorRadius = Math.max(0, radius - 10);
         const satRadius = (saturation / 100) * selectorRadius;
-        
+
         const x = centerX + Math.cos(angle) * satRadius;
         const y = centerY + Math.sin(angle) * satRadius;
-        
+
         colorSelector.style.left = `${x}px`;
         colorSelector.style.top = `${y}px`;
         colorSelector.style.backgroundColor = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
@@ -937,28 +934,28 @@
         const color = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
         colorPreview.style.backgroundColor = color;
         colorCenter.style.backgroundColor = color;
-        
+
         // Atualizar valores HEX
         const rgb = hslToRgb(hue / 360, saturation / 100, lightness / 100);
         const hex = rgbToHex(rgb[0], rgb[1], rgb[2]);
         hexValue.textContent = hex;
-        
+
         // Atualizar valores RGB
         rgbValue.textContent = `rgb(${Math.round(rgb[0])}, ${Math.round(rgb[1])}, ${Math.round(rgb[2])})`;
-        
+
         // Atualizar valores HSL
         hslValue.textContent = `hsl(${Math.round(hue)}, ${Math.round(saturation)}%, ${Math.round(lightness)}%)`;
-        
+
         // Atualizar sliders
         hueSlider.value = hue;
         saturationSlider.value = saturation;
         lightnessSlider.value = lightness;
-        
+
         // Atualizar displays dos sliders
         hueDisplay.textContent = `${Math.round(hue)}°`;
         saturationDisplay.textContent = `${Math.round(saturation)}%`;
         lightnessDisplay.textContent = `${Math.round(lightness)}%`;
-        
+
         // Atualizar esquemas de cores
         updateColorSchemes();
       }
@@ -967,13 +964,13 @@
       function updateColorSchemes() {
         // Complementar (180° oposto)
         complementaryScheme.innerHTML = generateColorSwatch(hue, saturation, lightness, [180]);
-        
+
         // Análoga (±30°)
         analogousScheme.innerHTML = generateColorSwatch(hue, saturation, lightness, [-30, 30]);
-        
+
         // Triádica (±120°)
         triadicScheme.innerHTML = generateColorSwatch(hue, saturation, lightness, [-120, 120]);
-        
+
         // Monocromática (variações de saturação e luminosidade)
         monochromaticScheme.innerHTML = generateMonochromaticSwatches(hue, saturation, lightness);
       }
@@ -1006,7 +1003,7 @@
           { sat: 100, light: 30 },  // Dark
           { sat: 100, light: 10 }   // Shade
         ];
-        
+
         colors.forEach(({ sat, light }) => {
           const color = `hsl(${baseHue}, ${sat}%, ${light}%)`;
           const rgb = hslToRgb(baseHue / 360, sat / 100, light / 100);
@@ -1019,7 +1016,7 @@
       // Funções de conversão de cores
       function hslToRgb(h, s, l) {
         let r, g, b;
-        
+
         if (s === 0) {
           r = g = b = l; // Cinza
         } else {
@@ -1031,14 +1028,14 @@
             if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
             return p;
           };
-          
+
           const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
           const p = 2 * l - q;
           r = hue2rgb(p, q, h + 1/3);
           g = hue2rgb(p, q, h);
           b = hue2rgb(p, q, h - 1/3);
         }
-        
+
         return [r * 255, g * 255, b * 255];
       }
 
@@ -1060,17 +1057,17 @@
         r /= 255;
         g /= 255;
         b /= 255;
-        
+
         const max = Math.max(r, g, b);
         const min = Math.min(r, g, b);
         let h, s, l = (max + min) / 2;
-        
+
         if (max === min) {
           h = s = 0; // Cinza
         } else {
           const d = max - min;
           s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-          
+
           switch (max) {
             case r: h = (g - b) / d + (g < b ? 6 : 0); break;
             case g: h = (b - r) / d + 2; break;
@@ -1078,7 +1075,7 @@
           }
           h *= 60;
         }
-        
+
         return [h, s * 100, l * 100];
       }
 
@@ -1137,25 +1134,25 @@
         const centerY = rect.height / 2;
         const x = e.clientX - rect.left - centerX;
         const y = e.clientY - rect.top - centerY;
-        
+
         // Calcular ângulo e saturação
         // Calcular ângulo (em radianos) e converter para graus
         const angle = Math.atan2(y, x);
         const radius = Math.sqrt(x * x + y * y);
         const maxRadius = Math.min(rect.width, rect.height) / 2;
-        
+
         let degrees = (angle * 180) / Math.PI;
         if (degrees < 0) {
           degrees += 360;
         }
-        
+
         hue = degrees;
-        
+
         saturation = Math.min(100, (radius / maxRadius) * 100);
-        
+
         // A luz é controlada pelo slider ou pela distância do centro
         // Por enquanto, mantemos a luz do slider
-        
+
         updateColorDisplay();
         updateSelectorPosition();
       }
@@ -1198,33 +1195,33 @@
       async function init() {
         await applyInitialLanguage();
         applyInitialTheme();
-        
+
         // Adicionar event listeners
         const themeToggle = document.querySelector("#theme-toggle");
         const languageToggle = document.querySelector("#language-toggle");
-        
+
         if (themeToggle) {
           themeToggle.addEventListener("click", toggleTheme);
         }
-        
+
         if (languageToggle) {
           languageToggle.addEventListener("click", changeLanguage);
         }
-        
+
         // Event listeners para modais
         document.getElementById("open-tools-modal")?.addEventListener("click", () => openInfoModal(toolsModal));
         document.getElementById("open-donate-modal")?.addEventListener("click", () => openInfoModal(donateModal));
         document.getElementById("open-donate-modal-footer")?.addEventListener("click", () => openInfoModal(donateModal));
         document.getElementById("open-privacy-modal")?.addEventListener("click", () => openInfoModal(privacyModal));
-        
+
         // Event listeners para fechar modais
         document.getElementById("close-tools-modal")?.addEventListener("click", closeInfoModals);
         document.getElementById("close-donate-modal")?.addEventListener("click", closeInfoModals);
         document.getElementById("close-privacy-modal")?.addEventListener("click", closeInfoModals);
-        
+
         // Fechar ao clicar no overlay
         modalOverlay?.addEventListener("click", closeInfoModals);
-        
+
         // Fechar com a tecla Escape
         document.addEventListener("keydown", (event) => {
           if (event.key === "Escape") {
@@ -1236,7 +1233,7 @@
             }
           }
         });
-        
+
         // Inicializar roda de cores
         initColorWheel();
         updateColorDisplay();

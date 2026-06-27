@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -142,7 +142,7 @@
       <div class="footer-actions">
         <button class="donate-link" type="button" id="open-donate-modal-footer" data-translate="supportProject">Apoie o Projeto ❤️</button>
         <button class="privacy-btn" type="button" id="open-privacy-modal" data-translate="privacyBtn">🔒 Política de Privacidade</button>
-      </div>
+      <span class="footer-secondary-links"><a href="https://polymathtools.pages.dev/" target="_blank" rel="noreferrer" class="footer-extra-btn" data-translate="otherProjectsBtn">OUTROS PROJETOS</a><a href="https://msha.ke/rafaelqas#links" target="_blank" rel="noreferrer" class="footer-extra-btn" data-translate="socialLinksBtn">REDES</a></span></div>
     </footer>
 
     <!-- Modal: Ferramentas -->
@@ -204,10 +204,7 @@
           <span data-translate="donateKofi">Doar via Ko-fi</span>
         </a>
       </div>
-      <div class="donate-extra-actions">
-        <a href="https://polymathtools.pages.dev/" target="_blank" rel="noreferrer" class="donate-extra-btn" data-translate="otherProjectsBtn">OUTROS PROJETOS</a>
-        <a href="https://msha.ke/rafaelqas#links" target="_blank" rel="noreferrer" class="donate-extra-btn" data-translate="socialLinksBtn">REDES</a>
-      </div>
+
     </div>
 
     <!-- Modal: Política de Privacidade -->
@@ -455,13 +452,13 @@
       document.getElementById("open-donate-modal")?.addEventListener("click", () => openInfoModal(donateModal));
       document.getElementById("open-donate-modal-footer")?.addEventListener("click", () => openInfoModal(donateModal));
       document.getElementById("open-privacy-modal")?.addEventListener("click", () => openInfoModal(privacyModal));
-      
+
       document.getElementById("close-tools-modal")?.addEventListener("click", closeInfoModals);
       document.getElementById("close-donate-modal")?.addEventListener("click", closeInfoModals);
       document.getElementById("close-privacy-modal")?.addEventListener("click", closeInfoModals);
-      
+
       modalOverlay?.addEventListener("click", closeInfoModals);
-      
+
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
           const isInfoModalOpen = donateModal?.classList.contains("active") || 

@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -433,15 +433,15 @@
         .color-input-grid {
           grid-template-columns: repeat(3, 1fr);
         }
-        
+
         .daltonism-buttons {
           grid-template-columns: repeat(2, 1fr);
         }
-        
+
         .palette-display {
           gap: 8px;
         }
-        
+
         .palette-color-display {
           min-width: 80px;
           height: 120px;
@@ -477,7 +477,7 @@
     <main class="daltonism-page">
       <div class="page-top-row">
         <a href="index.html" class="back-link">&#8592; <span data-translate="backToHome">Voltar ao início</span></a>
-        
+
         <div class="daltonism-header">
           <h1 class="daltonism-title" data-translate="daltonismTitle">Simulador de Daltonismo</h1>
           <p class="daltonism-subtitle" data-translate="daltonismSubtitle">
@@ -568,7 +568,7 @@
         <button class="privacy-btn" type="button" id="open-privacy-modal" data-translate="privacyBtn">
           🔒 Política de Privacidade
         </button>
-      </div>
+      <span class="footer-secondary-links"><a href="https://polymathtools.pages.dev/" target="_blank" rel="noreferrer" class="footer-extra-btn" data-translate="otherProjectsBtn">OUTROS PROJETOS</a><a href="https://msha.ke/rafaelqas#links" target="_blank" rel="noreferrer" class="footer-extra-btn" data-translate="socialLinksBtn">REDES</a></span></div>
     </footer>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -632,10 +632,7 @@
           <span data-translate="donateKofi">Doar via Ko-fi</span>
         </a>
       </div>
-      <div class="donate-extra-actions">
-        <a href="https://polymathtools.pages.dev/" target="_blank" rel="noreferrer" class="donate-extra-btn" data-translate="otherProjectsBtn">OUTROS PROJETOS</a>
-        <a href="https://msha.ke/rafaelqas#links" target="_blank" rel="noreferrer" class="donate-extra-btn" data-translate="socialLinksBtn">REDES</a>
-      </div>
+
     </div>
 
     <!-- Modal: Política de Privacidade -->
@@ -729,7 +726,7 @@
       function updateLanguage() {
         const langData = translations[currentLanguage];
         if (!langData) return;
-        
+
         document.documentElement.lang = currentLanguage === "jp" ? "ja" : currentLanguage;
         document.title = `${langData.title || 'Simulador de Daltonismo'} - Sentiment Color Studio`;
 
@@ -995,11 +992,11 @@
         const rNorm = r / 255;
         const gNorm = g / 255;
         const bNorm = b / 255;
-        
+
         const newR = matrix[0][0] * rNorm + matrix[0][1] * gNorm + matrix[0][2] * bNorm;
         const newG = matrix[1][0] * rNorm + matrix[1][1] * gNorm + matrix[1][2] * bNorm;
         const newB = matrix[2][0] * rNorm + matrix[2][1] * gNorm + matrix[2][2] * bNorm;
-        
+
         // Clamp e converter de volta para 0-255
         return [
           Math.round(Math.max(0, Math.min(1, newR)) * 255),
@@ -1031,7 +1028,7 @@
 
         const control = document.createElement('label');
         control.className = 'color-select-control';
-        
+
         const input = document.createElement('input');
         input.type = 'color';
         input.value = color;
@@ -1046,16 +1043,16 @@
         const label = document.createElement('span');
         label.className = 'color-select-label';
         label.textContent = t('selectColorBtn');
-        
+
         const preview = document.createElement('div');
         preview.className = 'color-preview-small';
         preview.style.backgroundColor = color;
-        
+
         control.appendChild(input);
         control.appendChild(label);
         wrapper.appendChild(control);
         wrapper.appendChild(preview);
-        
+
         return wrapper;
       }
 
@@ -1063,11 +1060,11 @@
       function renderColorInputs() {
         const container = document.getElementById('color-inputs-container');
         container.innerHTML = '';
-        
+
         for (let i = 0; i < Math.min(colors.length, 8); i++) {
           container.appendChild(createColorInput(colors[i], i));
         }
-        
+
         updateAddClearButtons();
       }
 
@@ -1075,26 +1072,26 @@
       function renderPalette() {
         const display = document.getElementById('palette-display');
         display.innerHTML = '';
-        
+
         const matrix = DALTONISM_MATRICES[currentDaltonism];
-        
+
         for (let color of colors) {
           const rgb = hexToRgb(color);
           const simulatedRgb = applyDaltonismMatrix(rgb[0], rgb[1], rgb[2], matrix);
           const simulatedHex = rgbToHex(simulatedRgb[0], simulatedRgb[1], simulatedRgb[2]);
-          
+
           const colorElement = document.createElement('div');
           colorElement.className = 'palette-color-display';
           colorElement.style.backgroundColor = `rgb(${simulatedRgb[0]}, ${simulatedRgb[1]}, ${simulatedRgb[2]})`;
-          
+
           const hexLabel = document.createElement('span');
           hexLabel.className = 'color-hex-label';
           hexLabel.textContent = simulatedHex;
-          
+
           colorElement.appendChild(hexLabel);
           display.appendChild(colorElement);
         }
-        
+
         updateColorInputsFromColors();
       }
 
@@ -1132,11 +1129,11 @@
       function updateAddClearButtons() {
         const addBtn = document.getElementById('add-color-btn');
         const clearBtn = document.getElementById('clear-colors-btn');
-        
+
         if (addBtn) {
           addBtn.disabled = colors.length >= 8;
         }
-        
+
         if (clearBtn) {
           clearBtn.disabled = colors.length === 0;
         }
@@ -1146,7 +1143,7 @@
       function applyDaltonism(type) {
         currentDaltonism = type;
         renderPalette();
-        
+
         // Atualizar botões ativos
         document.querySelectorAll('.daltonism-btn').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.type === type);
@@ -1162,7 +1159,7 @@
       function initDaltonismButtons() {
         const container = document.getElementById('daltonism-buttons');
         container.innerHTML = '';
-        
+
         DALTONISM_TYPES.forEach(type => {
           const btn = document.createElement('button');
           btn.className = 'daltonism-btn';
@@ -1194,31 +1191,31 @@
         await applyInitialLanguage();
         applyInitialTheme();
         await loadPaletteLibrary();
-        
+
         // Adicionar event listeners para tema e linguagem
         const themeToggle = document.querySelector("#theme-toggle");
         const languageToggle = document.querySelector("#language-toggle");
-        
+
         if (themeToggle) {
           themeToggle.addEventListener("click", toggleTheme);
         }
-        
+
         if (languageToggle) {
           languageToggle.addEventListener("click", changeLanguage);
         }
-        
+
         // Adicionar event listeners para modais
         document.getElementById("open-tools-modal")?.addEventListener("click", () => openInfoModal(toolsModal));
         document.getElementById("open-donate-modal")?.addEventListener("click", () => openInfoModal(donateModal));
         document.getElementById("open-donate-modal-footer")?.addEventListener("click", () => openInfoModal(donateModal));
         document.getElementById("open-privacy-modal")?.addEventListener("click", () => openInfoModal(privacyModal));
-        
+
         document.getElementById("close-tools-modal")?.addEventListener("click", closeInfoModals);
         document.getElementById("close-donate-modal")?.addEventListener("click", closeInfoModals);
         document.getElementById("close-privacy-modal")?.addEventListener("click", closeInfoModals);
-        
+
         modalOverlay?.addEventListener("click", closeInfoModals);
-        
+
         document.addEventListener("keydown", (event) => {
           if (event.key === "Escape") {
             const isInfoModalOpen = donateModal?.classList.contains("active") || 
@@ -1229,18 +1226,18 @@
             }
           }
         });
-        
+
         // Inicializar botões de daltonismo
         initDaltonismButtons();
-        
+
         // Inicializar com cores padrão se vazio
         if (colors.length === 0) {
           colors = ['#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#FF00FF', '#00FFFF'];
         }
-        
+
         renderColorInputs();
         renderPalette();
-        
+
         // Adicionar event listeners para os botões
         document.getElementById('add-color-btn')?.addEventListener('click', addColor);
         document.getElementById('clear-colors-btn')?.addEventListener('click', clearColors);
@@ -1255,7 +1252,7 @@
             renderPaletteLibrary();
           });
         });
-        
+
         updateAddClearButtons();
       }
 

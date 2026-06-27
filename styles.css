@@ -1384,6 +1384,43 @@ body.dark .highlight,
   gap: 12px;
 }
 
+.footer-secondary-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.footer-extra-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 7px 11px;
+  border: 1px solid color-mix(in srgb, var(--line) 32%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card) 72%, transparent);
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.footer-extra-btn:hover {
+  background: color-mix(in srgb, var(--indigo) 10%, var(--card));
+  border-color: var(--indigo);
+  color: var(--indigo);
+  transform: translateY(-1px);
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--line) 45%, transparent);
+}
+
 /* Privacy policy button */
 .privacy-btn {
   background: transparent;
@@ -1546,38 +1583,6 @@ body.dark .info-modal p {
 
 .donate-kofi {
   background: #ec4899;
-}
-
-.donate-extra-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.donate-extra-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  min-height: 44px;
-  padding: 10px 14px;
-  border: 2px solid var(--line);
-  border-radius: 10px;
-  background: var(--card);
-  color: var(--text);
-  box-shadow: 3px 3px 0 var(--line);
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-align: center;
-  text-decoration: none;
-  transition: all 0.2s ease;
-}
-
-.donate-extra-btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 5px 5px 0 var(--line);
 }
 
 /* Privacy content */
@@ -1874,6 +1879,15 @@ body {
     min-height: 44px;
   }
 
+  .footer-secondary-links {
+    flex: 1 1 100%;
+    min-height: 0;
+  }
+
+  .footer-secondary-links .footer-extra-btn {
+    min-height: 32px;
+  }
+
   .page-top-row {
     gap: 16px !important;
   }
@@ -1910,8 +1924,7 @@ body {
     padding: 18px 14px;
   }
 
-  .donate-options,
-  .donate-extra-actions {
+  .donate-options {
     grid-template-columns: 1fr;
   }
 
@@ -2311,6 +2324,14 @@ body {
   .tool-footer .footer-actions > * {
     width: 100%;
   }
+
+  .tool-footer .footer-secondary-links {
+    width: 100%;
+  }
+
+  .tool-footer .footer-secondary-links > * {
+    width: auto;
+  }
 }
 
 @media (max-width: 420px) {
@@ -2322,6 +2343,10 @@ body {
 
   .site-footer .footer-actions > * {
     width: 100%;
+  }
+
+  .site-footer .footer-secondary-links > * {
+    width: auto;
   }
 
   .generated-palette,
