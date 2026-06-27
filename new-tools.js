@@ -92,7 +92,6 @@ function initGradient() {
   const colorList = document.createElement("div");
   colorList.id = "gradient-colors";
   colorList.className = "tool-color-list";
-  form?.appendChild(colorList);
 
   const colorActions = document.createElement("div");
   colorActions.className = "tool-actions inline-tool-actions";
@@ -101,6 +100,7 @@ function initGradient() {
     <button id="remove-gradient-color" class="tool-secondary" type="button" data-translate="removeGradientColorBtn">${runtime.t("removeGradientColorBtn")}</button>
   `;
   form?.appendChild(colorActions);
+  form?.appendChild(colorList);
 
   const renderColorControls = () => {
     colorList.innerHTML = colors.map((color, index) => `

@@ -2248,6 +2248,49 @@ body {
   margin-top: 0;
 }
 
+body[data-tool="gradient"] .tool-form-grid {
+  grid-template-columns: minmax(180px, 1fr) minmax(180px, 1fr) minmax(240px, 1fr);
+  align-items: start;
+  position: relative;
+}
+
+body[data-tool="gradient"] .tool-color-list {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+body[data-tool="gradient"] .inline-tool-actions {
+  position: absolute;
+  top: 86px;
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+body[data-tool="gradient"] .inline-tool-actions .tool-secondary {
+  width: auto;
+  min-height: 38px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 760px) {
+  body[data-tool="gradient"] .tool-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-tool="gradient"] .tool-color-list,
+  body[data-tool="gradient"] .inline-tool-actions {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  body[data-tool="gradient"] .inline-tool-actions {
+    position: static;
+  }
+}
+
 .tool-field input[type="color"] {
   padding: 4px;
 }
