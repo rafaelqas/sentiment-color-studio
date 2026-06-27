@@ -1282,7 +1282,7 @@
       // Função para copiar cor
       function copyColor(hex) {
         navigator.clipboard.writeText(hex).then(() => {
-          showToast(`${hex} ${getTranslation('toastCopiedWithColor', { color: hex })}`);
+          showToast(getTranslation('toastCopiedWithColor', { color: hex }));
         });
       }
 
@@ -1291,7 +1291,7 @@
         const element = document.getElementById(elementId);
         const text = element.textContent;
         navigator.clipboard.writeText(text).then(() => {
-          showToast(`${text} Copiado!`);
+          showToast(`${getTranslation('toastCopied')}: ${text}`);
         });
       }
 

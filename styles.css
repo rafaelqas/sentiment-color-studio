@@ -2199,6 +2199,55 @@ body {
   padding: 8px 10px;
 }
 
+.color-code-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  margin-top: 8px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "IBM Plex Mono", "Space Grotesk", monospace;
+  font-weight: 700;
+  padding: 8px 10px;
+}
+
+.palette-picker-controls,
+.tool-color-list {
+  display: grid;
+  gap: 10px;
+}
+
+.palette-picker-controls {
+  margin: 8px 0 10px;
+}
+
+.palette-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.palette-filter-btn {
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.palette-filter-btn.active {
+  background: var(--green);
+  color: #fff;
+}
+
+.inline-tool-actions {
+  margin-top: 0;
+}
+
 .tool-field input[type="color"] {
   padding: 4px;
 }

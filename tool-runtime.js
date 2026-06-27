@@ -1,6 +1,8 @@
 const LANGUAGE_KEY = "language";
 const THEME_KEY = "sentiment-theme";
 const CUSTOM_KEY = "customPalettes";
+const FAVORITES_KEY = "favoritePalettes";
+const LEGACY_FAVORITES_KEY = "sentiment-favorite-palettes";
 const LANGUAGES = ["pt", "en", "jp"];
 
 let translations = {};
@@ -19,7 +21,11 @@ const fallback = {
     paletteModeBtn: "Paletas", colorModeBtn: "Cores", paletteOneLabel: "Paleta 1", paletteTwoLabel: "Paleta 2",
     colorOneLabel: "Cor 1", colorTwoLabel: "Cor 2", contrastMetric: "Contraste", temperatureMetric: "Temperatura",
     chartTypeLabel: "Tipo", colorCountLabel: "Cores", uiModeLabel: "Tema", baseColorLabel: "Cor principal",
-    copyCssVariablesBtn: "Copiar CSS Variables", socialStyleLabel: "Estilo", exportPngBtn: "Exportar PNG"
+    copyCssVariablesBtn: "Copiar CSS Variables", socialStyleLabel: "Estilo", exportPngBtn: "Exportar PNG",
+    searchPaletteLabel: "Pesquisar paleta", searchPalettePlaceholder: "Buscar por nome",
+    allPalettesFilter: "Todas", favoritesFilter: "Favoritos", customFilter: "Minhas Paletas",
+    colorCodeLabel: "Código da cor", addGradientColorBtn: "+ Adicionar cor", removeGradientColorBtn: "Remover cor",
+    invalidColorMessage: "Digite uma cor válida, como #4F46E5 ou blue."
   },
   en: {
     toolsBtn: "Tools", backToHome: "Back to home", savePaletteBtn: "Save Palette",
@@ -33,7 +39,11 @@ const fallback = {
     paletteModeBtn: "Palettes", colorModeBtn: "Colors", paletteOneLabel: "Palette 1", paletteTwoLabel: "Palette 2",
     colorOneLabel: "Color 1", colorTwoLabel: "Color 2", contrastMetric: "Contrast", temperatureMetric: "Temperature",
     chartTypeLabel: "Type", colorCountLabel: "Colors", uiModeLabel: "Theme", baseColorLabel: "Primary color",
-    copyCssVariablesBtn: "Copy CSS Variables", socialStyleLabel: "Style", exportPngBtn: "Export PNG"
+    copyCssVariablesBtn: "Copy CSS Variables", socialStyleLabel: "Style", exportPngBtn: "Export PNG",
+    searchPaletteLabel: "Search palette", searchPalettePlaceholder: "Search by name",
+    allPalettesFilter: "All", favoritesFilter: "Favorites", customFilter: "My Palettes",
+    colorCodeLabel: "Color code", addGradientColorBtn: "+ Add color", removeGradientColorBtn: "Remove color",
+    invalidColorMessage: "Enter a valid color, such as #4F46E5 or blue."
   },
   jp: {
     toolsBtn: "ツール", backToHome: "ホームに戻る", savePaletteBtn: "パレットを保存",
@@ -47,7 +57,11 @@ const fallback = {
     paletteModeBtn: "パレット", colorModeBtn: "色", paletteOneLabel: "パレット1", paletteTwoLabel: "パレット2",
     colorOneLabel: "色1", colorTwoLabel: "色2", contrastMetric: "コントラスト", temperatureMetric: "色温度",
     chartTypeLabel: "種類", colorCountLabel: "色数", uiModeLabel: "テーマ", baseColorLabel: "メインカラー",
-    copyCssVariablesBtn: "CSS変数をコピー", socialStyleLabel: "スタイル", exportPngBtn: "PNGを書き出す"
+    copyCssVariablesBtn: "CSS変数をコピー", socialStyleLabel: "スタイル", exportPngBtn: "PNGを書き出す",
+    searchPaletteLabel: "パレット検索", searchPalettePlaceholder: "名前で検索",
+    allPalettesFilter: "すべて", favoritesFilter: "お気に入り", customFilter: "マイパレット",
+    colorCodeLabel: "カラーコード", addGradientColorBtn: "+ 色を追加", removeGradientColorBtn: "色を削除",
+    invalidColorMessage: "有効な色を入力してください。例: #4F46E5 または blue。"
   }
 };
 
@@ -71,6 +85,41 @@ function t(key, params = {}) {
     text = text.replaceAll(`{${name}}`, String(value));
   });
   return text;
+}
+
+function normalizeText(value) {
+  return String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+function tPaletteName(name) {
+  return translations.paletteNames?.[language]?.[name] || name;
+}
+
+function normalizeColorInput(value) {
+  const raw = String(value || "").trim();
+  if (!raw) return null;
+
+  const bareHex = raw.replace(/^#/, "");
+  if (/^[0-9a-fA-F]{3}$/.test(bareHex)) {
+    return `#${bareHex.split("").map((char) => char + char).join("")}`.toUpperCase();
+  }
+  if (/^[0-9a-fA-F]{6}$/.test(bareHex)) return `#${bareHex}`.toUpperCase();
+
+  const parser = document.createElement("canvas").getContext("2d");
+  parser.fillStyle = "#000001";
+  parser.fillStyle = raw;
+  const parsed = parser.fillStyle;
+
+  if (parsed === "#000001" && raw.toLowerCase() !== "#000001") return null;
+  if (/^#[0-9a-fA-F]{6}$/.test(parsed)) return parsed.toUpperCase();
+
+  const rgb = parsed.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+  if (!rgb) return null;
+  return `#${rgb.slice(1, 4).map((channel) => Number(channel).toString(16).padStart(2, "0")).join("")}`.toUpperCase();
 }
 
 function applyLanguage() {
@@ -126,6 +175,29 @@ function loadCustomPalettes() {
   } catch {
     return {};
   }
+}
+
+function loadFavoriteNames() {
+  let current = {};
+  try {
+    current = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "{}");
+  } catch {
+    current = {};
+  }
+
+  const currentNames = Array.isArray(current)
+    ? current
+    : Object.entries(current || {}).filter(([, enabled]) => enabled).map(([name]) => name);
+
+  let legacyNames = [];
+  try {
+    const legacy = JSON.parse(localStorage.getItem(LEGACY_FAVORITES_KEY) || "[]");
+    if (Array.isArray(legacy)) legacyNames = legacy;
+  } catch {
+    legacyNames = [];
+  }
+
+  return new Set([...currentNames, ...legacyNames].map(normalizeText));
 }
 
 function savePalette(name, colors) {
@@ -245,7 +317,8 @@ async function init() {
 
 window.ToolRuntime = {
   t, showToast, copyText, savePalette, loadCustomPalettes, download,
-  paletteCss, paletteSvg, exportPng, get language() { return language; }
+  paletteCss, paletteSvg, exportPng, tPaletteName, normalizeText,
+  normalizeColorInput, loadFavoriteNames, get language() { return language; }
 };
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

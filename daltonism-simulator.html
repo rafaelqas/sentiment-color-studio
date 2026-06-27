@@ -682,6 +682,30 @@
         return translations[currentLanguage]?.[key] || translations.pt?.[key] || key;
       }
 
+      function tPaletteName(name) {
+        return translations.paletteNames?.[currentLanguage]?.[name] || name;
+      }
+
+      function normalizeColorInput(value) {
+        const raw = String(value || "").trim();
+        if (!raw) return null;
+        const bareHex = raw.replace(/^#/, "");
+        if (/^[0-9a-fA-F]{3}$/.test(bareHex)) {
+          return `#${bareHex.split("").map((char) => char + char).join("")}`.toUpperCase();
+        }
+        if (/^[0-9a-fA-F]{6}$/.test(bareHex)) return `#${bareHex}`.toUpperCase();
+
+        const parser = document.createElement("canvas").getContext("2d");
+        parser.fillStyle = "#000001";
+        parser.fillStyle = raw;
+        const parsed = parser.fillStyle;
+        if (parsed === "#000001" && raw.toLowerCase() !== "#000001") return null;
+        if (/^#[0-9a-fA-F]{6}$/.test(parsed)) return parsed.toUpperCase();
+        const rgb = parsed.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+        if (!rgb) return null;
+        return `#${rgb.slice(1, 4).map((channel) => Number(channel).toString(16).padStart(2, "0")).join("")}`.toUpperCase();
+      }
+
       // Função para detectar tema do sistema
       function detectSystemTheme() {
         if (typeof window === 'undefined' || !window.matchMedia) return 'light';
@@ -873,7 +897,7 @@
         document.querySelectorAll(".daltonism-btn").forEach((button) => {
           button.classList.toggle("active", button.dataset.type === "normal");
         });
-        showToast(t("paletteAppliedToast").replace("{name}", palette.name));
+        showToast(t("paletteAppliedToast").replace("{name}", tPaletteName(palette.name)));
       }
 
       function renderPaletteLibrary() {
@@ -909,10 +933,11 @@
           const button = document.createElement("button");
           button.className = "palette-library-card";
           button.type = "button";
-          button.setAttribute("aria-label", `${t("usePaletteBtn")}: ${palette.name}`);
+          const translatedName = tPaletteName(palette.name);
+          button.setAttribute("aria-label", `${t("usePaletteBtn")}: ${translatedName}`);
 
           const name = document.createElement("strong");
-          name.textContent = palette.name;
+          name.textContent = translatedName;
 
           const swatches = document.createElement("span");
           swatches.className = "palette-library-swatches";
@@ -1036,7 +1061,9 @@
         input.id = `daltonism-color-${index}`;
         input.dataset.index = index;
         input.addEventListener('input', (e) => {
-          colors[index] = e.target.value;
+          colors[index] = e.target.value.toUpperCase();
+          hexInput.value = colors[index];
+          preview.style.backgroundColor = colors[index];
           renderPalette();
         });
 
@@ -1048,10 +1075,40 @@
         preview.className = 'color-preview-small';
         preview.style.backgroundColor = color;
 
+        const hexInput = document.createElement('input');
+        hexInput.className = 'color-code-input';
+        hexInput.type = 'text';
+        hexInput.value = color.toUpperCase();
+        hexInput.placeholder = '#FFFFFF';
+        hexInput.autocomplete = 'off';
+        hexInput.spellcheck = false;
+        hexInput.setAttribute('aria-label', t('colorCodeLabel'));
+        const applyTypedColor = () => {
+          const normalized = normalizeColorInput(hexInput.value);
+          if (!normalized) {
+            hexInput.value = colors[index] || color;
+            showToast(t('invalidColorMessage'));
+            return;
+          }
+          colors[index] = normalized;
+          input.value = normalized;
+          hexInput.value = normalized;
+          preview.style.backgroundColor = normalized;
+          renderPalette();
+        };
+        hexInput.addEventListener('change', applyTypedColor);
+        hexInput.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            applyTypedColor();
+          }
+        });
+
         control.appendChild(input);
         control.appendChild(label);
         wrapper.appendChild(control);
         wrapper.appendChild(preview);
+        wrapper.appendChild(hexInput);
 
         return wrapper;
       }

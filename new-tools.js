@@ -29,37 +29,217 @@ const renderStrip = (container, colors, labels = []) => {
   container.querySelectorAll("[data-color]").forEach((button) => button.addEventListener("click", () => runtime.copyText(button.dataset.color)));
 };
 const bindSave = (buttonId, nameId, getColors) => document.querySelector(buttonId)?.addEventListener("click", () => runtime.savePalette(document.querySelector(nameId)?.value || "Minha Paleta", getColors()));
+const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+
+function syncColorCodeInput(colorInput, onChange) {
+  if (!colorInput || colorInput.dataset.codeSynced === "true") return null;
+  colorInput.dataset.codeSynced = "true";
+
+  const codeInput = document.createElement("input");
+  codeInput.className = "color-code-input";
+  codeInput.type = "text";
+  codeInput.value = colorInput.value.toUpperCase();
+  codeInput.maxLength = 24;
+  codeInput.spellcheck = false;
+  codeInput.autocomplete = "off";
+  codeInput.setAttribute("aria-label", runtime.t("colorCodeLabel"));
+  codeInput.placeholder = "#4F46E5";
+
+  colorInput.insertAdjacentElement("afterend", codeInput);
+
+  colorInput.addEventListener("input", () => {
+    codeInput.value = colorInput.value.toUpperCase();
+    onChange?.();
+  });
+
+  const applyTypedColor = () => {
+    const normalized = runtime.normalizeColorInput(codeInput.value);
+    if (!normalized) {
+      codeInput.value = colorInput.value.toUpperCase();
+      runtime.showToast(runtime.t("invalidColorMessage"));
+      return;
+    }
+    colorInput.value = normalized;
+    codeInput.value = normalized;
+    colorInput.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+
+  codeInput.addEventListener("change", applyTypedColor);
+  codeInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      applyTypedColor();
+    }
+  });
+
+  return codeInput;
+}
+
+function enhanceColorInputs(selector, onChange) {
+  inputs(selector).forEach((input) => syncColorCodeInput(input, onChange));
+}
 
 function initGradient() {
   const preview = document.querySelector("#gradient-preview");
   const code = document.querySelector("#gradient-code");
+  const form = document.querySelector(".tool-form-grid");
+  let colors = colorsFrom(".gradient-color").slice(0, 5);
+  if (colors.length < 2) colors = ["#4F46E5", "#10B981"];
+
+  const oldColorInputs = inputs(".gradient-color");
+  oldColorInputs.forEach((input) => input.closest("label")?.remove());
+
+  const colorList = document.createElement("div");
+  colorList.id = "gradient-colors";
+  colorList.className = "tool-color-list";
+  form?.appendChild(colorList);
+
+  const colorActions = document.createElement("div");
+  colorActions.className = "tool-actions inline-tool-actions";
+  colorActions.innerHTML = `
+    <button id="add-gradient-color" class="tool-secondary" type="button" data-translate="addGradientColorBtn">${runtime.t("addGradientColorBtn")}</button>
+    <button id="remove-gradient-color" class="tool-secondary" type="button" data-translate="removeGradientColorBtn">${runtime.t("removeGradientColorBtn")}</button>
+  `;
+  form?.appendChild(colorActions);
+
+  const renderColorControls = () => {
+    colorList.innerHTML = colors.map((color, index) => `
+      <label class="tool-field gradient-color-field">
+        <span>${index + 1}</span>
+        <input class="gradient-color" type="color" value="${color}">
+      </label>
+    `).join("");
+    inputs(".gradient-color").forEach((input, index) => {
+      input.addEventListener("input", () => {
+        colors[index] = input.value.toUpperCase();
+        update();
+      });
+      syncColorCodeInput(input, () => {
+        colors[index] = input.value.toUpperCase();
+        update();
+      });
+    });
+    const addButton = document.querySelector("#add-gradient-color");
+    const removeButton = document.querySelector("#remove-gradient-color");
+    if (addButton) addButton.disabled = colors.length >= 5;
+    if (removeButton) removeButton.disabled = colors.length <= 2;
+  };
+
   const update = () => {
-    const colors = colorsFrom(".gradient-color");
     const type = document.querySelector("#gradient-type").value;
     const direction = document.querySelector("#gradient-direction").value;
     const value = type === "radial" ? `radial-gradient(circle, ${colors.join(", ")})` : `linear-gradient(${direction}, ${colors.join(", ")})`;
     preview.style.background = value;
     code.textContent = `background: ${value};`;
   };
-  document.querySelectorAll(".gradient-color, #gradient-type, #gradient-direction").forEach((item) => item.addEventListener("input", update));
+  document.querySelectorAll("#gradient-type, #gradient-direction").forEach((item) => item.addEventListener("input", update));
+  document.querySelector("#add-gradient-color")?.addEventListener("click", () => {
+    if (colors.length >= 5) return;
+    colors.push("#FFFFFF");
+    renderColorControls();
+    update();
+  });
+  document.querySelector("#remove-gradient-color")?.addEventListener("click", () => {
+    if (colors.length <= 2) return;
+    colors.pop();
+    renderColorControls();
+    update();
+  });
   document.querySelector("#copy-gradient")?.addEventListener("click", () => runtime.copyText(code.textContent));
+  renderColorControls();
   update();
 }
 
 async function initComparator() {
   const data = await Promise.all([fetch("paletas.json").then((r) => r.json()), fetch("data/paletas_sentimentos_vibepalette_180.json").then((r) => r.json())]);
-  const catalog = {};
-  data.forEach((collection) => Object.entries(collection).forEach(([name, value]) => {
-    const colors = Array.isArray(value) ? value : value.colors;
-    if (Array.isArray(colors)) catalog[name] = colors;
-  }));
-  Object.assign(catalog, runtime.loadCustomPalettes());
-  const options = Object.keys(catalog).sort().map((name) => `<option value="${name}">${name}</option>`).join("");
+  const catalog = new Map();
+  const addPalette = (name, value, source = "catalog") => {
+    const cleanName = String(value?.name || name || "").trim();
+    const rawColors = Array.isArray(value) ? value : value?.colors;
+    const colors = Array.isArray(rawColors)
+      ? rawColors.map((color) => String(color).toUpperCase()).filter((color) => /^#[0-9A-F]{6}$/.test(color))
+      : [];
+    if (!cleanName || !colors.length) return;
+    catalog.set(runtime.normalizeText(cleanName), { name: cleanName, displayName: runtime.tPaletteName(cleanName), colors, source });
+  };
+  data.forEach((collection) => {
+    if (Array.isArray(collection)) collection.forEach((value) => addPalette(value?.name, value));
+    else Object.entries(collection || {}).forEach(([name, value]) => addPalette(name, value));
+  });
+  Object.entries(runtime.loadCustomPalettes()).forEach(([name, colors]) => addPalette(name, colors, "custom"));
+
+  const catalogList = () => [...catalog.values()].map((palette) => ({
+    ...palette,
+    displayName: runtime.tPaletteName(palette.name)
+  })).sort((a, b) => a.displayName.localeCompare(b.displayName));
   const selects = inputs(".palette-select");
-  selects.forEach((select) => select.innerHTML = options);
+  const pickerState = selects.map((select, index) => ({ select, index, filter: "all", query: "" }));
+
+  const matchesFilter = (palette, filter) => {
+    if (filter === "custom") return palette.source === "custom";
+    if (filter === "favorites") return runtime.loadFavoriteNames().has(runtime.normalizeText(palette.name));
+    return true;
+  };
+
+  const filteredPalettes = (state) => catalogList().filter((palette) => {
+    const query = runtime.normalizeText(state.query);
+    const matchesSearch = !query || runtime.normalizeText(`${palette.name} ${palette.displayName}`).includes(query);
+    return matchesSearch && matchesFilter(palette, state.filter);
+  });
+
+  const populateSelect = (state, preferredName = state.select.value) => {
+    const palettes = filteredPalettes(state);
+    state.select.innerHTML = palettes.length
+      ? palettes.map((palette) => `<option value="${escapeHtml(palette.name)}">${escapeHtml(palette.displayName)}</option>`).join("")
+      : `<option value="">${escapeHtml(runtime.t("noPaletteLibraryResults"))}</option>`;
+    state.select.disabled = palettes.length === 0;
+    if (preferredName && [...state.select.options].some((option) => option.value === preferredName)) {
+      state.select.value = preferredName;
+    }
+    if (!state.select.value && state.select.options.length) state.select.selectedIndex = 0;
+  };
+
+  const render = () => pickerState.forEach((state) => {
+    const palette = catalog.get(runtime.normalizeText(state.select.value));
+    renderStrip(document.querySelector(`#compare-palette-${state.index + 1}`), palette?.colors || []);
+  });
+
+  pickerState.forEach((state) => {
+    const label = state.select.closest(".tool-field");
+    const controls = document.createElement("div");
+    controls.className = "palette-picker-controls";
+    controls.innerHTML = `
+      <input class="palette-search-input" type="search" data-placeholder="searchPalettePlaceholder" placeholder="${runtime.t("searchPalettePlaceholder")}" aria-label="${runtime.t("searchPaletteLabel")}">
+      <div class="palette-filter-row" role="group" aria-label="${runtime.t("searchPaletteLabel")}">
+        <button class="palette-filter-btn active" type="button" data-filter="all" data-translate="allPalettesFilter">${runtime.t("allPalettesFilter")}</button>
+        <button class="palette-filter-btn" type="button" data-filter="favorites" data-translate="favoritesFilter">${runtime.t("favoritesFilter")}</button>
+        <button class="palette-filter-btn" type="button" data-filter="custom" data-translate="customFilter">${runtime.t("customFilter")}</button>
+      </div>
+    `;
+    label?.insertBefore(controls, state.select);
+
+    controls.querySelector(".palette-search-input")?.addEventListener("input", (event) => {
+      state.query = event.target.value;
+      populateSelect(state);
+      render();
+    });
+    controls.querySelectorAll("[data-filter]").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.filter = button.dataset.filter;
+        controls.querySelectorAll("[data-filter]").forEach((item) => item.classList.toggle("active", item === button));
+        populateSelect(state);
+        render();
+      });
+    });
+    state.select.addEventListener("change", render);
+    populateSelect(state);
+  });
   if (selects[1]) selects[1].selectedIndex = Math.min(1, selects[1].options.length - 1);
-  const render = () => selects.forEach((select, index) => renderStrip(document.querySelector(`#compare-palette-${index + 1}`), catalog[select.value] || []));
-  selects.forEach((select) => select.addEventListener("change", render));
+  window.addEventListener("vibe-language-change", () => {
+    pickerState.forEach((state) => populateSelect(state, state.select.value));
+    render();
+  });
+
   document.querySelectorAll("[data-compare-mode]").forEach((button) => button.addEventListener("click", () => {
     document.querySelectorAll("[data-compare-mode]").forEach((item) => item.classList.toggle("active", item === button));
     document.querySelector("#palette-compare-panel").hidden = button.dataset.compareMode !== "palettes";
@@ -73,14 +253,20 @@ async function initComparator() {
     const avg = hexToRgb(a).map((v, i) => Math.round((v + hexToRgb(b)[i]) / 2));
     document.querySelector("#temperature-value").textContent = avg[0] > avg[2] ? runtime.t("warmLabel") : runtime.t("coolLabel");
   };
-  inputs(".compare-color").forEach((input) => input.addEventListener("input", updateColors));
+  inputs(".compare-color").forEach((input) => {
+    input.addEventListener("input", updateColors);
+    syncColorCodeInput(input, updateColors);
+  });
   bindSave("#save-color-pair", "#color-pair-name", () => colorsFrom(".compare-color"));
   render(); updateColors();
 }
 
 function initCustom() {
   const update = () => renderStrip(document.querySelector("#custom-preview"), colorsFrom(".manual-color"));
-  inputs(".manual-color").forEach((input) => input.addEventListener("input", update));
+  inputs(".manual-color").forEach((input) => {
+    input.addEventListener("input", update);
+    syncColorCodeInput(input, update);
+  });
   bindSave("#save-custom-palette", "#custom-palette-name", () => colorsFrom(".manual-color"));
   update();
 }
@@ -111,6 +297,7 @@ function initUi() {
     document.querySelector("#ui-css").textContent = `:root {\n${roles.map((role, index) => `  --color-${role.toLowerCase()}: ${colors[index]};`).join("\n")}\n}`;
   };
   document.querySelectorAll("#ui-mode, #ui-base").forEach((input) => input.addEventListener("input", generate));
+  syncColorCodeInput(document.querySelector("#ui-base"), generate);
   document.querySelector("#copy-ui-css")?.addEventListener("click", () => runtime.copyText(document.querySelector("#ui-css").textContent));
   bindSave("#save-ui", "#ui-name", () => colors);
   generate();
