@@ -1498,8 +1498,8 @@ body.dark .info-modal p {
 
 /* Donate modal options */
 .donate-options {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-top: 20px;
 }
@@ -1507,9 +1507,10 @@ body.dark .info-modal p {
 .donate-option-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  flex: 1 1 180px;
-  padding: 14px 20px;
+  justify-content: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 13px 16px;
   border-radius: 10px;
   border: 2px solid var(--line);
   font-weight: 700;
@@ -1518,6 +1519,20 @@ body.dark .info-modal p {
   color: #ffffff;
   box-shadow: 3px 3px 0 var(--line);
   transition: all 0.2s ease;
+}
+
+.donate-option-logo {
+  display: block;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  object-fit: contain;
+}
+
+.donate-option-btn span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.15;
 }
 
 .donate-option-btn:hover {
@@ -1531,6 +1546,38 @@ body.dark .info-modal p {
 
 .donate-kofi {
   background: #ec4899;
+}
+
+.donate-extra-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.donate-extra-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 3px 3px 0 var(--line);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.donate-extra-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--line);
 }
 
 /* Privacy content */
@@ -1861,6 +1908,15 @@ body {
     width: calc(100vw - 20px);
     max-height: calc(100dvh - 20px);
     padding: 18px 14px;
+  }
+
+  .donate-options,
+  .donate-extra-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .donate-option-btn {
+    width: 100%;
   }
 
   .converter-page,

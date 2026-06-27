@@ -189,18 +189,28 @@ function exportPng(name, colors) {
 function bindModals() {
   const overlay = document.querySelector("#modal-overlay");
   const toolsModal = document.querySelector("#tools-modal");
-  const open = () => {
-    toolsModal?.classList.add("active");
-    toolsModal?.setAttribute("aria-hidden", "false");
+  const donateModal = document.querySelector("#donate-modal");
+  const openModal = (modal) => {
+    if (!modal) return;
+    modal.classList.add("active");
+    modal.setAttribute("aria-hidden", "false");
     overlay?.classList.add("active");
+    overlay?.setAttribute("aria-hidden", "false");
   };
   const close = () => {
-    toolsModal?.classList.remove("active");
-    toolsModal?.setAttribute("aria-hidden", "true");
+    [toolsModal, donateModal].forEach((modal) => {
+      modal?.classList.remove("active");
+      modal?.setAttribute("aria-hidden", "true");
+    });
     overlay?.classList.remove("active");
+    overlay?.setAttribute("aria-hidden", "true");
   };
-  document.querySelector("#open-tools-modal")?.addEventListener("click", open);
+  document.querySelector("#open-tools-modal")?.addEventListener("click", () => openModal(toolsModal));
+  document.querySelectorAll(".open-donate-modal").forEach((button) => {
+    button.addEventListener("click", () => openModal(donateModal));
+  });
   document.querySelector("#close-tools-modal")?.addEventListener("click", close);
+  document.querySelector("#close-donate-modal")?.addEventListener("click", close);
   overlay?.addEventListener("click", close);
   document.addEventListener("keydown", (event) => event.key === "Escape" && close());
 }
