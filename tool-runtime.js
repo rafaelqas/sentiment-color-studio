@@ -25,7 +25,11 @@ const fallback = {
     searchPaletteLabel: "Pesquisar paleta", searchPalettePlaceholder: "Buscar por nome",
     allPalettesFilter: "Todas", favoritesFilter: "Favoritos", customFilter: "Minhas Paletas",
     colorCodeLabel: "Código da cor", addGradientColorBtn: "+ Adicionar cor", removeGradientColorBtn: "Remover cor",
-    invalidColorMessage: "Digite uma cor válida, como #4F46E5 ou blue."
+    invalidColorMessage: "Digite uma cor válida, como #4F46E5 ou blue.",
+    privacyBtn: "🔒 Política de Privacidade", privacyModalTitle: "Política de Privacidade",
+    privacyModalText1: "Todos os dados do <strong>Sentiment Color Studio</strong> são armazenados <strong>localmente no seu navegador</strong> (usando localStorage).",
+    privacyModalText2: "<strong>Nenhuma informação é enviada para servidores externos</strong> ou compartilhada com terceiros.",
+    privacyModalText3: "As paletas criadas ou favoritadas <strong>ficam salvas apenas no seu dispositivo</strong>."
   },
   en: {
     toolsBtn: "Tools", backToHome: "Back to home", savePaletteBtn: "Save Palette",
@@ -43,7 +47,11 @@ const fallback = {
     searchPaletteLabel: "Search palette", searchPalettePlaceholder: "Search by name",
     allPalettesFilter: "All", favoritesFilter: "Favorites", customFilter: "My Palettes",
     colorCodeLabel: "Color code", addGradientColorBtn: "+ Add color", removeGradientColorBtn: "Remove color",
-    invalidColorMessage: "Enter a valid color, such as #4F46E5 or blue."
+    invalidColorMessage: "Enter a valid color, such as #4F46E5 or blue.",
+    privacyBtn: "🔒 Privacy Policy", privacyModalTitle: "Privacy Policy",
+    privacyModalText1: "All data in <strong>Sentiment Color Studio</strong> is stored <strong>locally in your browser</strong> (using localStorage).",
+    privacyModalText2: "<strong>No information is sent to external servers</strong> or shared with third parties.",
+    privacyModalText3: "The palettes you create or favorite <strong>are saved only on your device</strong>."
   },
   jp: {
     toolsBtn: "ツール", backToHome: "ホームに戻る", savePaletteBtn: "パレットを保存",
@@ -61,7 +69,11 @@ const fallback = {
     searchPaletteLabel: "パレット検索", searchPalettePlaceholder: "名前で検索",
     allPalettesFilter: "すべて", favoritesFilter: "お気に入り", customFilter: "マイパレット",
     colorCodeLabel: "カラーコード", addGradientColorBtn: "+ 色を追加", removeGradientColorBtn: "色を削除",
-    invalidColorMessage: "有効な色を入力してください。例: #4F46E5 または blue。"
+    invalidColorMessage: "有効な色を入力してください。例: #4F46E5 または blue。",
+    privacyBtn: "🔒 プライバシーポリシー", privacyModalTitle: "プライバシーポリシー",
+    privacyModalText1: "<strong>Sentiment Color Studio</strong> のすべてのデータは、localStorageを使用して<strong>ブラウザ内にローカル保存</strong>されます。",
+    privacyModalText2: "<strong>外部サーバーへ情報は送信されず</strong>、第三者と共有されません。",
+    privacyModalText3: "作成またはお気に入り登録したパレットは、<strong>この端末だけに保存</strong>されます。"
   }
 };
 
@@ -262,6 +274,7 @@ function bindModals() {
   const overlay = document.querySelector("#modal-overlay");
   const toolsModal = document.querySelector("#tools-modal");
   const donateModal = document.querySelector("#donate-modal");
+  const privacyModal = document.querySelector("#privacy-modal");
   const openModal = (modal) => {
     if (!modal) return;
     modal.classList.add("active");
@@ -270,7 +283,7 @@ function bindModals() {
     overlay?.setAttribute("aria-hidden", "false");
   };
   const close = () => {
-    [toolsModal, donateModal].forEach((modal) => {
+    [toolsModal, donateModal, privacyModal].forEach((modal) => {
       modal?.classList.remove("active");
       modal?.setAttribute("aria-hidden", "true");
     });
@@ -281,8 +294,12 @@ function bindModals() {
   document.querySelectorAll(".open-donate-modal").forEach((button) => {
     button.addEventListener("click", () => openModal(donateModal));
   });
+  document.querySelectorAll(".open-privacy-modal").forEach((button) => {
+    button.addEventListener("click", () => openModal(privacyModal));
+  });
   document.querySelector("#close-tools-modal")?.addEventListener("click", close);
   document.querySelector("#close-donate-modal")?.addEventListener("click", close);
+  document.querySelector("#close-privacy-modal")?.addEventListener("click", close);
   overlay?.addEventListener("click", close);
   document.addEventListener("keydown", (event) => event.key === "Escape" && close());
 }
