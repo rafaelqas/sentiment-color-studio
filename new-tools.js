@@ -34,6 +34,14 @@ const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => 
 function syncColorCodeInput(colorInput, onChange) {
   if (!colorInput || colorInput.dataset.codeSynced === "true") return null;
   colorInput.dataset.codeSynced = "true";
+  let container = colorInput.parentElement;
+
+  if (!container?.classList.contains("color-code-control") && !container?.classList.contains("tool-field")) {
+    container = document.createElement("label");
+    container.className = "color-code-control";
+    colorInput.parentNode.insertBefore(container, colorInput);
+    container.appendChild(colorInput);
+  }
 
   const codeInput = document.createElement("input");
   codeInput.className = "color-code-input";
@@ -45,7 +53,7 @@ function syncColorCodeInput(colorInput, onChange) {
   codeInput.setAttribute("aria-label", runtime.t("colorCodeLabel"));
   codeInput.placeholder = "#4F46E5";
 
-  colorInput.insertAdjacentElement("afterend", codeInput);
+  container.appendChild(codeInput);
 
   colorInput.addEventListener("input", () => {
     codeInput.value = colorInput.value.toUpperCase();

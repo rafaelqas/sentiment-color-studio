@@ -2213,6 +2213,36 @@ body {
   padding: 8px 10px;
 }
 
+.color-code-control {
+  display: grid;
+  grid-template-columns: 72px minmax(110px, 1fr);
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+}
+
+.color-code-control input[type="color"] {
+  min-height: 42px;
+}
+
+.color-code-control .color-code-input {
+  margin-top: 0;
+}
+
+body[data-tool="custom"] .tool-form-grid {
+  grid-template-columns: repeat(3, minmax(190px, 1fr));
+  margin-top: 14px;
+}
+
+body[data-tool="custom"] .color-code-control {
+  grid-template-columns: 72px 112px;
+  justify-content: start;
+}
+
+body[data-tool="custom"] .color-code-control .color-code-input {
+  width: 112px;
+}
+
 .palette-picker-controls,
 .tool-color-list {
   display: grid;
