@@ -1458,6 +1458,10 @@ body.dark .highlight,
 
 /* Privacy policy button */
 .privacy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   background: transparent;
   color: var(--indigo);
   border: 1.5px solid var(--indigo);
@@ -1902,13 +1906,20 @@ body {
   .site-footer {
     align-items: stretch;
     flex-direction: column;
+    gap: 12px;
     padding: 18px 14px;
     text-align: center;
   }
 
+  .site-footer > p {
+    flex: 0 1 auto;
+  }
+
   .footer-actions {
+    flex: 0 1 auto;
     grid-template-columns: 1fr;
     justify-content: center;
+    gap: 10px;
     width: 100%;
   }
 
@@ -1926,6 +1937,22 @@ body {
 
   .footer-actions > * {
     min-height: 44px;
+  }
+
+  .site-footer .donate-link,
+  .site-footer .privacy-btn,
+  .site-footer .footer-extra-btn {
+    min-height: 44px;
+    width: 100%;
+    line-height: 1.15;
+  }
+
+  .site-footer .donate-link {
+    order: 1;
+  }
+
+  .site-footer .privacy-btn {
+    order: 2;
   }
 
   .page-top-row {
