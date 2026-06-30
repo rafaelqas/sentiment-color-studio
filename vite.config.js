@@ -12,6 +12,10 @@ const copyRuntimeData = () => ({
       copyFile('tools-catalog.js', 'dist/tools-catalog.js'),
       copyFile('tool-runtime.js', 'dist/tool-runtime.js'),
       copyFile('new-tools.js', 'dist/new-tools.js'),
+      copyFile('robots.txt', 'dist/robots.txt'),
+      copyFile('sitemap.xml', 'dist/sitemap.xml'),
+      copyFile('llms.txt', 'dist/llms.txt'),
+      copyFile('logo.svg', 'dist/logo.svg'),
       cp('data', 'dist/data', { recursive: true })
     ])
   }

@@ -1,0 +1,25 @@
+# Sentiment Color Studio
+
+Sentiment Color Studio is a free web app with color tools for artists, designers, creators, UI/UX work, accessibility checks, and data visualization.
+
+Primary URL: https://sentiment-color-studio.pages.dev/
+
+## Main tools
+
+- Free palette generator by emotion and mood.
+- Color converter for HEX, RGB, HSL, and CMYK.
+- Color wheel for complementary, analogous, triadic, and related harmonies.
+- Contrast checker for text, interface colors, and WCAG accessibility decisions.
+- Daltonism simulator for testing accessible palettes under color vision deficiencies.
+- Gradient generator for CSS gradients with 2 to 5 colors.
+- Palette and color comparator.
+- Custom palette creator.
+- Palette generators for maps, charts, UI/UX, and social media.
+
+## Audience
+
+Artists, designers, illustrators, front-end developers, UI/UX designers, content creators, data visualization creators, students, and anyone searching for free color tools.
+
+## Notes
+
+The app runs in the browser and stores user palettes locally when needed.
