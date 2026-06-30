@@ -30,7 +30,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-# Binary files
-copilot.exe
-copilot.exe.old
