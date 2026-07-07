@@ -435,7 +435,19 @@
       kInput.addEventListener('input', () => { updateFromCmyk(); });
 
       // Copy buttons
-      function writeClipboard(text){ navigator.clipboard.writeText(text).then(()=>{ showToast((getTranslation('toastCopied')||'Copiado') + ': ' + text); }); }
+      async function writeClipboard(text){
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const helper = document.createElement('textarea');
+          helper.value = text;
+          document.body.appendChild(helper);
+          helper.select();
+          document.execCommand('copy');
+          helper.remove();
+        }
+        showToast((getTranslation('toastCopied')||'Copiado') + ': ' + text);
+      }
       document.getElementById('copy-hex').addEventListener('click', ()=> writeClipboard(hexInput.value || '')); 
       document.getElementById('copy-rgb').addEventListener('click', ()=> writeClipboard(`rgb(${rInput.value||0}, ${gInput.value||0}, ${bInput.value||0})`)); 
       document.getElementById('copy-hsl').addEventListener('click', ()=> writeClipboard(`hsl(${hInput.value||0}, ${sInput.value||0}%, ${lInput.value||0}%)`)); 

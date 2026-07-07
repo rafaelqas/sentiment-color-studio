@@ -261,9 +261,19 @@
         bgHex.value = h1; textHex.value = h2; bgColor.value = h1; textColor.value = h2; updateAll();
       });
 
-      document.getElementById('copy-ratio').addEventListener('click', ()=>{
+      document.getElementById('copy-ratio').addEventListener('click', async ()=>{
         const text = ratioOutput.textContent || '';
-        navigator.clipboard?.writeText(text).then(()=>{ window.showToast?.(translate('toastCopied', 'Copiado') + ': ' + text); }).catch(()=>{ window.showToast?.(translate('toastCopied', 'Copiado')); });
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const helper = document.createElement('textarea');
+          helper.value = text;
+          document.body.appendChild(helper);
+          helper.select();
+          document.execCommand('copy');
+          helper.remove();
+        }
+        window.showToast?.(translate('toastCopied', 'Copiado') + ': ' + text);
       });
 
       // Init

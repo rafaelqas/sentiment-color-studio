@@ -452,6 +452,7 @@ if (typeof window !== "undefined") {
 function initImageExtractor() {
   const fileInput = document.querySelector("#image-file");
   const countInput = document.querySelector("#image-color-count");
+  const dropZone = document.querySelector(".image-upload-box");
   const preview = document.querySelector("#image-preview");
   const placeholder = document.querySelector("#image-preview-placeholder");
   const palette = document.querySelector("#image-palette");
@@ -474,8 +475,7 @@ function initImageExtractor() {
     render();
   };
 
-  fileInput?.addEventListener("change", () => {
-    const file = fileInput.files?.[0];
+  const loadFile = (file) => {
     if (!file) return;
     if (!file.type.startsWith("image/")) {
       runtime.showToast(runtime.t("imageExtractorInvalidFile"));
@@ -498,6 +498,35 @@ function initImageExtractor() {
       URL.revokeObjectURL(url);
     };
     image.src = url;
+  };
+
+  fileInput?.addEventListener("change", () => {
+    loadFile(fileInput.files?.[0]);
+  });
+
+  ["dragenter", "dragover"].forEach((eventName) => {
+    dropZone?.addEventListener(eventName, (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      dropZone.classList.add("is-drag-over");
+      if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
+    });
+  });
+
+  ["dragleave", "dragend"].forEach((eventName) => {
+    dropZone?.addEventListener(eventName, (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      dropZone.classList.remove("is-drag-over");
+    });
+  });
+
+  dropZone?.addEventListener("drop", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    dropZone.classList.remove("is-drag-over");
+    const droppedFiles = Array.from(event.dataTransfer?.files || []);
+    loadFile(droppedFiles.find((file) => file.type.startsWith("image/")));
   });
 
   countInput?.addEventListener("input", processImage);

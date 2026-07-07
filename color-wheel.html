@@ -1314,19 +1314,30 @@
       }
 
       // Função para copiar cor
-      function copyColor(hex) {
-        navigator.clipboard.writeText(hex).then(() => {
-          showToast(getTranslation('toastCopiedWithColor', { color: hex }));
-        });
+      async function copyColor(hex) {
+        await writeClipboardValue(hex);
+        showToast(getTranslation('toastCopiedWithColor', { color: hex }));
       }
 
       // Função para copiar valor do elemento
-      function copyToClipboard(elementId) {
+      async function copyToClipboard(elementId) {
         const element = document.getElementById(elementId);
         const text = element.textContent;
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(`${getTranslation('toastCopied')}: ${text}`);
-        });
+        await writeClipboardValue(text);
+        showToast(`${getTranslation('toastCopied')}: ${text}`);
+      }
+
+      async function writeClipboardValue(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const helper = document.createElement('textarea');
+          helper.value = text;
+          document.body.appendChild(helper);
+          helper.select();
+          document.execCommand('copy');
+          helper.remove();
+        }
       }
 
       // Função para mostrar toast

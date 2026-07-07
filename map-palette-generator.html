@@ -531,10 +531,18 @@
         URL.revokeObjectURL(url);
       }
 
-      function copyToClipboard(text) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(`${text} ${getTranslation('toastCopied') || 'Copiado!'}`);
-        });
+      async function copyToClipboard(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {
+          const helper = document.createElement('textarea');
+          helper.value = text;
+          document.body.appendChild(helper);
+          helper.select();
+          document.execCommand('copy');
+          helper.remove();
+        }
+        showToast(`${text} ${getTranslation('toastCopied') || 'Copiado!'}`);
       }
 
       function showToast(msg) {

@@ -2309,10 +2309,15 @@ body[data-tool="custom"] .color-code-control .color-code-input {
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.image-upload-box:hover {
+.image-upload-box:hover,
+.image-upload-box.is-drag-over {
   transform: translate(-2px, -2px);
   border-color: var(--indigo);
   box-shadow: 4px 4px 0 var(--line);
+}
+
+.image-upload-box.is-drag-over {
+  background: color-mix(in srgb, var(--indigo) 14%, var(--soft));
 }
 
 .image-upload-icon {
