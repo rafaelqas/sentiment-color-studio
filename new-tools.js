@@ -283,12 +283,48 @@ function rgbToHex([r, g, b]) {
   return `#${[r, g, b].map((value) => Math.max(0, Math.min(255, Math.round(value))).toString(16).padStart(2, "0")).join("")}`.toUpperCase();
 }
 
-function colorDistance(a, b) {
+function srgbToLinear(value) {
+  const channel = value / 255;
+  return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+}
+
+function rgbToLab([r, g, b]) {
+  const red = srgbToLinear(r);
+  const green = srgbToLinear(g);
+  const blue = srgbToLinear(b);
+  const xyz = [
+    (red * 0.4124564 + green * 0.3575761 + blue * 0.1804375) / 0.95047,
+    (red * 0.2126729 + green * 0.7151522 + blue * 0.0721750) / 1.00000,
+    (red * 0.0193339 + green * 0.1191920 + blue * 0.9503041) / 1.08883
+  ].map((value) => value > 0.008856 ? Math.cbrt(value) : (7.787 * value) + (16 / 116));
+  return [
+    (116 * xyz[1]) - 16,
+    500 * (xyz[0] - xyz[1]),
+    200 * (xyz[1] - xyz[2])
+  ];
+}
+
+function labDistance(a, b) {
   return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 }
 
+function rgbChroma([r, g, b]) {
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  return max === 0 ? 0 : (max - min) / max;
+}
+
+function weightedAverageRgb(items) {
+  const total = items.reduce((sum, item) => sum + item.weight, 0) || 1;
+  return [0, 1, 2].map((channel) => items.reduce((sum, item) => sum + item.rgb[channel] * item.weight, 0) / total);
+}
+
+function colorDistance(a, b) {
+  return labDistance(rgbToLab(a), rgbToLab(b));
+}
+
 function extractDominantColors(image, count = 6) {
-  const maxSize = 180;
+  const maxSize = 260;
   const scale = Math.min(1, maxSize / Math.max(image.naturalWidth, image.naturalHeight));
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
@@ -297,41 +333,120 @@ function extractDominantColors(image, count = 6) {
   context.drawImage(image, 0, 0, canvas.width, canvas.height);
   const data = context.getImageData(0, 0, canvas.width, canvas.height).data;
   const buckets = new Map();
+  const pixelStep = Math.max(1, Math.floor((canvas.width * canvas.height) / 18000));
 
-  for (let index = 0; index < data.length; index += 16) {
+  for (let index = 0; index < data.length; index += 4 * pixelStep) {
     const alpha = data[index + 3];
-    if (alpha < 180) continue;
+    if (alpha < 160) continue;
     const rgb = [data[index], data[index + 1], data[index + 2]];
-    const bucket = rgb.map((value) => Math.round(value / 24) * 24);
+    const chroma = rgbChroma(rgb);
+    const lightness = (Math.max(...rgb) + Math.min(...rgb)) / 510;
+    const accentBoost = 1 + chroma * 1.4;
+    const midtoneBoost = 0.72 + (1 - Math.abs(lightness - 0.52)) * 0.34;
+    const weight = (alpha / 255) * accentBoost * midtoneBoost;
+    const bucket = rgb.map((value) => Math.round(value / 14) * 14);
     const key = bucket.join(",");
-    const current = buckets.get(key) || { rgb: [0, 0, 0], count: 0 };
-    current.rgb[0] += rgb[0];
-    current.rgb[1] += rgb[1];
-    current.rgb[2] += rgb[2];
+    const current = buckets.get(key) || { rgb: [0, 0, 0], count: 0, weight: 0 };
+    current.rgb[0] += rgb[0] * weight;
+    current.rgb[1] += rgb[1] * weight;
+    current.rgb[2] += rgb[2] * weight;
     current.count += 1;
+    current.weight += weight;
     buckets.set(key, current);
   }
 
   const candidates = [...buckets.values()]
-    .map((bucket) => ({ rgb: bucket.rgb.map((value) => value / bucket.count), count: bucket.count }))
-    .sort((a, b) => b.count - a.count);
+    .filter((bucket) => bucket.count >= 2)
+    .map((bucket) => {
+      const rgb = bucket.rgb.map((value) => value / bucket.weight);
+      const lab = rgbToLab(rgb);
+      const chroma = Math.hypot(lab[1], lab[2]);
+      return {
+        rgb,
+        lab,
+        count: bucket.count,
+        weight: bucket.weight,
+        score: bucket.weight * (1 + Math.min(chroma, 90) / 90 * 0.75)
+      };
+    })
+    .sort((a, b) => b.score - a.score);
+
+  if (!candidates.length) return [];
+
+  const seedCount = Math.min(candidates.length, Math.max(count * 4, 14));
+  const seeds = [];
+  candidates.forEach((candidate) => {
+    if (seeds.length >= seedCount) return;
+    const minDistance = Math.max(10, 24 - seeds.length * 0.55);
+    if (seeds.every((seed) => labDistance(seed.lab, candidate.lab) >= minDistance)) {
+      seeds.push({ ...candidate });
+    }
+  });
+  candidates.forEach((candidate) => {
+    if (seeds.length < seedCount && !seeds.includes(candidate)) seeds.push({ ...candidate });
+  });
+
+  let clusters = seeds.map((seed) => ({ lab: seed.lab, rgb: seed.rgb, items: [] }));
+  for (let iteration = 0; iteration < 8; iteration += 1) {
+    clusters.forEach((cluster) => { cluster.items = []; });
+    candidates.slice(0, 700).forEach((candidate) => {
+      const nearest = clusters.reduce((best, cluster, index) => {
+        const distance = labDistance(candidate.lab, cluster.lab);
+        return distance < best.distance ? { index, distance } : best;
+      }, { index: 0, distance: Infinity });
+      clusters[nearest.index].items.push(candidate);
+    });
+    clusters = clusters.map((cluster) => {
+      if (!cluster.items.length) return cluster;
+      const rgb = weightedAverageRgb(cluster.items);
+      return { ...cluster, rgb, lab: rgbToLab(rgb) };
+    });
+  }
+
+  const refined = clusters
+    .filter((cluster) => cluster.items.length)
+    .map((cluster) => {
+      const weight = cluster.items.reduce((sum, item) => sum + item.weight, 0);
+      const population = cluster.items.reduce((sum, item) => sum + item.count, 0);
+      const chroma = Math.hypot(cluster.lab[1], cluster.lab[2]);
+      return {
+        rgb: cluster.rgb,
+        lab: cluster.lab,
+        population,
+        weight,
+        score: (weight ** 0.86) * (1 + Math.min(chroma, 95) / 95 * 0.85)
+      };
+    })
+    .sort((a, b) => b.score - a.score);
 
   const selected = [];
-  candidates.forEach((candidate) => {
-    if (selected.length >= count) return;
-    if (selected.every((color) => colorDistance(color.rgb, candidate.rgb) > 34)) {
+  const addDiverseColors = (minDistance) => {
+    refined.forEach((candidate) => {
+      if (selected.length >= count) return;
+      if (selected.some((color) => labDistance(color.lab, candidate.lab) < minDistance)) return;
       selected.push(candidate);
-    }
+    });
+  };
+
+  [18, 15, 12, 9].forEach((distance) => {
+    if (selected.length < count) addDiverseColors(distance);
   });
 
   if (selected.length < count) {
-    candidates.forEach((candidate) => {
+    refined.forEach((candidate) => {
       if (selected.length >= count) return;
       if (!selected.includes(candidate)) selected.push(candidate);
     });
   }
 
-  return selected.slice(0, count).map((item) => rgbToHex(item.rgb));
+  return selected
+    .slice(0, count)
+    .sort((a, b) => a.lab[0] - b.lab[0])
+    .map((item) => rgbToHex(item.rgb));
+}
+
+if (typeof window !== "undefined") {
+  window.extractDominantColors = extractDominantColors;
 }
 
 function initImageExtractor() {
