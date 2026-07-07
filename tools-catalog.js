@@ -7,6 +7,7 @@
     ["map-palette-generator.html", "🗺️", "mapPaletteToolName", "mapPaletteToolDescription", "Paletas para Mapas", "Cores distintas para mapas e infográficos"],
     ["gradient-generator.html", "🌈", "gradientToolName", "gradientToolDescription", "Gerador de Gradientes", "Crie gradientes CSS lineares e radiais"],
     ["palette-comparator.html", "⚖️", "comparatorToolName", "comparatorToolDescription", "Comparador de Paletas e Cores", "Compare paletas ou pares de cores lado a lado"],
+    ["image-color-extractor.html", "IMG", "imageExtractorToolName", "imageExtractorToolDescription", "Extrair Cores de Imagem", "Extraia cores dominantes de uma imagem"],
     ["custom-palette.html", "🧩", "customCreatorToolName", "customCreatorToolDescription", "Criador de Paleta", "Monte e salve uma paleta manualmente"],
     ["chart-palette-generator.html", "📊", "chartToolName", "chartToolDescription", "Paletas para Gráficos", "Gere cores legíveis para barras e linhas"],
     ["ui-palette-generator.html", "🖥️", "uiToolName", "uiToolDescription", "Paletas para UI/UX", "Crie tokens para interfaces claras e escuras"],

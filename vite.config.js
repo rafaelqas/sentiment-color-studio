@@ -37,6 +37,7 @@ export default defineConfig({
         'map-palette-generator': './map-palette-generator.html',
         'gradient-generator': './gradient-generator.html',
         'palette-comparator': './palette-comparator.html',
+        'image-color-extractor': './image-color-extractor.html',
         'custom-palette': './custom-palette.html',
         'chart-palette-generator': './chart-palette-generator.html',
         'ui-palette-generator': './ui-palette-generator.html',

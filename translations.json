@@ -222,7 +222,20 @@
     "searchPalettePlaceholder": "Buscar por nome",
     "colorCodeLabel": "Código da cor",
     "addGradientColorBtn": "+ Adicionar cor",
-    "removeGradientColorBtn": "Remover cor"
+    "removeGradientColorBtn": "Remover cor",
+    "imageExtractorToolName": "Extrair Cores de Imagem",
+    "imageExtractorToolDescription": "Extraia cores dominantes de uma imagem e salve como paleta",
+    "imageExtractorTitle": "Extrair Cores de Imagem",
+    "imageExtractorDescription": "Envie uma imagem e gere uma paleta com as cores dominantes.",
+    "imageUploadLabel": "Enviar imagem",
+    "imageUploadHelp": "PNG, JPG, WebP ou GIF. A análise acontece apenas no seu navegador.",
+    "imageNoFileSelected": "Nenhuma imagem selecionada",
+    "imageColorCountLabel": "Número de cores",
+    "imagePreviewPlaceholder": "A prévia da imagem aparecerá aqui.",
+    "imageExtractedPaletteTitle": "Paleta extraída",
+    "imageExtractorEmptyState": "Envie uma imagem para extrair as cores dominantes.",
+    "imageExtractorInvalidFile": "Envie um arquivo de imagem válido.",
+    "copyPaletteBtn": "Copiar paleta"
   },
   "en": {
     "title": "Turn feelings into colors",
@@ -344,7 +357,7 @@
     "wcagLarge": "Large text",
     "pass": "PASS",
     "fail": "FAIL",
-    "contrastAdvice": "Recommendation: contrast >= 4.5 for normal text, >= 3.0 for large text." ,
+    "contrastAdvice": "Recommendation: contrast >= 4.5 for normal text, >= 3.0 for large text.",
     "daltonismTitle": "Color Blindness Simulator",
     "daltonismSubtitle": "Visualize how people with different types of color blindness see your color palettes.",
     "paletteInputTitle": "Select Palette",
@@ -447,7 +460,20 @@
     "searchPalettePlaceholder": "Search by name",
     "colorCodeLabel": "Color code",
     "addGradientColorBtn": "+ Add color",
-    "removeGradientColorBtn": "Remove color"
+    "removeGradientColorBtn": "Remove color",
+    "imageExtractorToolName": "Image Color Extractor",
+    "imageExtractorToolDescription": "Extract dominant colors from an image and save them as a palette",
+    "imageExtractorTitle": "Image Color Extractor",
+    "imageExtractorDescription": "Upload an image and generate a palette with its dominant colors.",
+    "imageUploadLabel": "Upload image",
+    "imageUploadHelp": "PNG, JPG, WebP or GIF. The analysis runs only in your browser.",
+    "imageNoFileSelected": "No image selected",
+    "imageColorCountLabel": "Number of colors",
+    "imagePreviewPlaceholder": "The image preview will appear here.",
+    "imageExtractedPaletteTitle": "Extracted palette",
+    "imageExtractorEmptyState": "Upload an image to extract dominant colors.",
+    "imageExtractorInvalidFile": "Upload a valid image file.",
+    "copyPaletteBtn": "Copy palette"
   },
   "jp": {
     "title": "感情を色に変える",
@@ -672,9 +698,21 @@
     "searchPalettePlaceholder": "名前で検索",
     "colorCodeLabel": "カラーコード",
     "addGradientColorBtn": "+ 色を追加",
-    "removeGradientColorBtn": "色を削除"
-  }
-,
+    "removeGradientColorBtn": "色を削除",
+    "imageExtractorToolName": "画像から色を抽出",
+    "imageExtractorToolDescription": "画像の主要な色を抽出してパレットとして保存します",
+    "imageExtractorTitle": "画像から色を抽出",
+    "imageExtractorDescription": "画像をアップロードして、主要な色のパレットを生成します。",
+    "imageUploadLabel": "画像をアップロード",
+    "imageUploadHelp": "PNG、JPG、WebP、GIFに対応。解析はブラウザ内だけで行われます。",
+    "imageNoFileSelected": "画像が選択されていません",
+    "imageColorCountLabel": "色の数",
+    "imagePreviewPlaceholder": "画像プレビューがここに表示されます。",
+    "imageExtractedPaletteTitle": "抽出されたパレット",
+    "imageExtractorEmptyState": "画像をアップロードして主要な色を抽出します。",
+    "imageExtractorInvalidFile": "有効な画像ファイルをアップロードしてください。",
+    "copyPaletteBtn": "パレットをコピー"
+  },
   "paletteNames": {
     "en": {
       "Alegria Solar": "Solar Joy",

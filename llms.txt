@@ -13,6 +13,7 @@ Primary URL: https://sentiment-color-studio.pages.dev/
 - Daltonism simulator for testing accessible palettes under color vision deficiencies.
 - Gradient generator for CSS gradients with 2 to 5 colors.
 - Palette and color comparator.
+- Image color extractor for generating dominant color palettes from uploaded images.
 - Custom palette creator.
 - Palette generators for maps, charts, UI/UX, and social media.
 

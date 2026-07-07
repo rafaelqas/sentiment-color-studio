@@ -279,6 +279,118 @@ function initCustom() {
   update();
 }
 
+function rgbToHex([r, g, b]) {
+  return `#${[r, g, b].map((value) => Math.max(0, Math.min(255, Math.round(value))).toString(16).padStart(2, "0")).join("")}`.toUpperCase();
+}
+
+function colorDistance(a, b) {
+  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+}
+
+function extractDominantColors(image, count = 6) {
+  const maxSize = 180;
+  const scale = Math.min(1, maxSize / Math.max(image.naturalWidth, image.naturalHeight));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+  canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  const data = context.getImageData(0, 0, canvas.width, canvas.height).data;
+  const buckets = new Map();
+
+  for (let index = 0; index < data.length; index += 16) {
+    const alpha = data[index + 3];
+    if (alpha < 180) continue;
+    const rgb = [data[index], data[index + 1], data[index + 2]];
+    const bucket = rgb.map((value) => Math.round(value / 24) * 24);
+    const key = bucket.join(",");
+    const current = buckets.get(key) || { rgb: [0, 0, 0], count: 0 };
+    current.rgb[0] += rgb[0];
+    current.rgb[1] += rgb[1];
+    current.rgb[2] += rgb[2];
+    current.count += 1;
+    buckets.set(key, current);
+  }
+
+  const candidates = [...buckets.values()]
+    .map((bucket) => ({ rgb: bucket.rgb.map((value) => value / bucket.count), count: bucket.count }))
+    .sort((a, b) => b.count - a.count);
+
+  const selected = [];
+  candidates.forEach((candidate) => {
+    if (selected.length >= count) return;
+    if (selected.every((color) => colorDistance(color.rgb, candidate.rgb) > 34)) {
+      selected.push(candidate);
+    }
+  });
+
+  if (selected.length < count) {
+    candidates.forEach((candidate) => {
+      if (selected.length >= count) return;
+      if (!selected.includes(candidate)) selected.push(candidate);
+    });
+  }
+
+  return selected.slice(0, count).map((item) => rgbToHex(item.rgb));
+}
+
+function initImageExtractor() {
+  const fileInput = document.querySelector("#image-file");
+  const countInput = document.querySelector("#image-color-count");
+  const preview = document.querySelector("#image-preview");
+  const placeholder = document.querySelector("#image-preview-placeholder");
+  const palette = document.querySelector("#image-palette");
+  const code = document.querySelector("#image-palette-code");
+  const uploadName = document.querySelector("#image-file-name");
+  let colors = [];
+  let currentImage = null;
+  let currentObjectUrl = null;
+
+  const render = () => {
+    renderStrip(palette, colors);
+    code.textContent = colors.length ? colors.join(" ") : runtime.t("imageExtractorEmptyState");
+    document.querySelector("#copy-image-palette").disabled = colors.length === 0;
+    document.querySelector("#save-image-palette").disabled = colors.length === 0;
+  };
+
+  const processImage = () => {
+    if (!currentImage) return;
+    colors = extractDominantColors(currentImage, Number(countInput.value || 6));
+    render();
+  };
+
+  fileInput?.addEventListener("change", () => {
+    const file = fileInput.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      runtime.showToast(runtime.t("imageExtractorInvalidFile"));
+      return;
+    }
+    uploadName.textContent = file.name;
+    if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => {
+      currentObjectUrl = url;
+      currentImage = image;
+      preview.src = url;
+      preview.hidden = false;
+      placeholder.hidden = true;
+      processImage();
+    };
+    image.onerror = () => {
+      runtime.showToast(runtime.t("imageExtractorInvalidFile"));
+      URL.revokeObjectURL(url);
+    };
+    image.src = url;
+  });
+
+  countInput?.addEventListener("input", processImage);
+  document.querySelector("#copy-image-palette")?.addEventListener("click", () => runtime.copyText(colors.join(", ")));
+  bindSave("#save-image-palette", "#image-palette-name", () => colors);
+  render();
+}
+
 function initChart() {
   let colors = [];
   const generate = () => {
@@ -328,5 +440,5 @@ function initSocial() {
 }
 
 window.addEventListener("vibe-runtime-ready", () => {
-  ({ gradient: initGradient, comparator: initComparator, custom: initCustom, chart: initChart, ui: initUi, social: initSocial })[tool]?.();
+  ({ gradient: initGradient, comparator: initComparator, custom: initCustom, imageExtractor: initImageExtractor, chart: initChart, ui: initUi, social: initSocial })[tool]?.();
 });
