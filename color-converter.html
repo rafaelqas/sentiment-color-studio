@@ -161,14 +161,14 @@
           <div style="width:100%;">
             <div class="preview-card inputs-card">
               <h3 style="margin:0 0 8px 0;" data-translate="previewLabel">Pré-visualização</h3>
-              <div id="color-preview" class="color-preview-large" role="img" aria-label="Preview da cor"></div>
+              <div id="color-preview" class="color-preview-large" role="img" data-translate="colorPreviewAria" data-translate-aria="true" aria-label="Prévia da cor"></div>
               <p class="notice" id="preview-values" style="margin-top:8px;">#FFFFFF — rgb(255,255,255) — hsl(0,0%,100%)</p>
               <div style="display:flex;gap:8px;margin-top:8px;">
                 <button id="copy-preview-hex" class="copy-btn" data-translate="copyBtn">Copiar HEX</button>
                 <button id="open-wheel" class="copy-btn" onclick="location.href='color-wheel.html'" data-translate="openWheel">Abrir Roda</button>
               </div>
             </div>
-            <p class="notice" style="margin-top:10px;">Os controles de tema, idioma e modais permanecem funcionando através dos scripts globais.</p>
+            <p class="notice" style="margin-top:10px;" data-translate="converterGlobalControlsNote">Os controles de tema, idioma e modais permanecem funcionando através dos scripts globais.</p>
           </div>
         </aside>
       </div>
@@ -258,6 +258,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="modal-overlay" class="modal-overlay" aria-hidden="true"></div>
 
+<script src="site-shell.js"></script>
 <script type="module" src="data/semantic-map.js"></script>
     <script type="module" src="script.js"></script>
     <script type="module">

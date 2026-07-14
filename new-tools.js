@@ -28,7 +28,7 @@ const renderStrip = (container, colors, labels = []) => {
   container.innerHTML = colors.map((color, index) => `<button class="generated-swatch" style="background:${color}" data-color="${color}" type="button"><span>${labels[index] || color}</span></button>`).join("");
   container.querySelectorAll("[data-color]").forEach((button) => button.addEventListener("click", () => runtime.copyText(button.dataset.color)));
 };
-const bindSave = (buttonId, nameId, getColors) => document.querySelector(buttonId)?.addEventListener("click", () => runtime.savePalette(document.querySelector(nameId)?.value || "Minha Paleta", getColors()));
+const bindSave = (buttonId, nameId, getColors) => document.querySelector(buttonId)?.addEventListener("click", () => runtime.savePalette(document.querySelector(nameId)?.value || runtime.t("defaultCustomPaletteName"), getColors()));
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
 
 function syncColorCodeInput(colorInput, onChange) {
@@ -51,6 +51,8 @@ function syncColorCodeInput(colorInput, onChange) {
   codeInput.spellcheck = false;
   codeInput.autocomplete = "off";
   codeInput.setAttribute("aria-label", runtime.t("colorCodeLabel"));
+  codeInput.dataset.translate = "colorCodeLabel";
+  codeInput.dataset.translateAria = "true";
   codeInput.placeholder = "#4F46E5";
 
   container.appendChild(codeInput);
@@ -217,8 +219,8 @@ async function initComparator() {
     const controls = document.createElement("div");
     controls.className = "palette-picker-controls";
     controls.innerHTML = `
-      <input class="palette-search-input" type="search" data-placeholder="searchPalettePlaceholder" placeholder="${runtime.t("searchPalettePlaceholder")}" aria-label="${runtime.t("searchPaletteLabel")}">
-      <div class="palette-filter-row" role="group" aria-label="${runtime.t("searchPaletteLabel")}">
+      <input class="palette-search-input" type="search" data-placeholder="searchPalettePlaceholder" data-translate="searchPaletteLabel" data-translate-aria="true" placeholder="${runtime.t("searchPalettePlaceholder")}" aria-label="${runtime.t("searchPaletteLabel")}">
+      <div class="palette-filter-row" role="group" data-translate="searchPaletteLabel" data-translate-aria="true" aria-label="${runtime.t("searchPaletteLabel")}">
         <button class="palette-filter-btn active" type="button" data-filter="all" data-translate="allPalettesFilter">${runtime.t("allPalettesFilter")}</button>
         <button class="palette-filter-btn" type="button" data-filter="favorites" data-translate="favoritesFilter">${runtime.t("favoritesFilter")}</button>
         <button class="palette-filter-btn" type="button" data-filter="custom" data-translate="customFilter">${runtime.t("customFilter")}</button>
@@ -551,19 +553,21 @@ function initChart() {
 
 function initUi() {
   let colors = [];
-  const roles = ["Background", "Surface", "Text", "Primary", "Secondary", "Link"];
   const generate = () => {
+    const roleIds = ["background", "surface", "text", "primary", "secondary", "link"];
+    const roles = ["uiRoleBackground", "uiRoleSurface", "uiRoleText", "uiRolePrimary", "uiRoleSecondary", "uiRoleLink"].map((key) => runtime.t(key));
     const dark = document.querySelector("#ui-mode").value === "dark";
     const base = document.querySelector("#ui-base").value;
     const hue = randomHue();
     colors = dark ? ["#101426", "#171D35", "#F2F4FF", base, hsl((hue + 60) % 360, 72, 58), hsl((hue + 180) % 360, 78, 66)] : ["#F8FAFC", "#FFFFFF", "#172033", base, hsl((hue + 60) % 360, 65, 45), hsl((hue + 180) % 360, 70, 42)];
     renderStrip(document.querySelector("#ui-preview"), colors, roles);
-    document.querySelector("#ui-css").textContent = `:root {\n${roles.map((role, index) => `  --color-${role.toLowerCase()}: ${colors[index]};`).join("\n")}\n}`;
+    document.querySelector("#ui-css").textContent = `:root {\n${roleIds.map((role, index) => `  --color-${role}: ${colors[index]};`).join("\n")}\n}`;
   };
   document.querySelectorAll("#ui-mode, #ui-base").forEach((input) => input.addEventListener("input", generate));
   syncColorCodeInput(document.querySelector("#ui-base"), generate);
   document.querySelector("#copy-ui-css")?.addEventListener("click", () => runtime.copyText(document.querySelector("#ui-css").textContent));
   bindSave("#save-ui", "#ui-name", () => colors);
+  window.addEventListener("vibe-language-change", generate);
   generate();
 }
 
@@ -578,7 +582,7 @@ function initSocial() {
     renderStrip(document.querySelector("#social-preview"), colors);
   };
   document.querySelector("#generate-social")?.addEventListener("click", generate);
-  document.querySelector("#export-social-png")?.addEventListener("click", () => runtime.exportPng(document.querySelector("#social-name").value || "Social Palette", colors));
+  document.querySelector("#export-social-png")?.addEventListener("click", () => runtime.exportPng(document.querySelector("#social-name").value || runtime.t("defaultSocialPaletteName"), colors));
   bindSave("#save-social", "#social-name", () => colors);
   generate();
 }

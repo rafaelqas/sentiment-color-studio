@@ -30,6 +30,9 @@
     });
   }
 
+  window.renderVibeTools = renderTools;
+  document.addEventListener("sentiment-shell-ready", renderTools);
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", renderTools);
   } else {

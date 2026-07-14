@@ -288,10 +288,11 @@
       </div>
     </div>
 
+    <script src="site-shell.js"></script>
     <script src="data/semantic-map.js"></script>
     <script>
       const LANGUAGE_KEY = "language";
-      const LANGUAGE_SEQUENCE = ["pt", "en", "jp"];
+      const LANGUAGE_SEQUENCE = window.SentimentShell?.languages || ["pt", "en", "jp"];
       let translations = {};
       let currentLanguage = "pt";
 
@@ -302,7 +303,9 @@
 
       async function loadTranslations() {
         try {
-          translations = await fetchJson("translations.json");
+          translations = window.SentimentShell
+            ? await window.SentimentShell.loadTranslations()
+            : await fetchJson("translations.json");
         } catch (error) {
           console.error("Erro ao carregar traduções:", error);
           translations = {};
@@ -319,11 +322,7 @@
       }
 
       function detectSystemLanguage() {
-        if (typeof navigator === 'undefined' || !navigator.language) return 'pt';
-        const lang = navigator.language.toLowerCase();
-        if (lang.includes('pt') || lang === 'gl') return 'pt';
-        if (lang.includes('ja')) return 'jp';
-        return 'en';
+        return window.SentimentShell?.detectLanguage() || "pt";
       }
 
       function applyInitialTheme() {
@@ -353,6 +352,11 @@
         const langData = translations[currentLanguage];
         if (!langData) return;
 
+        if (window.SentimentShell) {
+          window.SentimentShell.applyTranslations(translations, currentLanguage);
+          return;
+        }
+
         document.documentElement.lang = currentLanguage === "jp" ? "ja" : currentLanguage;
         document.title = `${langData.mapPaletteTitle || 'Gerador de Paleta para Mapas'} - Sentiment Color Studio`;
 
@@ -377,10 +381,9 @@
         languageToggle.textContent = translations[currentLanguage].languageBtn;
       }
 
-      function changeLanguage() {
-        const currentIndex = LANGUAGE_SEQUENCE.indexOf(currentLanguage);
-        const nextIndex = (currentIndex + 1) % LANGUAGE_SEQUENCE.length;
-        currentLanguage = LANGUAGE_SEQUENCE[nextIndex];
+      function setLanguage(nextLanguage) {
+        if (!LANGUAGE_SEQUENCE.includes(nextLanguage)) return;
+        currentLanguage = nextLanguage;
         localStorage.setItem(LANGUAGE_KEY, currentLanguage);
         updateLanguage();
         updateLanguageButton();
@@ -570,6 +573,7 @@
       const donateModal = document.getElementById("donate-modal");
       const privacyModal = document.getElementById("privacy-modal");
       const toolsModal = document.getElementById("tools-modal");
+      const languageModal = document.getElementById("language-modal");
 
       function openInfoModal(modal) {
         if (!modal || !modalOverlay) return;
@@ -580,7 +584,7 @@
       }
 
       function closeInfoModals() {
-        [donateModal, privacyModal, toolsModal].forEach(modal => {
+        [donateModal, privacyModal, toolsModal, languageModal].forEach(modal => {
           if (modal) {
             modal.classList.remove("active");
             modal.setAttribute("aria-hidden", "true");
@@ -597,7 +601,12 @@
         applyInitialTheme();
 
         document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
-        document.getElementById("language-toggle")?.addEventListener("click", changeLanguage);
+        window.SentimentShell?.bindLanguageModal({
+          getLanguage: () => currentLanguage,
+          onSelect: setLanguage,
+          open: openInfoModal,
+          close: closeInfoModals
+        });
         document.getElementById("open-tools-modal")?.addEventListener("click", () => openInfoModal(toolsModal));
         document.getElementById("open-donate-modal")?.addEventListener("click", () => openInfoModal(donateModal));
         document.getElementById("open-donate-modal-footer")?.addEventListener("click", () => openInfoModal(donateModal));
@@ -609,7 +618,7 @@
 
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape") {
-            if ([donateModal, privacyModal, toolsModal].some(m => m?.classList.contains("active"))) {
+            if ([donateModal, privacyModal, toolsModal, languageModal].some(m => m?.classList.contains("active"))) {
               closeInfoModals();
             }
           }

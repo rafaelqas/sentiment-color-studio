@@ -3,11 +3,11 @@ const THEME_KEY = "sentiment-theme";
 const CUSTOM_KEY = "customPalettes";
 const FAVORITES_KEY = "favoritePalettes";
 const LEGACY_FAVORITES_KEY = "sentiment-favorite-palettes";
-const LANGUAGES = ["pt", "en", "jp"];
-const LANGUAGE_OPTIONS = {
-  pt: { flagLabel: "Brasil", nativeName: "Português" },
-  en: { flagLabel: "United States", nativeName: "English" },
-  jp: { flagLabel: "日本", nativeName: "日本語" }
+const LANGUAGES = window.SentimentShell?.languages || ["pt", "en", "jp"];
+const LANGUAGE_OPTIONS = window.SentimentShell?.languageOptions || {
+  pt: { flagLabel: "Brasil", nativeName: "Português", htmlLang: "pt-BR" },
+  en: { flagLabel: "United States", nativeName: "English", htmlLang: "en" },
+  jp: { flagLabel: "日本", nativeName: "日本語", htmlLang: "ja" }
 };
 
 let translations = {};
@@ -110,12 +110,7 @@ const fallback = {
 };
 
 function detectLanguage() {
-  const saved = localStorage.getItem(LANGUAGE_KEY);
-  if (LANGUAGES.includes(saved)) return saved;
-  const browserLanguage = navigator.language.toLowerCase();
-  if (browserLanguage.startsWith("ja")) return "jp";
-  if (browserLanguage.startsWith("pt")) return "pt";
-  return "en";
+  return window.SentimentShell?.detectLanguage() || "pt";
 }
 
 function detectTheme() {
@@ -140,7 +135,7 @@ function normalizeText(value) {
 }
 
 function tPaletteName(name) {
-  return translations.paletteNames?.[language]?.[name] || name;
+  return name;
 }
 
 function normalizeColorInput(value) {
@@ -167,7 +162,13 @@ function normalizeColorInput(value) {
 }
 
 function applyLanguage() {
-  document.documentElement.lang = language === "jp" ? "ja" : language;
+  if (window.SentimentShell) {
+    window.SentimentShell.applyTranslations(translations, language);
+    updateLanguageModalState();
+    return;
+  }
+
+  document.documentElement.lang = LANGUAGE_OPTIONS[language]?.htmlLang || language;
   document.querySelectorAll("[data-translate]").forEach((element) => {
     const value = t(element.dataset.translate);
     if (value === element.dataset.translate) return;
@@ -356,13 +357,13 @@ function ensureLanguageModal() {
   modal.innerHTML = `
     <button id="close-language-modal" class="info-modal-close" type="button" aria-label="Fechar modal">×</button>
     <h2 data-translate="languageModalTitle">${t("languageModalTitle")}</h2>
-    <div class="language-options" role="list">
+    <div class="language-options">
       ${LANGUAGES.map((code) => {
         const option = LANGUAGE_OPTIONS[code];
-        return `<button class="language-option" type="button" data-language-option="${code}" role="listitem">
+        return `<button class="language-option" type="button" data-language-option="${code}">
           <span class="language-option-flag language-flag language-flag-${code}" aria-hidden="true"></span>
           <span class="sr-only">${option.flagLabel}</span>
-          <span class="language-option-name" lang="${code === "jp" ? "ja" : code}">${option.nativeName}</span>
+          <span class="language-option-name" lang="${option.htmlLang || code}">${option.nativeName}</span>
           <span class="language-option-check" aria-hidden="true">✓</span>
         </button>`;
       }).join("")}
@@ -392,7 +393,9 @@ function setLanguage(nextLanguage) {
 async function init() {
   language = detectLanguage();
   try {
-    translations = await fetch("translations.json").then((response) => response.json());
+    translations = window.SentimentShell
+      ? await window.SentimentShell.loadTranslations()
+      : await fetch("translations.json").then((response) => response.json());
   } catch {
     translations = fallback;
   }

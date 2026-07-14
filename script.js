@@ -74,11 +74,11 @@ const FAVORITES_KEY = "favoritePalettes";
 const LEGACY_FAVORITES_KEY = "sentiment-favorite-palettes";
 const CUSTOM_PALETTES_KEY = "customPalettes";
 const LANGUAGE_KEY = "language";
-const LANGUAGE_SEQUENCE = ["pt", "en", "jp"];
-const LANGUAGE_OPTIONS = {
-  pt: { flagLabel: "Brasil", nativeName: "Português" },
-  en: { flagLabel: "United States", nativeName: "English" },
-  jp: { flagLabel: "日本", nativeName: "日本語" }
+const LANGUAGE_SEQUENCE = window.SentimentShell?.languages || ["pt", "en", "jp"];
+const LANGUAGE_OPTIONS = window.SentimentShell?.languageOptions || {
+  pt: { flagLabel: "Brasil", nativeName: "Português", htmlLang: "pt-BR" },
+  en: { flagLabel: "United States", nativeName: "English", htmlLang: "en" },
+  jp: { flagLabel: "日本", nativeName: "日本語", htmlLang: "ja" }
 };
 const NO_RESULTS_MESSAGE = null;
 const SEARCH_MIN_SCORE = 22;
@@ -87,6 +87,7 @@ const SEMANTIC_CONFIG = window.VIBEPALETTE_SEMANTIC || {};
 const EXTERNAL_SEMANTIC_RELATIONS = SEMANTIC_CONFIG.relations || {};
 const SEMANTIC_FAMILIES = SEMANTIC_CONFIG.families || {};
 const SEMANTIC_EXPRESSIONS = SEMANTIC_CONFIG.expressions || [];
+const LOCALIZED_SEARCH_ALIASES = window.VIBEPALETTE_SEARCH_ALIASES || {};
 const RELATION_TYPE_WEIGHTS = {
   direct: 0.78,
   synonym: 0.78,
@@ -198,6 +199,7 @@ let customPalettes = {};
 let editingPaletteName = "";
 let activePaletteView = "all";
 let translations = {};
+let paletteVocabulary = {};
 let currentLanguage = "pt";
 let visiblePalettes = 12;
 const palettesPerLoad = 12;
@@ -278,12 +280,7 @@ function applyInitialTheme() {
 }
 
 function detectSystemLanguage() {
-  if (typeof navigator === 'undefined' || !navigator.language) return 'pt';
-  
-  const lang = navigator.language.toLowerCase();
-  if (lang.includes('pt') || lang === 'gl') return 'pt';
-  if (lang.includes('ja')) return 'jp';
-  return 'en';
+  return window.SentimentShell?.detectLanguage() || "pt";
 }
 
 function applyInitialLanguage() {
@@ -293,6 +290,7 @@ function applyInitialLanguage() {
   } else {
     currentLanguage = detectSystemLanguage();
   }
+  window.currentLanguage = currentLanguage;
   updateLanguage();
   updateLanguageButton();
 }
@@ -335,6 +333,7 @@ async function init() {
   const isPaletteStudioPage = Boolean(searchInput && palettesContainer && popularCount);
   if (!isPaletteStudioPage) return;
 
+  paletteVocabulary = await (window.SentimentShell?.loadPaletteVocabulary(currentLanguage) || Promise.resolve({}));
   customPalettes = loadCustomPalettes();
   palettes = await loadPalettes();
   searchIndex = buildSearchIndex(palettes);
@@ -455,8 +454,9 @@ async function fetchJson(path) {
 
 async function loadTranslations() {
   try {
-    translations = await fetchJson("translations.json");
-    console.log("Traduções carregadas:", translations);
+    translations = window.SentimentShell
+      ? await window.SentimentShell.loadTranslations()
+      : await fetchJson("translations.json");
   } catch (error) {
     console.error("Erro ao carregar traduções:", error);
     translations = {};
@@ -480,23 +480,32 @@ function changeLanguage() {
   setLanguage(LANGUAGE_SEQUENCE[nextIndex]);
 }
 
-function setLanguage(nextLanguage) {
+async function setLanguage(nextLanguage) {
   if (!LANGUAGE_SEQUENCE.includes(nextLanguage)) return;
   currentLanguage = nextLanguage;
+  window.currentLanguage = currentLanguage;
   localStorage.setItem(LANGUAGE_KEY, currentLanguage);
   updateLanguage();
   updateLanguageButton();
   updateLanguageModalState();
-  rerenderLocalizedContent();
   window.dispatchEvent(new CustomEvent("vibe-language-change", { detail: currentLanguage }));
-  console.log("Idioma alterado para:", currentLanguage);
+  if (searchInput && palettesContainer) {
+    paletteVocabulary = await (window.SentimentShell?.loadPaletteVocabulary(currentLanguage) || Promise.resolve({}));
+    searchIndex = buildSearchIndex(palettes);
+  }
+  rerenderLocalizedContent();
 }
 
 function updateLanguage() {
   const langData = translations[currentLanguage];
   if (!langData) return;
 
-  document.documentElement.lang = currentLanguage === "jp" ? "ja" : currentLanguage;
+  if (window.SentimentShell) {
+    window.SentimentShell.applyTranslations(translations, currentLanguage);
+    return;
+  }
+
+  document.documentElement.lang = LANGUAGE_OPTIONS[currentLanguage]?.htmlLang || currentLanguage;
   document.title = `${langData.title} - Sentiment Color Studio`;
 
   document.querySelectorAll("[data-translate]").forEach((element) => {
@@ -548,13 +557,13 @@ function ensureLanguageModal() {
   modal.innerHTML = `
     <button id="close-language-modal" class="info-modal-close" type="button" aria-label="Fechar modal">×</button>
     <h2 data-translate="languageModalTitle">${t("languageModalTitle")}</h2>
-    <div class="language-options" role="list">
+    <div class="language-options">
       ${LANGUAGE_SEQUENCE.map((code) => {
         const option = LANGUAGE_OPTIONS[code];
-        return `<button class="language-option" type="button" data-language-option="${code}" role="listitem">
+        return `<button class="language-option" type="button" data-language-option="${code}">
           <span class="language-option-flag language-flag language-flag-${code}" aria-hidden="true"></span>
           <span class="sr-only">${option.flagLabel}</span>
-          <span class="language-option-name" lang="${code === "jp" ? "ja" : code}">${option.nativeName}</span>
+          <span class="language-option-name" lang="${option.htmlLang || code}">${option.nativeName}</span>
           <span class="language-option-check" aria-hidden="true">✓</span>
         </button>`;
       }).join("")}
@@ -587,14 +596,9 @@ function rerenderLocalizedContent() {
   applySavedTheme();
 }
 
-/**
- * Translates a palette name from Portuguese to the current language.
- * Only names registered in translations.paletteNames will be translated.
- * Names in other languages (e.g. "Tokyo Night", "Dreamcore") are returned as-is.
- */
+// Palette names are proper names and stay unchanged in every interface language.
 function tPaletteName(name) {
-  if (currentLanguage === "pt") return name;
-  return translations.paletteNames?.[currentLanguage]?.[name] ?? name;
+  return name;
 }
 
 function normalizePaletteCollection(data, source = "catalog") {
@@ -708,16 +712,21 @@ function mergeSemanticRelations(...maps) {
 function buildSearchIndex(catalog) {
   return Object.entries(catalog).map(([name, palette]) => {
     const colorNames = [...new Set(palette.colors.flatMap(getApproximateColorNames))];
+    const localizedTags = palette.tags.map(localizePaletteText);
     const fieldText = {
       name,
-      category: palette.category,
-      tags: palette.tags.join(" "),
+      category: `${palette.category} ${localizePaletteText(palette.category)}`,
+      tags: `${palette.tags.join(" ")} ${localizedTags.join(" ")}`,
       colors: `${palette.colors.join(" ")} ${colorNames.join(" ")}`,
       metadata: [
         palette.suggestedUse,
+        localizePaletteText(palette.suggestedUse),
         palette.temperature,
+        localizePaletteText(palette.temperature),
         palette.contrast,
+        localizePaletteText(palette.contrast),
         palette.mood,
+        localizePaletteText(palette.mood),
         Object.values(palette.metadata || {}).filter((value) => typeof value === "string").join(" ")
       ].join(" ")
     };
@@ -786,6 +795,21 @@ function createSearchQuery(term) {
     addExpandedTerm(expanded, termToken, termToken, false, "direct", 1);
     getRelatedTerms(termToken).forEach((relation) => {
       addExpandedTerm(expanded, relation.term, termToken, true, relation.type, relation.weightScale);
+    });
+  });
+
+  const localizedAliases = LOCALIZED_SEARCH_ALIASES[currentLanguage] || {};
+  Object.entries(localizedAliases).forEach(([localizedTerm, canonicalTerms]) => {
+    const normalizedAlias = normalizeSearchText(localizedTerm);
+    const matches = normalizedAlias.includes(" ")
+      ? normalizedTerm.includes(normalizedAlias)
+      : tokens.includes(normalizedAlias);
+    if (!matches) return;
+    canonicalTerms.forEach((canonicalTerm) => {
+      addExpandedTerm(expanded, canonicalTerm, localizedTerm, true, "synonym", 1);
+      getRelatedTerms(canonicalTerm).forEach((relation) => {
+        addExpandedTerm(expanded, relation.term, localizedTerm, true, relation.type, relation.weightScale);
+      });
     });
   });
 
@@ -1080,7 +1104,7 @@ function normalizeSearchText(value) {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/&/g, " e ")
-    .replace(/[^a-z0-9#]+/g, " ")
+    .replace(/[^\p{L}\p{N}#]+/gu, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -1346,9 +1370,9 @@ function createPaletteCard(name, colors, reasons = []) {
     : "";
   const tagList = palette.tags
     .slice(0, 4)
-    .map((tag) => `<span>${escapeHtml(tag)}</span>`)
+    .map((tag) => `<span>${escapeHtml(localizePaletteText(tag))}</span>`)
     .join("");
-  const swatches = paletteColors.map((color) => `<span style="background:${color}" aria-label="Cor ${color}"></span>`).join("");
+  const swatches = paletteColors.map((color) => `<span style="background:${color}" aria-label="${escapeAttribute(t("colorCodeLabel"))} ${color}"></span>`).join("");
   const colorRows = paletteColors
     .map(
       (color) => `
@@ -1380,7 +1404,7 @@ function createPaletteCard(name, colors, reasons = []) {
           aria-pressed="${isFavorite(palette.name)}"
         >
           <span class="icon" aria-hidden="true">&#10084;&#65039;</span>
-          <span class="text">${currentLanguage === "jp" ? "お気" : "Fav"}</span>
+          <span class="text">${escapeHtml(t("favoriteBtn"))}</span>
         </button>
         <button
           class="action-btn editar edit-btn"
@@ -1390,7 +1414,7 @@ function createPaletteCard(name, colors, reasons = []) {
           data-palette-name="${escapeAttribute(palette.name)}"
         >
           <span class="icon" aria-hidden="true">&#9999;&#65039;</span>
-          <span class="text">${currentLanguage === "jp" ? "編" : "Edit"}</span>
+          <span class="text">${escapeHtml(t("editBtn"))}</span>
         </button>
         <button
           class="action-btn compartilhar share-btn"
@@ -1401,7 +1425,7 @@ function createPaletteCard(name, colors, reasons = []) {
           data-palette-colors="${escapeAttribute(paletteColors.join(" "))}"
         >
           <span class="icon" aria-hidden="true">&#128228;</span>
-          <span class="text">${currentLanguage === "jp" ? "共" : "Comp"}</span>
+          <span class="text">${escapeHtml(t("shareBtn"))}</span>
         </button>
         <button
           class="action-btn css-vars-btn"
@@ -1423,7 +1447,7 @@ function createPaletteCard(name, colors, reasons = []) {
           data-palette-colors="${escapeAttribute(paletteColors.join(" "))}"
         >
           <span class="icon" aria-hidden="true">↓</span>
-          <span class="text">Export</span>
+          <span class="text">${escapeHtml(t("exportBtn"))}</span>
         </button>
       </div>
     </article>
@@ -1432,11 +1456,11 @@ function createPaletteCard(name, colors, reasons = []) {
 
 function createPaletteMetadata(palette) {
   const items = [
-    palette.category ? `<strong>${escapeHtml(palette.category)}</strong>` : "",
-    palette.mood ? escapeHtml(palette.mood) : "",
-    palette.temperature ? `Temperatura: ${escapeHtml(palette.temperature)}` : "",
-    palette.contrast ? `Contraste: ${escapeHtml(palette.contrast)}` : "",
-    palette.suggestedUse ? `Uso: ${escapeHtml(palette.suggestedUse)}` : ""
+    palette.category ? `<strong>${escapeHtml(localizePaletteText(palette.category))}</strong>` : "",
+    palette.mood ? escapeHtml(localizePaletteText(palette.mood)) : "",
+    palette.temperature ? `${escapeHtml(t("temperatureMetric"))}: ${escapeHtml(localizePaletteText(palette.temperature))}` : "",
+    palette.contrast ? `${escapeHtml(t("contrastMetric"))}: ${escapeHtml(localizePaletteText(palette.contrast))}` : "",
+    palette.suggestedUse ? `${escapeHtml(t("metadataUseLabel"))}: ${escapeHtml(localizePaletteText(palette.suggestedUse))}` : ""
   ].filter(Boolean);
 
   if (!items.length) return "";
@@ -1467,6 +1491,11 @@ function bindPaletteCardButtons(container) {
   container.querySelectorAll(".export-btn").forEach((button) => {
     button.addEventListener("click", () => openExportModal(button.dataset.paletteName, button.dataset.paletteColors.split(" ")));
   });
+}
+
+function localizePaletteText(value) {
+  if (!value || currentLanguage === "pt") return value || "";
+  return paletteVocabulary[value] || value;
 }
 
 async function copyHex(hex) {
@@ -1605,7 +1634,10 @@ function exportPalette(format) {
 }
 
 function sharePalette(name, colors) {
-  const text = `Acabei de gerar essa paleta no Sentiment Color Studio: ${name} + ${colors} #Design #Cores`;
+  const colorText = Array.isArray(colors) ? colors.join(" ") : String(colors || "");
+  const text = t("sharePaletteText")
+    .replace("{name}", name)
+    .replace("{colors}", colorText);
   const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`;
   window.open(url, "_blank", "noopener,noreferrer");
 }

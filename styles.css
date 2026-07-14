@@ -184,6 +184,10 @@ button:hover,
   font-size: 0.9em;
 }
 
+.header-donate-icon {
+  display: none;
+}
+
 .icon-btn {
    width: 46px;
    height: 46px;
@@ -1574,13 +1578,18 @@ body.dark .info-modal p {
 
 #language-modal.info-modal,
 .language-modal {
-  width: min(440px, calc(100vw - 40px));
+  width: min(620px, calc(100vw - 40px));
+  max-height: min(760px, calc(100vh - 40px));
 }
 
 .language-options {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-top: 18px;
+  max-height: min(610px, calc(100vh - 160px));
+  padding: 2px 6px 6px 2px;
+  overflow-y: auto;
 }
 
 .language-option {
@@ -1688,6 +1697,39 @@ body.dark .info-modal p {
   transform: translate(-50%, -50%);
 }
 
+.language-flag-es {
+  background: linear-gradient(to bottom, #aa151b 0 25%, #f1bf00 25% 75%, #aa151b 75%);
+}
+
+.language-flag-fr {
+  background: linear-gradient(to right, #002654 0 33.333%, #ffffff 33.333% 66.666%, #ed2939 66.666%);
+}
+
+.language-flag-de {
+  background: linear-gradient(to bottom, #111111 0 33.333%, #dd0000 33.333% 66.666%, #ffce00 66.666%);
+}
+
+.language-flag-it {
+  background: linear-gradient(to right, #009246 0 33.333%, #ffffff 33.333% 66.666%, #ce2b37 66.666%);
+}
+
+.language-flag-ko {
+  background:
+    radial-gradient(circle at 53% 44%, #cd2e3a 0 4px, transparent 4.5px),
+    radial-gradient(circle at 47% 56%, #0047a0 0 4px, transparent 4.5px),
+    linear-gradient(145deg, transparent 44%, #111111 44% 48%, transparent 48% 52%, #111111 52% 56%, transparent 56%) 2px 2px / 9px 8px no-repeat,
+    linear-gradient(145deg, transparent 44%, #111111 44% 48%, transparent 48% 52%, #111111 52% 56%, transparent 56%) 23px 14px / 9px 8px no-repeat,
+    #ffffff;
+}
+
+.language-flag-ru {
+  background: linear-gradient(to bottom, #ffffff 0 33.333%, #0039a6 33.333% 66.666%, #d52b1e 66.666%);
+}
+
+.language-flag-nl {
+  background: linear-gradient(to bottom, #ae1c28 0 33.333%, #ffffff 33.333% 66.666%, #21468b 66.666%);
+}
+
 .language-option-name {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -1718,6 +1760,24 @@ body.dark .language-option {
 
 body.dark .language-option.active {
   background: color-mix(in srgb, var(--indigo) 22%, #111827);
+}
+
+@media (max-width: 560px) {
+  #language-modal.info-modal,
+  .language-modal {
+    width: min(440px, calc(100vw - 24px));
+    max-height: calc(100vh - 24px);
+  }
+
+  .language-options {
+    grid-template-columns: 1fr;
+    max-height: calc(100vh - 142px);
+  }
+
+  .language-option {
+    min-height: 52px;
+    padding-block: 9px;
+  }
 }
 
 /* Donate modal options */
@@ -2017,7 +2077,7 @@ body {
 
   .header-actions {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) 42px auto 42px;
     gap: 7px;
     width: 100%;
     max-width: none;
@@ -2038,6 +2098,33 @@ body {
     width: 100%;
     padding: 8px 9px;
     font-size: 0.76rem;
+    white-space: nowrap;
+  }
+
+  .header-actions .header-donate {
+    width: 42px;
+    padding: 0;
+  }
+
+  .header-donate-label {
+    display: none;
+  }
+
+  .header-donate-icon {
+    display: inline;
+    font-size: 1rem;
+  }
+
+  .palette-actions .action-btn {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+
+  .palette-actions .action-btn .text {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
   }
 
@@ -2630,6 +2717,7 @@ body[data-tool="gradient"] .gradient-color-field .color-code-input {
   body[data-tool="gradient"] .tool-form-grid {
     grid-template-columns: 1fr;
     min-height: 0;
+    min-width: 0;
   }
 
   body[data-tool="gradient"] .tool-color-list,
@@ -2639,11 +2727,27 @@ body[data-tool="gradient"] .gradient-color-field .color-code-input {
   }
 
   body[data-tool="gradient"] .tool-color-list {
+    grid-template-columns: 1fr;
+    justify-content: stretch;
+    width: 100%;
     min-height: 0;
+  }
+
+  body[data-tool="gradient"] .gradient-color-field {
+    grid-template-columns: 18px 64px minmax(0, 1fr);
+    width: 100%;
+  }
+
+  body[data-tool="gradient"] .gradient-color-field .color-code-input {
+    width: 100%;
   }
 
   body[data-tool="gradient"] .inline-tool-actions {
     position: static;
+  }
+
+  body[data-tool="custom"] .tool-form-grid {
+    grid-template-columns: 1fr;
   }
 }
 

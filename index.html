@@ -159,7 +159,7 @@
       <section class="hero">
         <div class="hero-inner">
           <p class="eyebrow" data-translate="heroEyebrow">Cores que sentem com você</p>
-          <h1 data-translate="subtitle">Transforme uma <span class="highlight">vibe</span> em cores.</h1>
+          <h1 data-translate="subtitle" data-translate-html="true">Transforme uma <span class="highlight">vibe</span> em cores.</h1>
           <p class="hero-copy" data-translate="heroDescription">
             Busque sentimentos, lugares, épocas ou estéticas e encontre paletas prontas para
             interfaces, marcas, posts e experimentos visuais.
@@ -192,7 +192,7 @@
               <button class="filter-btn hidden" id="save-surprise-btn" type="button" data-translate="saveSurpriseBtn">Salvar surpresa</button>
             </div>
           </form>
-          <div class="feature-notes" aria-label="Recursos disponíveis">
+          <div class="feature-notes" data-translate="featureNotesAria" data-translate-aria="true" aria-label="Recursos disponíveis">
             <span data-translate="featureFavorites">Favoritos</span>
             <span data-translate="featureShare">Compartilhamento</span>
             <span data-translate="featureCopy">Cópia de HEX</span>
@@ -247,7 +247,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <div id="edit-modal" class="modal-backdrop" aria-hidden="true">
       <div class="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
-        <h2 id="edit-modal-title">Editar Paleta</h2>
+        <h2 id="edit-modal-title" data-translate="editModalTitle">Editar Paleta</h2>
         <label class="modal-field" for="edit-palette-name">
           <span data-translate="paletteNameLabel">Nome da paleta</span>
           <input id="edit-palette-name" type="text" />
@@ -260,7 +260,7 @@
         </div>
       </div>
     </div>
-    <button id="scroll-to-top-btn" class="scroll-to-top-btn" type="button" aria-label="Voltar ao topo">
+    <button id="scroll-to-top-btn" class="scroll-to-top-btn" type="button" data-translate="scrollToTopAria" data-translate-aria="true" aria-label="Voltar ao topo">
       <span aria-hidden="true">↑</span>
     </button>
 
@@ -313,7 +313,7 @@
 
     <!-- Modal: Exportar paleta -->
     <div id="export-modal" class="info-modal" role="dialog" aria-modal="true" aria-labelledby="export-modal-title" aria-hidden="true">
-      <button class="info-modal-close" type="button" id="close-export-modal" aria-label="Fechar modal">×</button>
+      <button class="info-modal-close" type="button" id="close-export-modal" data-translate="closeModalAria" data-translate-aria="true" aria-label="Fechar modal">×</button>
       <h2 id="export-modal-title" data-translate="exportPaletteTitle">Exportar paleta</h2>
       <p id="export-palette-name"></p>
       <div class="export-options">
@@ -352,7 +352,9 @@
         <p data-translate="privacyModalText3">As paletas criadas ou favoritadas <strong>ficam salvas apenas no seu dispositivo</strong>.</p>
       </div>
     </div>
+    <script src="site-shell.js"></script>
     <script type="module" src="data/semantic-map.js"></script>
+    <script src="data/search-locales.js"></script>
     <script src="tools-catalog.js"></script>
     <script type="module" src="script.js"></script>
   </body>

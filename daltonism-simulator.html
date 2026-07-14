@@ -536,7 +536,7 @@
             placeholder="Ex.: Tokyo Night"
             autocomplete="off"
           />
-          <div class="palette-library-filters" role="group" aria-label="Filtros de paleta">
+          <div class="palette-library-filters" role="group" data-translate="paletteFiltersAria" data-translate-aria="true" aria-label="Filtros de paleta">
             <button class="palette-library-filter active" type="button" data-library-filter="all" data-translate="allPalettesFilter">Todas</button>
             <button class="palette-library-filter" type="button" data-library-filter="favorites" data-translate="favoritesFilter">Favoritos</button>
             <button class="palette-library-filter" type="button" data-library-filter="custom" data-translate="customFilter">Minhas Paletas</button>
@@ -683,10 +683,11 @@
     <!-- Overlay compartilhado para todos os modais -->
     <div id="modal-overlay" class="modal-overlay" aria-hidden="true"></div>
 
+    <script src="site-shell.js"></script>
     <script>
       // Configurações de tema e tradução
       const LANGUAGE_KEY = "language";
-      const LANGUAGE_SEQUENCE = ["pt", "en", "jp"];
+      const LANGUAGE_SEQUENCE = window.SentimentShell?.languages || ["pt", "en", "jp"];
       const FAVORITES_KEY = "favoritePalettes";
       const LEGACY_FAVORITES_KEY = "sentiment-favorite-palettes";
       const CUSTOM_PALETTES_KEY = "customPalettes";
@@ -704,7 +705,9 @@
       // Função para carregar traduções
       async function loadTranslations() {
         try {
-          translations = await fetchJson("translations.json");
+          translations = window.SentimentShell
+            ? await window.SentimentShell.loadTranslations()
+            : await fetchJson("translations.json");
         } catch (error) {
           console.error("Erro ao carregar traduções:", error);
           translations = {};
@@ -717,7 +720,7 @@
       }
 
       function tPaletteName(name) {
-        return translations.paletteNames?.[currentLanguage]?.[name] || name;
+        return name;
       }
 
       function normalizeColorInput(value) {
@@ -748,11 +751,7 @@
 
       // Função para detectar linguagem do sistema
       function detectSystemLanguage() {
-        if (typeof navigator === 'undefined' || !navigator.language) return 'pt';
-        const lang = navigator.language.toLowerCase();
-        if (lang.includes('pt') || lang === 'gl') return 'pt';
-        if (lang.includes('ja')) return 'jp';
-        return 'en';
+        return window.SentimentShell?.detectLanguage() || "pt";
       }
 
       // Função para aplicar tema inicial
@@ -784,6 +783,11 @@
       function updateLanguage() {
         const langData = translations[currentLanguage];
         if (!langData) return;
+
+        if (window.SentimentShell) {
+          window.SentimentShell.applyTranslations(translations, currentLanguage);
+          return;
+        }
 
         document.documentElement.lang = currentLanguage === "jp" ? "ja" : currentLanguage;
         document.title = `${langData.title || 'Simulador de Daltonismo'} - Sentiment Color Studio`;
@@ -819,10 +823,9 @@
       }
 
       // Função para trocar linguagem
-      function changeLanguage() {
-        const currentIndex = LANGUAGE_SEQUENCE.indexOf(currentLanguage);
-        const nextIndex = (currentIndex + 1) % LANGUAGE_SEQUENCE.length;
-        currentLanguage = LANGUAGE_SEQUENCE[nextIndex];
+      function setLanguage(nextLanguage) {
+        if (!LANGUAGE_SEQUENCE.includes(nextLanguage)) return;
+        currentLanguage = nextLanguage;
         localStorage.setItem(LANGUAGE_KEY, currentLanguage);
         updateLanguage();
         updateLanguageButton();
@@ -846,6 +849,7 @@
       const donateModal = document.getElementById("donate-modal");
       const privacyModal = document.getElementById("privacy-modal");
       const toolsModal = document.getElementById("tools-modal");
+      const languageModal = document.getElementById("language-modal");
 
       function normalizeLibraryName(value) {
         return String(value || "")
@@ -1011,6 +1015,10 @@
         if (toolsModal) {
           toolsModal.classList.remove("active");
           toolsModal.setAttribute("aria-hidden", "true");
+        }
+        if (languageModal) {
+          languageModal.classList.remove("active");
+          languageModal.setAttribute("aria-hidden", "true");
         }
         if (modalOverlay) {
           modalOverlay.classList.remove("active");
@@ -1291,9 +1299,12 @@
           themeToggle.addEventListener("click", toggleTheme);
         }
 
-        if (languageToggle) {
-          languageToggle.addEventListener("click", changeLanguage);
-        }
+        window.SentimentShell?.bindLanguageModal({
+          getLanguage: () => currentLanguage,
+          onSelect: setLanguage,
+          open: openInfoModal,
+          close: closeInfoModals
+        });
 
         // Adicionar event listeners para modais
         document.getElementById("open-tools-modal")?.addEventListener("click", () => openInfoModal(toolsModal));
@@ -1311,7 +1322,8 @@
           if (event.key === "Escape") {
             const isInfoModalOpen = donateModal?.classList.contains("active") || 
                                       privacyModal?.classList.contains("active") || 
-                                      toolsModal?.classList.contains("active");
+                                      toolsModal?.classList.contains("active") ||
+                                      languageModal?.classList.contains("active");
             if (isInfoModalOpen) {
               closeInfoModals();
             }

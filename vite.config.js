@@ -9,6 +9,8 @@ const copyRuntimeData = () => ({
     await Promise.all([
       copyFile('paletas.json', 'dist/paletas.json'),
       copyFile('translations.json', 'dist/translations.json'),
+      copyFile('translations-extra.json', 'dist/translations-extra.json'),
+      copyFile('site-shell.js', 'dist/site-shell.js'),
       copyFile('tools-catalog.js', 'dist/tools-catalog.js'),
       copyFile('tool-runtime.js', 'dist/tool-runtime.js'),
       copyFile('new-tools.js', 'dist/new-tools.js'),
@@ -16,7 +18,9 @@ const copyRuntimeData = () => ({
       copyFile('sitemap.xml', 'dist/sitemap.xml'),
       copyFile('llms.txt', 'dist/llms.txt'),
       copyFile('logo.svg', 'dist/logo.svg'),
-      cp('data', 'dist/data', { recursive: true })
+      cp('data', 'dist/data', { recursive: true }),
+      cp('locales', 'dist/locales', { recursive: true }),
+      cp('assets', 'dist/assets', { recursive: true })
     ])
   }
 })
