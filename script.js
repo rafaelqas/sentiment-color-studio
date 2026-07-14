@@ -75,6 +75,11 @@ const LEGACY_FAVORITES_KEY = "sentiment-favorite-palettes";
 const CUSTOM_PALETTES_KEY = "customPalettes";
 const LANGUAGE_KEY = "language";
 const LANGUAGE_SEQUENCE = ["pt", "en", "jp"];
+const LANGUAGE_OPTIONS = {
+  pt: { flagLabel: "Brasil", nativeName: "Português" },
+  en: { flagLabel: "United States", nativeName: "English" },
+  jp: { flagLabel: "日本", nativeName: "日本語" }
+};
 const NO_RESULTS_MESSAGE = null;
 const SEARCH_MIN_SCORE = 22;
 
@@ -164,17 +169,20 @@ const UI_FALLBACK = {
   pt: {
     surpriseBtn: "Surpreenda-me", saveSurpriseBtn: "Salvar surpresa", surpriseResult: "Uma paleta aleatória para desbloquear novas ideias.",
     copyCssVariablesBtn: "Copiar CSS Variables", exportBtn: "Exportar", exportPaletteTitle: "Exportar paleta",
-    toastCssCopied: "CSS Variables copiadas!", toastExported: "Paleta exportada!"
+    toastCssCopied: "CSS Variables copiadas!", toastExported: "Paleta exportada!",
+    languageModalTitle: "Escolha o idioma"
   },
   en: {
     surpriseBtn: "Surprise me", saveSurpriseBtn: "Save surprise", surpriseResult: "A random palette to spark new ideas.",
     copyCssVariablesBtn: "Copy CSS Variables", exportBtn: "Export", exportPaletteTitle: "Export palette",
-    toastCssCopied: "CSS Variables copied!", toastExported: "Palette exported!"
+    toastCssCopied: "CSS Variables copied!", toastExported: "Palette exported!",
+    languageModalTitle: "Choose language"
   },
   jp: {
     surpriseBtn: "おまかせ", saveSurpriseBtn: "保存", surpriseResult: "新しいアイデアのためのランダムパレット。",
     copyCssVariablesBtn: "CSS変数をコピー", exportBtn: "書き出し", exportPaletteTitle: "パレットを書き出す",
-    toastCssCopied: "CSS変数をコピーしました！", toastExported: "パレットを書き出しました！"
+    toastCssCopied: "CSS変数をコピーしました！", toastExported: "パレットを書き出しました！",
+    languageModalTitle: "言語を選択"
   }
 };
 
@@ -322,7 +330,7 @@ async function init() {
   applyInitialLanguage();
   applyInitialTheme();
   themeToggle?.addEventListener("click", toggleTheme);
-  languageToggle?.addEventListener("click", changeLanguage);
+  setupLanguageModal();
 
   const isPaletteStudioPage = Boolean(searchInput && palettesContainer && popularCount);
   if (!isPaletteStudioPage) return;
@@ -469,11 +477,18 @@ function changeLanguage() {
   console.log("Trocando idioma para:", currentLanguage);
   const currentIndex = LANGUAGE_SEQUENCE.indexOf(currentLanguage);
   const nextIndex = (currentIndex + 1) % LANGUAGE_SEQUENCE.length;
-  currentLanguage = LANGUAGE_SEQUENCE[nextIndex];
+  setLanguage(LANGUAGE_SEQUENCE[nextIndex]);
+}
+
+function setLanguage(nextLanguage) {
+  if (!LANGUAGE_SEQUENCE.includes(nextLanguage)) return;
+  currentLanguage = nextLanguage;
   localStorage.setItem(LANGUAGE_KEY, currentLanguage);
   updateLanguage();
   updateLanguageButton();
+  updateLanguageModalState();
   rerenderLocalizedContent();
+  window.dispatchEvent(new CustomEvent("vibe-language-change", { detail: currentLanguage }));
   console.log("Idioma alterado para:", currentLanguage);
 }
 
@@ -509,6 +524,53 @@ function updateLanguageButton() {
   const lt = document.querySelector('#language-toggle');
   if (!lt || !translations[currentLanguage]) return;
   lt.textContent = translations[currentLanguage].languageBtn;
+}
+
+function setupLanguageModal() {
+  const modal = ensureLanguageModal();
+  languageToggle?.addEventListener("click", () => openInfoModal(modal));
+  modal?.querySelector("#close-language-modal")?.addEventListener("click", closeInfoModals);
+  modal?.querySelectorAll("[data-language-option]").forEach((button) => {
+    button.addEventListener("click", () => {
+      setLanguage(button.dataset.languageOption);
+      closeInfoModals();
+    });
+  });
+}
+
+function ensureLanguageModal() {
+  let modal = document.querySelector("#language-modal");
+  if (modal) return modal;
+  modal = document.createElement("div");
+  modal.id = "language-modal";
+  modal.className = "info-modal language-modal";
+  modal.setAttribute("aria-hidden", "true");
+  modal.innerHTML = `
+    <button id="close-language-modal" class="info-modal-close" type="button" aria-label="Fechar modal">×</button>
+    <h2 data-translate="languageModalTitle">${t("languageModalTitle")}</h2>
+    <div class="language-options" role="list">
+      ${LANGUAGE_SEQUENCE.map((code) => {
+        const option = LANGUAGE_OPTIONS[code];
+        return `<button class="language-option" type="button" data-language-option="${code}" role="listitem">
+          <span class="language-option-flag language-flag language-flag-${code}" aria-hidden="true"></span>
+          <span class="sr-only">${option.flagLabel}</span>
+          <span class="language-option-name" lang="${code === "jp" ? "ja" : code}">${option.nativeName}</span>
+          <span class="language-option-check" aria-hidden="true">✓</span>
+        </button>`;
+      }).join("")}
+    </div>
+  `;
+  document.body.appendChild(modal);
+  updateLanguageModalState();
+  return modal;
+}
+
+function updateLanguageModalState() {
+  document.querySelectorAll("[data-language-option]").forEach((button) => {
+    const selected = button.dataset.languageOption === currentLanguage;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", selected ? "true" : "false");
+  });
 }
 
 function rerenderLocalizedContent() {
@@ -1831,6 +1893,11 @@ function closeInfoModals() {
     toolsModal.classList.remove("active");
     toolsModal.setAttribute("aria-hidden", "true");
   }
+  const languageModal = document.getElementById("language-modal");
+  if (languageModal) {
+    languageModal.classList.remove("active");
+    languageModal.setAttribute("aria-hidden", "true");
+  }
   if (exportModal) {
     exportModal.classList.remove("active");
     exportModal.setAttribute("aria-hidden", "true");
@@ -1858,7 +1925,8 @@ modalOverlay?.addEventListener("click", closeInfoModals);
 // Close on Escape key (already handled partly in handleAutocompleteKeydown, adding global listener for info modals)
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
-    const isInfoModalOpen = donateModal?.classList.contains("active") || privacyModal?.classList.contains("active") || toolsModal?.classList.contains("active") || exportModal?.classList.contains("active");
+    const languageModal = document.getElementById("language-modal");
+    const isInfoModalOpen = donateModal?.classList.contains("active") || privacyModal?.classList.contains("active") || toolsModal?.classList.contains("active") || languageModal?.classList.contains("active") || exportModal?.classList.contains("active");
     if (isInfoModalOpen) {
       closeInfoModals();
     }

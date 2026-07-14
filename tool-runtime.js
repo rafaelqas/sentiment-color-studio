@@ -4,6 +4,11 @@ const CUSTOM_KEY = "customPalettes";
 const FAVORITES_KEY = "favoritePalettes";
 const LEGACY_FAVORITES_KEY = "sentiment-favorite-palettes";
 const LANGUAGES = ["pt", "en", "jp"];
+const LANGUAGE_OPTIONS = {
+  pt: { flagLabel: "Brasil", nativeName: "Português" },
+  en: { flagLabel: "United States", nativeName: "English" },
+  jp: { flagLabel: "日本", nativeName: "日本語" }
+};
 
 let translations = {};
 let language = "pt";
@@ -11,6 +16,8 @@ let language = "pt";
 const fallback = {
   pt: {
     toolsBtn: "Ferramentas", backToHome: "Voltar ao início", savePaletteBtn: "Salvar Paleta",
+    languageBtn: "🌐 PT",
+    languageModalTitle: "Escolha o idioma",
     copyBtn: "Copiar", generateBtn: "Gerar", paletteNameLabel: "Nome da paleta",
     toastToolSaved: "Paleta salva em 'Minhas Paletas'!", toastCopied: "Copiado!",
     gradientTitle: "Gerador de Gradientes", comparatorTitle: "Comparador de Paletas e Cores",
@@ -40,6 +47,8 @@ const fallback = {
   },
   en: {
     toolsBtn: "Tools", backToHome: "Back to home", savePaletteBtn: "Save Palette",
+    languageBtn: "🌐 EN",
+    languageModalTitle: "Choose language",
     copyBtn: "Copy", generateBtn: "Generate", paletteNameLabel: "Palette name",
     toastToolSaved: "Palette saved to 'My Palettes'!", toastCopied: "Copied!",
     gradientTitle: "Gradient Generator", comparatorTitle: "Palette and Color Comparator",
@@ -69,6 +78,8 @@ const fallback = {
   },
   jp: {
     toolsBtn: "ツール", backToHome: "ホームに戻る", savePaletteBtn: "パレットを保存",
+    languageBtn: "🌐 JP",
+    languageModalTitle: "言語を選択",
     copyBtn: "コピー", generateBtn: "生成", paletteNameLabel: "パレット名",
     toastToolSaved: "パレットを保存しました！", toastCopied: "コピーしました！",
     gradientTitle: "グラデーション生成", comparatorTitle: "パレット・カラー比較",
@@ -168,6 +179,7 @@ function applyLanguage() {
   });
   const languageButton = document.querySelector("#language-toggle");
   if (languageButton) languageButton.textContent = t("languageBtn");
+  updateLanguageModalState();
 }
 
 function applyTheme(theme = detectTheme()) {
@@ -296,6 +308,7 @@ function bindModals() {
   const toolsModal = document.querySelector("#tools-modal");
   const donateModal = document.querySelector("#donate-modal");
   const privacyModal = document.querySelector("#privacy-modal");
+  const languageModal = ensureLanguageModal();
   const openModal = (modal) => {
     if (!modal) return;
     modal.classList.add("active");
@@ -304,7 +317,7 @@ function bindModals() {
     overlay?.setAttribute("aria-hidden", "false");
   };
   const close = () => {
-    [toolsModal, donateModal, privacyModal].forEach((modal) => {
+    [toolsModal, donateModal, privacyModal, languageModal].forEach((modal) => {
       modal?.classList.remove("active");
       modal?.setAttribute("aria-hidden", "true");
     });
@@ -312,6 +325,7 @@ function bindModals() {
     overlay?.setAttribute("aria-hidden", "true");
   };
   document.querySelector("#open-tools-modal")?.addEventListener("click", () => openModal(toolsModal));
+  document.querySelector("#language-toggle")?.addEventListener("click", () => openModal(languageModal));
   document.querySelectorAll(".open-donate-modal").forEach((button) => {
     button.addEventListener("click", () => openModal(donateModal));
   });
@@ -321,8 +335,58 @@ function bindModals() {
   document.querySelector("#close-tools-modal")?.addEventListener("click", close);
   document.querySelector("#close-donate-modal")?.addEventListener("click", close);
   document.querySelector("#close-privacy-modal")?.addEventListener("click", close);
+  document.querySelector("#close-language-modal")?.addEventListener("click", close);
+  languageModal?.querySelectorAll("[data-language-option]").forEach((button) => {
+    button.addEventListener("click", () => {
+      setLanguage(button.dataset.languageOption);
+      close();
+    });
+  });
   overlay?.addEventListener("click", close);
   document.addEventListener("keydown", (event) => event.key === "Escape" && close());
+}
+
+function ensureLanguageModal() {
+  let modal = document.querySelector("#language-modal");
+  if (modal) return modal;
+  modal = document.createElement("div");
+  modal.id = "language-modal";
+  modal.className = "info-modal language-modal";
+  modal.setAttribute("aria-hidden", "true");
+  modal.innerHTML = `
+    <button id="close-language-modal" class="info-modal-close" type="button" aria-label="Fechar modal">×</button>
+    <h2 data-translate="languageModalTitle">${t("languageModalTitle")}</h2>
+    <div class="language-options" role="list">
+      ${LANGUAGES.map((code) => {
+        const option = LANGUAGE_OPTIONS[code];
+        return `<button class="language-option" type="button" data-language-option="${code}" role="listitem">
+          <span class="language-option-flag language-flag language-flag-${code}" aria-hidden="true"></span>
+          <span class="sr-only">${option.flagLabel}</span>
+          <span class="language-option-name" lang="${code === "jp" ? "ja" : code}">${option.nativeName}</span>
+          <span class="language-option-check" aria-hidden="true">✓</span>
+        </button>`;
+      }).join("")}
+    </div>
+  `;
+  document.body.appendChild(modal);
+  updateLanguageModalState();
+  return modal;
+}
+
+function updateLanguageModalState() {
+  document.querySelectorAll("[data-language-option]").forEach((button) => {
+    const selected = button.dataset.languageOption === language;
+    button.classList.toggle("active", selected);
+    button.setAttribute("aria-pressed", selected ? "true" : "false");
+  });
+}
+
+function setLanguage(nextLanguage) {
+  if (!LANGUAGES.includes(nextLanguage) || nextLanguage === language) return;
+  language = nextLanguage;
+  localStorage.setItem(LANGUAGE_KEY, language);
+  applyLanguage();
+  window.dispatchEvent(new CustomEvent("vibe-language-change", { detail: language }));
 }
 
 async function init() {
@@ -343,12 +407,6 @@ async function init() {
   const media = window.matchMedia?.("(prefers-color-scheme: dark)");
   media?.addEventListener?.("change", (event) => {
     if (!localStorage.getItem(THEME_KEY)) applyTheme(event.matches ? "dark" : "light");
-  });
-  document.querySelector("#language-toggle")?.addEventListener("click", () => {
-    language = LANGUAGES[(LANGUAGES.indexOf(language) + 1) % LANGUAGES.length];
-    localStorage.setItem(LANGUAGE_KEY, language);
-    applyLanguage();
-    window.dispatchEvent(new CustomEvent("vibe-language-change", { detail: language }));
   });
   window.dispatchEvent(new CustomEvent("vibe-runtime-ready"));
 }
