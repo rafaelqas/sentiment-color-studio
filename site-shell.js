@@ -1,5 +1,23 @@
 (function () {
   const languages = ["pt", "en", "jp", "es", "fr", "de", "it", "ko", "ru", "nl"];
+  // Keep automatic aliases limited to languages with strong mutual intelligibility.
+  const languageAliases = Object.freeze({
+    pt: "pt",
+    gl: "pt",
+    en: "en",
+    ja: "jp",
+    jp: "jp",
+    es: "es",
+    ca: "es",
+    ast: "es",
+    fr: "fr",
+    de: "de",
+    it: "it",
+    ko: "ko",
+    ru: "ru",
+    nl: "nl",
+    af: "nl"
+  });
   const languageOptions = {
     pt: { flagLabel: "Brasil", nativeName: "Português", htmlLang: "pt-BR" },
     en: { flagLabel: "United States", nativeName: "English", htmlLang: "en" },
@@ -146,13 +164,22 @@
         fetch("translations-extra.json", { cache: "no-store" })
           .then((response) => response.ok ? response.json() : {})
           .catch(() => ({})),
-        Promise.all(localeCodes.map((code) => fetch(`locales/${code}.json`, { cache: "no-store" })
-          .then((response) => response.ok ? response.json() : {})
-          .then((locale) => [code, locale])
-          .catch(() => [code, {}])))
+        Promise.all(localeCodes.map((code) => Promise.all([
+          fetch(`locales/${code}.json`, { cache: "no-store" })
+            .then((response) => response.ok ? response.json() : {})
+            .catch(() => ({})),
+          fetch(`locales/palette-names-${code}.json`, { cache: "no-store" })
+            .then((response) => response.ok ? response.json() : {})
+            .catch(() => ({}))
+        ]).then(([locale, paletteNames]) => [code, locale, paletteNames])))
       ]).then(([base, extra, localeEntries]) => {
-        const locales = Object.fromEntries(localeEntries);
-        return mergeTranslations(base, { ...extra, ...locales });
+        const locales = Object.fromEntries(localeEntries.map(([code, locale]) => [code, locale]));
+        const merged = mergeTranslations(base, { ...extra, ...locales });
+        merged.paletteNames = {
+          ...(base.paletteNames || {}),
+          ...Object.fromEntries(localeEntries.map(([code, , paletteNames]) => [code, paletteNames]))
+        };
+        return merged;
       });
     }
     return translationPromise;
@@ -169,12 +196,26 @@
     return paletteVocabularyPromises[code];
   }
 
+  function resolveLanguage(locale) {
+    const normalized = String(locale || "").trim().toLowerCase().replaceAll("_", "-");
+    const browserCode = normalized.split("-")[0];
+    return languageAliases[browserCode] || "en";
+  }
+
   function detectLanguage() {
-    const saved = localStorage.getItem("language");
+    let saved = null;
+    try {
+      saved = localStorage.getItem("language");
+    } catch {
+      saved = null;
+    }
     if (languages.includes(saved)) return saved;
-    const browserCode = String(navigator.language || "pt").toLowerCase().split("-")[0];
-    const aliases = { ja: "jp", pt: "pt", en: "en", es: "es", fr: "fr", de: "de", it: "it", ko: "ko", ru: "ru", nl: "nl" };
-    return aliases[browserCode] || "en";
+    const browserLocale = navigator.languages?.[0] || navigator.language || "";
+    return resolveLanguage(browserLocale);
+  }
+
+  function translatePaletteName(catalog, code, name) {
+    return catalog?.paletteNames?.[code]?.[name] ?? name;
   }
 
   function translate(catalog, code, key) {
@@ -300,6 +341,8 @@
     loadTranslations,
     loadPaletteVocabulary,
     detectLanguage,
+    resolveLanguage,
+    translatePaletteName,
     applyTranslations,
     applyPageMetadata,
     bindLanguageModal

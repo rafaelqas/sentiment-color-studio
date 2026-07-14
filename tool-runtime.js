@@ -110,7 +110,7 @@ const fallback = {
 };
 
 function detectLanguage() {
-  return window.SentimentShell?.detectLanguage() || "pt";
+  return window.SentimentShell?.detectLanguage() || "en";
 }
 
 function detectTheme() {
@@ -135,7 +135,9 @@ function normalizeText(value) {
 }
 
 function tPaletteName(name) {
-  return name;
+  return window.SentimentShell?.translatePaletteName(translations, language, name)
+    ?? translations.paletteNames?.[language]?.[name]
+    ?? name;
 }
 
 function normalizeColorInput(value) {

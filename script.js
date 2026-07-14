@@ -280,7 +280,7 @@ function applyInitialTheme() {
 }
 
 function detectSystemLanguage() {
-  return window.SentimentShell?.detectLanguage() || "pt";
+  return window.SentimentShell?.detectLanguage() || "en";
 }
 
 function applyInitialLanguage() {
@@ -596,9 +596,10 @@ function rerenderLocalizedContent() {
   applySavedTheme();
 }
 
-// Palette names are proper names and stay unchanged in every interface language.
 function tPaletteName(name) {
-  return name;
+  return window.SentimentShell?.translatePaletteName(translations, currentLanguage, name)
+    ?? translations.paletteNames?.[currentLanguage]?.[name]
+    ?? name;
 }
 
 function normalizePaletteCollection(data, source = "catalog") {
@@ -714,7 +715,7 @@ function buildSearchIndex(catalog) {
     const colorNames = [...new Set(palette.colors.flatMap(getApproximateColorNames))];
     const localizedTags = palette.tags.map(localizePaletteText);
     const fieldText = {
-      name,
+      name: `${name} ${tPaletteName(name)}`,
       category: `${palette.category} ${localizePaletteText(palette.category)}`,
       tags: `${palette.tags.join(" ")} ${localizedTags.join(" ")}`,
       colors: `${palette.colors.join(" ")} ${colorNames.join(" ")}`,

@@ -720,7 +720,9 @@
       }
 
       function tPaletteName(name) {
-        return name;
+        return window.SentimentShell?.translatePaletteName(translations, currentLanguage, name)
+          ?? translations.paletteNames?.[currentLanguage]?.[name]
+          ?? name;
       }
 
       function normalizeColorInput(value) {
@@ -751,7 +753,7 @@
 
       // Função para detectar linguagem do sistema
       function detectSystemLanguage() {
-        return window.SentimentShell?.detectLanguage() || "pt";
+        return window.SentimentShell?.detectLanguage() || "en";
       }
 
       // Função para aplicar tema inicial
@@ -947,7 +949,8 @@
         const query = normalizeLibraryName(search.value);
         const favoriteNames = loadFavoriteNames();
         const filtered = paletteLibrary.filter((palette) => {
-          const matchesSearch = !query || normalizeLibraryName(palette.name).includes(query);
+          const translatedName = tPaletteName(palette.name);
+          const matchesSearch = !query || normalizeLibraryName(`${palette.name} ${translatedName}`).includes(query);
           const matchesFilter =
             activeLibraryFilter === "all" ||
             (activeLibraryFilter === "custom" && palette.source === "custom") ||
