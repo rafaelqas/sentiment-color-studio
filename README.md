@@ -20,6 +20,11 @@ Gerador de paletas de cores por sentimentos. Gratuito, sem anúncios e executado
 
 Execute `npm run build`. Os arquivos de produção serão gerados em `dist/`.
 
+Além dos arquivos do site, o build cria rotas estáticas indexáveis para Português,
+Inglês, Japonês, Espanhol, Francês, Alemão, Italiano, Coreano, Russo e Holandês.
+Ele também gera o `sitemap.xml` multilíngue e os catálogos `llms-*.txt` usados por
+buscadores e sistemas de IA.
+
 ## Deploy no Cloudflare Pages
 
 Conecte o repositório ao Cloudflare Pages e use:

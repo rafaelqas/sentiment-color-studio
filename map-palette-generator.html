@@ -338,8 +338,11 @@
 
       async function applyInitialLanguage() {
         await loadTranslations();
+        const routeLanguage = window.SentimentShell?.getRouteLanguage?.();
         const savedLang = localStorage.getItem(LANGUAGE_KEY);
-        if (savedLang && translations[savedLang]) {
+        if (routeLanguage && translations[routeLanguage]) {
+          currentLanguage = routeLanguage;
+        } else if (savedLang && translations[savedLang]) {
           currentLanguage = savedLang;
         } else {
           currentLanguage = detectSystemLanguage();
@@ -387,6 +390,7 @@
         localStorage.setItem(LANGUAGE_KEY, currentLanguage);
         updateLanguage();
         updateLanguageButton();
+        window.dispatchEvent(new CustomEvent("vibe-language-change", { detail: currentLanguage }));
       }
 
       function toggleTheme() {

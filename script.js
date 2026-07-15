@@ -284,8 +284,11 @@ function detectSystemLanguage() {
 }
 
 function applyInitialLanguage() {
+  const routeLanguage = window.SentimentShell?.getRouteLanguage?.();
   const savedLang = localStorage.getItem(LANGUAGE_KEY);
-  if (savedLang && translations[savedLang]) {
+  if (routeLanguage && translations[routeLanguage]) {
+    currentLanguage = routeLanguage;
+  } else if (savedLang && translations[savedLang]) {
     currentLanguage = savedLang;
   } else {
     currentLanguage = detectSystemLanguage();
