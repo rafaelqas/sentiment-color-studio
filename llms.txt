@@ -1,26 +1,26 @@
 # Sentiment Color Studio
 
-Sentiment Color Studio is a free web app with color tools for artists, designers, creators, UI/UX work, accessibility checks, and data visualization.
+> Free browser-based color tools for artists, designers, developers, students, and creators.
 
 Primary URL: https://sentiment-color-studio.pages.dev/
 
-## Main tools
+## Localized catalogs
 
-- Free palette generator by emotion and mood.
-- Color converter for HEX, RGB, HSL, and CMYK.
-- Color wheel for complementary, analogous, triadic, and related harmonies.
-- Contrast checker for text, interface colors, and WCAG accessibility decisions.
-- Daltonism simulator for testing accessible palettes under color vision deficiencies.
-- Gradient generator for CSS gradients with 2 to 5 colors.
-- Palette and color comparator.
-- Image color extractor for generating dominant color palettes from uploaded images.
-- Custom palette creator.
-- Palette generators for maps, charts, UI/UX, and social media.
+- [Português](https://sentiment-color-studio.pages.dev/llms-pt.txt)
+- [English](https://sentiment-color-studio.pages.dev/llms-en.txt)
+- [日本語](https://sentiment-color-studio.pages.dev/llms-jp.txt)
+- [Español](https://sentiment-color-studio.pages.dev/llms-es.txt)
+- [Français](https://sentiment-color-studio.pages.dev/llms-fr.txt)
+- [Deutsch](https://sentiment-color-studio.pages.dev/llms-de.txt)
+- [Italiano](https://sentiment-color-studio.pages.dev/llms-it.txt)
+- [한국어](https://sentiment-color-studio.pages.dev/llms-ko.txt)
+- [Русский](https://sentiment-color-studio.pages.dev/llms-ru.txt)
+- [Nederlands](https://sentiment-color-studio.pages.dev/llms-nl.txt)
 
-## Audience
+## Canonical content
 
-Artists, designers, illustrators, front-end developers, UI/UX designers, content creators, data visualization creators, students, and anyone searching for free color tools.
+- [Full English catalog](https://sentiment-color-studio.pages.dev/llms-full.txt)
+- [Sitemap](https://sentiment-color-studio.pages.dev/sitemap.xml)
+- [Source repository](https://github.com/rafaelqas/sentiment-color-studio)
 
-## Notes
-
-The app runs in the browser and stores user palettes locally when needed.
+Each public tool has a dedicated, crawlable page in Portuguese, English, Japanese, Spanish, French, German, Italian, Korean, Russian, and Dutch. Tools run locally in the browser; user-created palettes remain on the device unless the user exports or shares them.

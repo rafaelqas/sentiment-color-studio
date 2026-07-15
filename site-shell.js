@@ -45,6 +45,22 @@
     "ui-palette-generator.html": { titleKey: "uiTitle", descriptionKey: "uiDescription" },
     "social-palette-generator.html": { titleKey: "socialTitle", descriptionKey: "socialDescription" }
   };
+  const seoCopy = Object.freeze({
+    pt: { toolSuffix: "Ferramenta grátis", descriptionTail: "Ferramenta online gratuita." },
+    en: { toolSuffix: "Free tool", descriptionTail: "Free online tool." },
+    jp: { toolSuffix: "無料ツール", descriptionTail: "無料オンラインツール。" },
+    es: { toolSuffix: "Herramienta gratuita", descriptionTail: "Herramienta online gratuita." },
+    fr: { toolSuffix: "Outil gratuit", descriptionTail: "Outil en ligne gratuit." },
+    de: { toolSuffix: "Kostenloses Tool", descriptionTail: "Kostenloses Online-Tool." },
+    it: { toolSuffix: "Strumento gratuito", descriptionTail: "Strumento online gratuito." },
+    ko: { toolSuffix: "무료 도구", descriptionTail: "무료 온라인 도구입니다." },
+    ru: { toolSuffix: "Бесплатный инструмент", descriptionTail: "Бесплатный онлайн-инструмент." },
+    nl: { toolSuffix: "Gratis tool", descriptionTail: "Gratis online tool." }
+  });
+  const originalPageMetadata = {
+    title: document.title,
+    description: document.querySelector('meta[name="description"]')?.getAttribute("content") || ""
+  };
   let translationPromise;
   const paletteVocabularyPromises = {};
 
@@ -202,7 +218,26 @@
     return languageAliases[browserCode] || "en";
   }
 
+  function getRouteLanguage() {
+    const routeLanguage = document.documentElement?.dataset?.locale;
+    return languages.includes(routeLanguage) ? routeLanguage : null;
+  }
+
+  function hasLocalizedRoutes() {
+    return document.documentElement?.dataset?.localizedRoutes === "true";
+  }
+
+  function getLocalizedPath(code) {
+    const fileName = location.pathname.endsWith("/")
+      ? "index.html"
+      : location.pathname.split("/").pop() || "index.html";
+    if (code === "pt") return fileName === "index.html" ? "/" : `/${fileName}`;
+    return fileName === "index.html" ? `/${code}/` : `/${code}/${fileName}`;
+  }
+
   function detectLanguage() {
+    const routeLanguage = getRouteLanguage();
+    if (routeLanguage) return routeLanguage;
     let saved = null;
     try {
       saved = localStorage.getItem("language");
@@ -222,18 +257,33 @@
     return catalog?.[code]?.[key] ?? catalog?.pt?.[key] ?? key;
   }
 
-  function applyPageMetadata(catalog, code) {
-    const fileName = location.pathname.split("/").pop() || "index.html";
+  function getPageMetadata(catalog, code, fileName) {
     const metadata = pageMetadata[fileName];
-    if (!metadata) return;
+    if (!metadata) return null;
+    if (code === "pt" && !getRouteLanguage() && originalPageMetadata.title && originalPageMetadata.description) {
+      return originalPageMetadata;
+    }
     const title = translate(catalog, code, metadata.titleKey);
     const description = translate(catalog, code, metadata.descriptionKey).replace(/<[^>]+>/g, "");
-    document.title = fileName === "index.html" ? title : `${title} | Sentiment Color Studio`;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+    if (fileName === "index.html") return { title, description };
+    const copy = seoCopy[code] || seoCopy.en;
+    const expandedDescription = `${description} ${copy.descriptionTail}`.trim();
+    return {
+      title: `${title} | ${copy.toolSuffix} | Sentiment Color Studio`,
+      description: expandedDescription.length <= 160 ? expandedDescription : description
+    };
+  }
+
+  function applyPageMetadata(catalog, code) {
+    const fileName = location.pathname.split("/").pop() || "index.html";
+    const metadata = getPageMetadata(catalog, code, fileName);
+    if (!metadata) return;
+    document.title = metadata.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", metadata.description);
     document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
-    document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", metadata.description);
     document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", document.title);
-    document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", description);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", metadata.description);
   }
 
   function applyTranslations(catalog, code) {
@@ -333,6 +383,14 @@
     document.dispatchEvent(new CustomEvent("sentiment-shell-ready"));
   }
 
+  window.addEventListener("vibe-language-change", (event) => {
+    const nextLanguage = event.detail;
+    if (!hasLocalizedRoutes() || !languages.includes(nextLanguage) || getRouteLanguage() === nextLanguage) return;
+    const targetPath = getLocalizedPath(nextLanguage);
+    if (targetPath === location.pathname) return;
+    location.assign(`${targetPath}${location.search}${location.hash}`);
+  });
+
   window.SentimentShell = Object.freeze({
     languages,
     languageOptions,
@@ -341,6 +399,9 @@
     loadTranslations,
     loadPaletteVocabulary,
     detectLanguage,
+    getRouteLanguage,
+    getLocalizedPath,
+    getPageMetadata,
     resolveLanguage,
     translatePaletteName,
     applyTranslations,
