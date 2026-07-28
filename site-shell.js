@@ -66,7 +66,7 @@
 
   const headerMarkup = `
     <div class="header-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="./">
         <img src="logo.svg" class="brand-logo" alt="">
         <span>
           <strong>Sentiment Color Studio</strong>
@@ -227,12 +227,18 @@
     return document.documentElement?.dataset?.localizedRoutes === "true";
   }
 
+  function getCurrentPageFile() {
+    if (location.pathname.endsWith("/")) return "index.html";
+    const route = location.pathname.split("/").pop() || "";
+    if (!route) return "index.html";
+    return route.endsWith(".html") ? route : `${route}.html`;
+  }
+
   function getLocalizedPath(code) {
-    const fileName = location.pathname.endsWith("/")
-      ? "index.html"
-      : location.pathname.split("/").pop() || "index.html";
-    if (code === "pt") return fileName === "index.html" ? "/" : `/${fileName}`;
-    return fileName === "index.html" ? `/${code}/` : `/${code}/${fileName}`;
+    const fileName = getCurrentPageFile();
+    const route = fileName === "index.html" ? "" : fileName.replace(/\.html$/i, "");
+    if (code === "pt") return route ? `/${route}` : "/";
+    return route ? `/${code}/${route}` : `/${code}/`;
   }
 
   function detectLanguage() {
@@ -275,7 +281,7 @@
   }
 
   function applyPageMetadata(catalog, code) {
-    const fileName = location.pathname.split("/").pop() || "index.html";
+    const fileName = getCurrentPageFile();
     const metadata = getPageMetadata(catalog, code, fileName);
     if (!metadata) return;
     document.title = metadata.title;

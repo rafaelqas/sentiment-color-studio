@@ -78,9 +78,14 @@ const htmlEscape = (value) => String(value)
 
 const xmlEscape = htmlEscape;
 
+function publicRoute(file) {
+  return file === "index.html" ? "" : file.replace(/\.html$/i, "");
+}
+
 function localizedUrl(locale, file) {
-  if (locale.code === "pt") return file === "index.html" ? `${SITE_URL}/` : `${SITE_URL}/${file}`;
-  return file === "index.html" ? `${SITE_URL}/${locale.code}/` : `${SITE_URL}/${locale.code}/${file}`;
+  const route = publicRoute(file);
+  if (locale.code === "pt") return route ? `${SITE_URL}/${route}` : `${SITE_URL}/`;
+  return route ? `${SITE_URL}/${locale.code}/${route}` : `${SITE_URL}/${locale.code}/`;
 }
 
 function localizeDescription(description, locale, file) {
@@ -144,13 +149,26 @@ function pageFromUrl(url) {
   try {
     const parsed = new URL(url);
     if (parsed.origin !== SITE_URL) return null;
-    const file = parsed.pathname.endsWith("/")
-      ? "index.html"
-      : parsed.pathname.split("/").pop() || "index.html";
+    const route = parsed.pathname.endsWith("/")
+      ? ""
+      : parsed.pathname.split("/").pop() || "";
+    const file = route ? (route.endsWith(".html") ? route : `${route}.html`) : "index.html";
     return PAGE_BY_FILE.get(file) || null;
   } catch {
     return null;
   }
+}
+
+function rewriteInternalRoutes(html) {
+  return PAGES.reduce((output, page) => {
+    const escapedFile = page.file.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const route = page.file === "index.html" ? "./" : publicRoute(page.file);
+    const hrefPattern = new RegExp(`(href\\s*=\\s*["'])${escapedFile}(["'])`, "gi");
+    const locationPattern = new RegExp(`(location\\.href\\s*=\\s*["'])${escapedFile}(["'])`, "gi");
+    return output
+      .replace(hrefPattern, `$1${route}$2`)
+      .replace(locationPattern, `$1${route}$2`);
+  }, html);
 }
 
 function localizeStructuredData(data, context, locale, catalogs, staticMetadata) {
@@ -268,12 +286,12 @@ function transformPageHtml(html, context, locale, catalogs, staticMetadata, isLo
     .join("\n    ");
   const headMetadata = `\n    <meta property="og:locale" content="${locale.ogLocale}" />\n    <meta property="og:image:alt" content="${htmlEscape(context.shortTitle)} — Sentiment Color Studio" />\n    <meta name="twitter:image:alt" content="${htmlEscape(context.shortTitle)} — Sentiment Color Studio" />\n    ${ogAlternates}\n    ${hreflangTags(context)}`;
   output = output.replace(/<\/head>/i, `${headMetadata}\n  </head>`);
-  return output.replace(/<body\b[^>]*>/i, (body) => `${body}${createNoScriptFallback(context, locale, catalogs, staticMetadata)}`);
+  output = output.replace(/<body\b[^>]*>/i, (body) => `${body}${createNoScriptFallback(context, locale, catalogs, staticMetadata)}`);
+  return rewriteInternalRoutes(output);
 }
 
 function createSitemap() {
-  const lastModified = new Date().toISOString().slice(0, 10);
-  const urls = LOCALES.flatMap((locale) => PAGES.map((page) => `  <url>\n    <loc>${xmlEscape(localizedUrl(locale, page.file))}</loc>\n    <lastmod>${lastModified}</lastmod>\n  </url>`));
+  const urls = LOCALES.flatMap((locale) => PAGES.map((page) => `  <url>\n    <loc>${xmlEscape(localizedUrl(locale, page.file))}</loc>\n  </url>`));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
 }
 
