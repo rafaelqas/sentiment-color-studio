@@ -16,10 +16,16 @@
 
   window.VIBE_TOOLS = tools;
 
+  function toolHref(file) {
+    return document.documentElement.dataset.localizedRoutes === "true"
+      ? file.replace(/\.html$/i, "")
+      : file;
+  }
+
   function renderTools() {
     document.querySelectorAll(".tools-list").forEach((list) => {
-      list.innerHTML = tools.map(([href, icon, nameKey, descriptionKey, name, description]) => `
-        <a href="${href}" class="tool-card">
+      list.innerHTML = tools.map(([file, icon, nameKey, descriptionKey, name, description]) => `
+        <a href="${toolHref(file)}" class="tool-card">
           <div class="tool-icon" aria-hidden="true">${icon}</div>
           <div class="tool-info">
             <h3 class="tool-name" data-translate="${nameKey}">${name}</h3>
