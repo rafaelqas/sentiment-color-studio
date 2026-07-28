@@ -1,4 +1,3 @@
 name = "sentiment-color-studio"
-type = "pages"
-build.command = ""
-build.output = "./"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-07-27"
