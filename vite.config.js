@@ -145,6 +145,98 @@ function replaceCanonical(html, url) {
   return html.replace(/<link\s+rel="canonical"\s+href="[^"]+"\s*\/?>/i, `<link rel="canonical" href="${url}" />`);
 }
 
+function getAttribute(tag, name) {
+  const match = tag.match(new RegExp(`\\b${name}\\s*=\\s*(["'])(.*?)\\1`, "i"));
+  return match?.[2] ?? null;
+}
+
+function setAttribute(tag, name, value) {
+  const escaped = htmlEscape(value);
+  const pattern = new RegExp(`(\\b${name}\\s*=\\s*)(["'])(.*?)\\2`, "i");
+  if (pattern.test(tag)) return tag.replace(pattern, (_, prefix) => `${prefix}"${escaped}"`);
+  return tag.replace(/(\s*\/?>)$/, (_, ending) => ` ${name}="${escaped}"${ending}`);
+}
+
+function tagEnd(html, start) {
+  let quote = null;
+  for (let i = start + 1; i < html.length; i += 1) {
+    if (html[i] === quote) quote = null;
+    else if (!quote && (html[i] === '"' || html[i] === "'")) quote = html[i];
+    else if (!quote && html[i] === ">") return i + 1;
+  }
+  return html.length;
+}
+
+function prerenderTranslations(html, locale, catalogs) {
+  const catalog = catalogs[locale.code] || {};
+  const portuguese = catalogs.pt || {};
+  const lookup = (key) => catalog[key] ?? portuguese[key];
+  const voidTags = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
+  const edits = [];
+  const stack = [];
+  let cursor = 0;
+
+  while (cursor < html.length) {
+    const start = html.indexOf("<", cursor);
+    if (start < 0) break;
+    if (html.startsWith("<!--", start)) {
+      const end = html.indexOf("-->", start + 4);
+      cursor = end < 0 ? html.length : end + 3;
+      continue;
+    }
+    const end = tagEnd(html, start);
+    const tag = html.slice(start, end);
+    const closing = tag.match(/^<\s*\/\s*([a-z][\w:-]*)/i);
+    if (closing) {
+      const name = closing[1].toLowerCase();
+      const index = stack.findLastIndex((node) => node.name === name);
+      if (index >= 0) {
+        const node = stack[index];
+        stack.length = index;
+        if (node.translation != null && !node.ariaOnly) {
+          edits.push({ start: node.end, end: start, value: node.html ? String(node.translation) : htmlEscape(node.translation), content: true });
+        }
+      }
+      cursor = end;
+      continue;
+    }
+
+    const opening = tag.match(/^<\s*([a-z][\w:-]*)\b/i);
+    if (!opening) {
+      cursor = end;
+      continue;
+    }
+    const name = opening[1].toLowerCase();
+    if (name === "script" || name === "style") {
+      const close = html.toLowerCase().indexOf(`</${name}`, end);
+      cursor = close < 0 ? html.length : close;
+      continue;
+    }
+
+    const key = getAttribute(tag, "data-translate");
+    const translation = key ? lookup(key) : null;
+    const ariaOnly = getAttribute(tag, "data-translate-aria") === "true";
+    let localizedTag = tag;
+    if (translation != null && ariaOnly) localizedTag = setAttribute(localizedTag, "aria-label", translation);
+    const placeholder = getAttribute(tag, "data-placeholder");
+    if (placeholder && lookup(placeholder) != null) localizedTag = setAttribute(localizedTag, "placeholder", lookup(placeholder));
+    const valueKey = getAttribute(tag, "data-value-translate");
+    if (valueKey && lookup(valueKey) != null) localizedTag = setAttribute(localizedTag, "value", lookup(valueKey));
+    if (localizedTag !== tag) edits.push({ start, end, value: localizedTag });
+
+    if (!voidTags.has(name) && !/\/\s*>$/.test(tag)) {
+      stack.push({ name, end, translation, ariaOnly, html: getAttribute(tag, "data-translate-html") === "true" });
+    }
+    cursor = end;
+  }
+
+  const contentEdits = edits.filter((edit) => edit.content);
+  return edits
+    .filter((edit) => !contentEdits.some((parent) => parent !== edit && parent.start <= edit.start && parent.end >= edit.end))
+    .sort((a, b) => b.start - a.start)
+    .reduce((output, edit) => output.slice(0, edit.start) + edit.value + output.slice(edit.end), html);
+}
+
 function pageFromUrl(url) {
   try {
     const parsed = new URL(url);
@@ -287,7 +379,7 @@ function transformPageHtml(html, context, locale, catalogs, staticMetadata, isLo
   const headMetadata = `\n    <meta property="og:locale" content="${locale.ogLocale}" />\n    <meta property="og:image:alt" content="${htmlEscape(context.shortTitle)} — Sentiment Color Studio" />\n    <meta name="twitter:image:alt" content="${htmlEscape(context.shortTitle)} — Sentiment Color Studio" />\n    ${ogAlternates}\n    ${hreflangTags(context)}`;
   output = output.replace(/<\/head>/i, `${headMetadata}\n  </head>`);
   output = output.replace(/<body\b[^>]*>/i, (body) => `${body}${createNoScriptFallback(context, locale, catalogs, staticMetadata)}`);
-  return rewriteInternalRoutes(output);
+  return rewriteInternalRoutes(prerenderTranslations(output, locale, catalogs));
 }
 
 function createSitemap() {
@@ -347,7 +439,8 @@ async function copyRuntimeData() {
     copyFile("tool-runtime.js", "dist/tool-runtime.js"),
     copyFile("new-tools.js", "dist/new-tools.js"),
     copyFile("robots.txt", "dist/robots.txt"),
-    copyFile("sitemap.xml", "dist/sitemap.xml"),
+    copyFile("404.html", "dist/404.html"),
+    copyFile("_routes.json", "dist/_routes.json"),
     copyFile("llms.txt", "dist/llms.txt"),
     copyFile("logo.svg", "dist/logo.svg"),
     cp("data", "dist/data", { recursive: true }),

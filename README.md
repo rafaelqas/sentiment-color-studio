@@ -24,6 +24,8 @@ Além dos arquivos do site, o build cria rotas estáticas indexáveis para Portu
 Inglês, Japonês, Espanhol, Francês, Alemão, Italiano, Coreano, Russo e Holandês.
 Ele também gera o `sitemap.xml` multilíngue e os catálogos `llms-*.txt` usados por
 buscadores e sistemas de IA.
+O HTML de cada rota já contém o texto traduzido. Execute `npm run test:seo` após o
+build para conferir as 130 páginas, seus canonicals, o sitemap e as rotas de idioma.
 
 ## Deploy no Cloudflare Pages
 
@@ -31,3 +33,8 @@ Conecte o repositório ao Cloudflare Pages e use:
 
 - Comando de build: `npm run build`
 - Diretório de saída: `dist`
+
+O diretório `functions/` aplica a detecção inicial de idioma somente às rotas
+portuguesas. Requisições sem `Accept-Language` permanecem em português; a escolha
+manual do usuário é preservada por cookie. O arquivo `404.html` faz o Pages devolver
+HTTP 404 para endereços inexistentes.

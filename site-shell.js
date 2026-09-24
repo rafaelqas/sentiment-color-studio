@@ -244,6 +244,7 @@
   function detectLanguage() {
     const routeLanguage = getRouteLanguage();
     if (routeLanguage) return routeLanguage;
+    if (hasLocalizedRoutes()) return "pt";
     let saved = null;
     try {
       saved = localStorage.getItem("language");
@@ -266,7 +267,8 @@
   function getPageMetadata(catalog, code, fileName) {
     const metadata = pageMetadata[fileName];
     if (!metadata) return null;
-    if (code === "pt" && !getRouteLanguage() && originalPageMetadata.title && originalPageMetadata.description) {
+    if ((getRouteLanguage() === code || (code === "pt" && !getRouteLanguage()))
+      && originalPageMetadata.title && originalPageMetadata.description) {
       return originalPageMetadata;
     }
     const title = translate(catalog, code, metadata.titleKey);
@@ -392,6 +394,7 @@
   window.addEventListener("vibe-language-change", (event) => {
     const nextLanguage = event.detail;
     if (!hasLocalizedRoutes() || !languages.includes(nextLanguage) || getRouteLanguage() === nextLanguage) return;
+    document.cookie = `language=${nextLanguage}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`;
     const targetPath = getLocalizedPath(nextLanguage);
     if (targetPath === location.pathname) return;
     location.assign(`${targetPath}${location.search}${location.hash}`);

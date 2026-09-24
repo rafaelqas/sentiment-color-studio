@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "include": [
+    "/",
+    "/color-wheel",
+    "/color-converter",
+    "/contrast-checker",
+    "/daltonism-simulator",
+    "/map-palette-generator",
+    "/gradient-generator",
+    "/palette-comparator",
+    "/image-color-extractor",
+    "/custom-palette",
+    "/chart-palette-generator",
+    "/ui-palette-generator",
+    "/social-palette-generator"
+  ],
+  "exclude": []
+}
